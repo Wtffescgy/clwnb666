@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>管理员后台 · 陈LW 的小站</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; min-height: 100svh; color: #e8ecf8;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background:
+        radial-gradient(1000px 700px at 8% 4%, #1e2a78 0%, transparent 60%),
+        radial-gradient(800px 640px at 92% 96%, #0f6b6b 0%, transparent 55%),
+        #080c18;
+    }
+    a { color: #9db9ff; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 26px 16px 40px; }
+    .gate { min-height: 100svh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .card {
+      width: 100%; max-width: 380px; padding: 26px 24px 22px; text-align: center;
+      background: rgba(16,22,40,.94); border: 1px solid rgba(255,255,255,.12); border-radius: 22px;
+      box-shadow: 0 24px 60px rgba(0,0,0,.45);
+    }
+    .card h1 { margin: 0 0 6px; font-size: 20px; }
+    .card p { margin: 0 0 18px; font-size: 13px; color: #9fb0d6; }
+    .field { display: block; text-align: left; margin-bottom: 12px; }
+    .field > span { display: block; margin-bottom: 5px; font-size: 12.5px; font-weight: 600; color: #9fb0d6; }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; font-size: 15px; color: #e8ecf8;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15);
+      border-radius: 12px; outline: none; -webkit-appearance: none; appearance: none;
+    }
+    textarea { min-height: 92px; resize: vertical; line-height: 1.6; font-size: 14px; }
+    input:focus, select:focus, textarea:focus { border-color: #5b8cff; box-shadow: 0 0 0 3px rgba(91,140,255,.18); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border: none; border-radius: 12px;
+      background: #5b8cff; color: #fff; font-size: 14px; font-weight: 700;
+    }
+    .btn:hover { background: #6d9aff; }
+    .btn.ghost { background: rgba(255,255,255,.07); color: #dbe6ff; border: 1px solid rgba(255,255,255,.16); }
+    .btn.danger { background: #d9534f; }
+    .btn.small { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+    .btn:disabled { opacity: .55; cursor: default; }
+    .full { width: 100%; }
+    .msg { min-height: 18px; font-size: 12.5px; color: #ff9b9b; text-align: left; margin: 2px 0 8px; }
+    .msg.ok { color: #7ff0df; }
+    .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .head h1 { margin: 0; font-size: 22px; }
+    .head p { margin: 4px 0 0; font-size: 12.5px; color: #9fb0d6; word-break: break-all; }
+    .head-actions { display: flex; align-items: center; gap: 8px; }
+    .tabs { display: flex; gap: 6px; padding: 4px; margin-bottom: 16px; background: rgba(255,255,255,.06); border-radius: 14px; overflow-x: auto; }
+    .tab {
+      flex: 1; min-width: 92px; padding: 10px 8px; border: none; border-radius: 10px;
+      background: transparent; color: #9fb0d6; font-size: 13.5px; font-weight: 600;
+    }
+    .tab.active { background: #5b8cff; color: #fff; }
+    .bar { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-bottom: 12px; }
+    .bar input { flex: 1; min-width: 180px; }
+    .bar .count { font-size: 12.5px; color: #8fa1c7; white-space: nowrap; }
+    .list { display: flex; flex-direction: column; gap: 8px; }
+    .row {
+      display: flex; align-items: center; gap: 11px; padding: 11px 12px;
+      background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.1); border-radius: 14px;
+    }
+    .row .ic { width: 38px; height: 38px; flex: none; border-radius: 9px; object-fit: cover; display: block; background: rgba(255,255,255,.08); }
+    .row .ic.ph { display: grid; place-items: center; color: #8fa1c7; font-size: 12px; }
+    .row-main { flex: 1; min-width: 0; }
+    .row-title { font-size: 14.5px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .row-title small { margin-left: 6px; font-size: 11.5px; font-weight: 500; color: #8fa1c7; }
+    .row-meta { margin-top: 3px; font-size: 12px; color: #8fa1c7; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .row-actions { display: flex; gap: 6px; flex: none; }
+    .row-actions button {
+      padding: 7px 10px; border-radius: 9px; font-size: 12px; font-weight: 600;
+      color: #dbe6ff; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16);
+    }
+    .row-actions button.danger { color: #ffb1b1; border-color: rgba(217,83,79,.45); background: rgba(217,83,79,.14); }
+    .panel { padding: 18px; border-radius: 18px; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.1); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-grid .wide { grid-column: 1 / -1; }
+    .muted { color: #8fa1c7; font-size: 13px; }
+    .bad { color: #ff9b9b; }
+    .ok { color: #7ff0df; }
+    .avatar-line { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .avatar-line img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; background: rgba(255,255,255,.1); }
+    .modal { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-start; justify-content: center; padding: 24px 14px; overflow-y: auto; background: rgba(0,0,0,.6); }
+    .modal[hidden] { display: none; }
+    .modal-card { width: 100%; max-width: 620px; padding: 20px; border-radius: 20px; background: #10162a; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+    .modal-card h2 { margin: 0 0 14px; font-size: 18px; }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .row { flex-wrap: wrap; }
+      .row-actions { width: 100%; justify-content: flex-end; }
+    }
+  </style>
+</head>
+<body>
+  <div class="gate" id="loginView">
+    <form class="card" id="loginForm">
+      <h1>管理员后台</h1>
+      <p>请用管理员邮箱和密码登录</p>
+      <label class="field"><span>管理员邮箱</span><input id="loginEmail" type="email" autocomplete="email" placeholder="admin@clwnb666.dpdns.org" required /></label>
+      <label class="field"><span>密码</span><input id="loginPassword" type="password" autocomplete="current-password" placeholder="管理员密码" required /></label>
+      <p class="msg" id="loginMsg"></p>
+      <button class="btn full" id="loginBtn" type="submit">登录后台</button>
+      <p style="margin:14px 0 0"><a href="./">← 返回网站</a></p>
+    </form>
+  </div>
+
+  <div class="wrap" id="adminView" hidden>
+    <div class="head">
+      <div>
+        <h1>管理员后台</h1>
+        <p id="adminWho"></p>
+      </div>
+      <div class="head-actions">
+        <a class="btn ghost small" href="./">返回网站</a>
+        <button class="btn ghost small" id="logoutBtn" type="button">退出登录</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="apps" type="button">应用管理</button>
+      <button class="tab" data-tab="users" type="button">注册用户</button>
+      <button class="tab" data-tab="site" type="button">网站资料</button>
+    </div>
+
+    <section id="tab-apps">
+      <div class="bar">
+        <button class="btn" id="newAppBtn" type="button">＋ 新增应用</button>
+        <input id="appSearch" type="search" placeholder="搜索应用名称 / 链接 / 介绍…" />
+        <span class="count" id="appCount"></span>
+      </div>
+      <div class="list" id="appList"></div>
+    </section>
+
+    <section id="tab-users" hidden>
+      <div class="bar">
+        <button class="btn ghost" id="reloadUsersBtn" type="button">刷新列表</button>
+        <span class="count" id="userCount"></span>
+      </div>
+      <div class="list" id="userList"></div>
+    </section>
+
+    <section id="tab-site" hidden>
+      <form class="panel" id="siteForm">
+        <div class="form-grid">
+          <label class="field"><span>站点名称</span><input id="s_name" /></label>
+          <label class="field"><span>副标题</span><input id="s_tagline" /></label>
+          <label class="field wide"><span>简介</span><textarea id="s_bio"></textarea></label>
+          <label class="field"><span>联系邮箱</span><input id="s_email" type="email" /></label>
+          <label class="field"><span>联系 QQ</span><input id="s_qq" /></label>
+          <div class="field wide">
+            <span>头像</span>
+            <div class="avatar-line">
+              <img id="s_avatar_preview" src="avatar.jpg" alt="" />
+              <input id="s_avatar_url" placeholder="头像地址（可点右侧上传）" style="flex:1;min-width:180px" />
+              <label class="btn ghost small" style="margin:0">上传头像<input id="s_avatar_file" type="file" accept="image/*" hidden /></label>
+            </div>
+          </div>
+        </div>
+        <p class="msg" id="siteMsg"></p>
+        <button class="btn" id="saveSiteBtn" type="submit">保存网站资料</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal" id="appModal" hidden>
+    <form class="modal-card" id="appForm">
+      <h2 id="appModalTitle">编辑应用</h2>
+      <div class="form-grid">
+        <label class="field"><span>名称 *</span><input id="f_n" required /></label>
+        <label class="field"><span>分类</span>
+          <select id="f_c">
+            <option value="ios">iOS 折腾</option>
+            <option value="sign">签名 · 侧载</option>
+            <option value="read">阅读 · 音乐</option>
+            <option value="media">影音 · 下载</option>
+            <option value="net">网络 · 代理</option>
+            <option value="ai">AI 智能体</option>
+            <option value="selfhost">自托管</option>
+            <option value="tool">工具 · 效率</option>
+            <option value="watch">手表应用</option>
+          </select>
+        </label>
+        <label class="field"><span>链接（App Store / 官网 / GitHub）</span><input id="f_u" placeholder="https://…" /></label>
+        <label class="field"><span>标签（没有 GitHub 仓库时显示）</span><input id="f_t" placeholder="官网 / App Store / 已下架…" /></label>
+        <label class="field"><span>支持平台 p</span><input id="f_p" placeholder="iOS / Android / 电脑 / 网页…" /></label>
+        <label class="field"><span>GitHub 仓库（owner/repo）</span><input id="f_r" placeholder="如 Leviidev/Husk" /></label>
+        <label class="field"><span>星标数 s</span><input id="f_s" type="number" min="0" value="0" /></label>
+        <label class="field"><span>热度值 h</span><input id="f_h" type="number" min="0" value="0" /></label>
+        <div class="field">
+          <span>图标（文件名或网址）</span>
+          <div class="avatar-line">
+            <img id="f_icon_preview" alt="" style="width:42px;height:42px;border-radius:9px;object-fit:cover" hidden />
+            <input id="f_i" placeholder="poki.jpg 或 https://…" style="flex:1;min-width:140px" />
+            <label class="btn ghost small" style="margin:0">上传图标<input id="f_icon_file" type="file" accept="image/*" hidden /></label>
+          </div>
+        </div>
+        <label class="field wide"><span>简介</span><textarea id="f_d"></textarea></label>
+        <label class="field wide"><span>用法</span><textarea id="f_w"></textarea></label>
+        <label class="field wide"><span>教程（详情页显示，可留空）</span><textarea id="f_tutorial" placeholder="可以写详细教程、步骤、注意事项，支持简单 HTML"></textarea></label>
+      </div>
+      <p class="msg" id="appMsg"></p>
+      <div class="modal-actions">
+        <button class="btn ghost" id="appCancelBtn" type="button">取消</button>
+        <button class="btn" id="appSaveBtn" type="submit">保存</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    var SB_URL = "https://awkjfkjkdigjqfztvwzk.supabase.co";
+    var SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF3a2pma2prZGlnanFmenR2d3prIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NzI3MzksImV4cCI6MjExMzM0ODczOX0.qD19ujrZ2GM-YlUq7JXZTkzYZNSvQhmFUxjzN-GOevE";
+    var AUTH_KEY = "clw_auth_v1";
+    var CATS = { ios: "iOS 折腾", sign: "签名 · 侧载", read: "阅读 · 音乐", media: "影音 · 下载", net: "网络 · 代理", ai: "AI 智能体", selfhost: "自托管", tool: "工具 · 效率", watch: "手表应用" };
+
+    var session = null;
+    var me = null;
+    var appRows = [];
+    var editingId = null;
+
+    function $(id) { return document.getElementById(id); }
+    function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function iconUrl(i) { return /^(https?:)?\/\//.test(i) || i.indexOf("data:") === 0 ? i : "icons/" + i; }
+    function fmtDate(s) { if (!s) return "—"; var d = new Date(s); return isNaN(d) ? "—" : d.toLocaleString("zh-CN", { hour12: false }); }
+
+    function loadSession() {
+      try { return JSON.parse(localStorage.getItem(AUTH_KEY) || "null"); } catch (e) { return null; }
+    }
+    function saveSession(d, fallbackEmail) {
+      var s = {
+        access_token: d.access_token,
+        refresh_token: d.refresh_token,
+        expires_at: d.expires_at ? d.expires_at * 1000 : Date.now() + ((d.expires_in || 3600) * 1000),
+        email: (d.user && d.user.email) || fallbackEmail || "",
+        role: (d.user && d.user.app_metadata && d.user.app_metadata.role) || ""
+      };
+      try { localStorage.setItem(AUTH_KEY, JSON.stringify(s)); } catch (e) {}
+      return s;
+    }
+
+    function api(path, opt) {
+      opt = opt || {};
+      var headers = { "apikey": SB_ANON, "Accept": "application/json", "Content-Type": "application/json" };
+      if (session && session.access_token) headers["Authorization"] = "Bearer " + session.access_token;
+      if (opt.prefer) headers["Prefer"] = opt.prefer;
+      return fetch(SB_URL + path, { method: opt.method || "GET", headers: headers, body: opt.body !== undefined ? JSON.stringify(opt.body) : undefined })
+        .then(function (res) {
+          return res.text().then(function (txt) {
+            var data = null; try { data = txt ? JSON.parse(txt) : null; } catch (e) {}
+            if (!res.ok) {
+              var msg = (data && (data.message || data.msg || data.error_description || data.error || data.hint)) || ("请求失败（" + res.status + "）");
+              throw new Error(msg);
+            }
+            return data || {};
+          });
+        });
+    }
+
+    function uploadAsset(file, folder) {
+      var ext = (file.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
+      var path = folder + "/" + Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "." + ext;
+      return fetch(SB_URL + "/storage/v1/object/site-assets/" + path, {
+        method: "POST",
+        headers: {
+          "apikey": SB_ANON,
+          "Authorization": "Bearer " + session.access_token,
+          "Content-Type": file.type || "application/octet-stream"
+        },
+        body: file
+      }).then(function (res) {
+        return res.text().then(function (t) {
+          if (!res.ok) throw new Error(t || ("上传失败 " + res.status));
+          return SB_URL + "/storage/v1/object/public/site-assets/" + path;
+        });
+      });
+    }
+
+    function showLogin(msg) {
+      $("loginView").hidden = false;
+      $("adminView").hidden = true;
+      $("loginMsg").textContent = msg || "";
+    }
+
+    function showAdmin(u) {
+      me = u;
+      $("loginView").hidden = true;
+      $("adminView").hidden = false;
+      $("adminWho").textContent = "当前登录：" + (u.email || "管理员") + "（管理员）";
+      loadApps();
+      loadSiteSettings();
+    }
+
+    function checkAdmin() {
+      var s = loadSession();
+      if (!s || !s.access_token) { showLogin(); return; }
+      session = s;
+      fetch(SB_URL + "/auth/v1/user", { headers: { "apikey": SB_ANON, "Authorization": "Bearer " + s.access_token } })
+        .then(function (r) { return r.text().then(function (t) { return { ok: r.ok, status: r.status, data: (function () { try { return JSON.parse(t); } catch (e) { return null; } })() }; }); })
+        .then(function (res) {
+          if (res.ok && res.data && res.data.app_metadata && res.data.app_metadata.role === "admin") {
+            session.role = "admin";
+            session.email = res.data.email || session.email;
+            try { localStorage.setItem(AUTH_KEY, JSON.stringify(session)); } catch (e) {}
+            showAdmin(res.data);
+            return;
+          }
+          if (res.ok) { showLogin("当前登录的账号不是管理员，请用管理员账号登录。"); return; }
+          // token 过期时尝试刷新
+          if (s.refresh_token) {
+            return fetch(SB_URL + "/auth/v1/token?grant_type=refresh_token", {
+              method: "POST",
+              headers: { "apikey": SB_ANON, "Content-Type": "application/json" },
+              body: JSON.stringify({ refresh_token: s.refresh_token })
+            }).then(function (rr) { return rr.json(); }).then(function (d) {
+              if (!d.access_token) throw new Error("refresh failed");
+              session = saveSession(d, s.email);
+              if (session.role !== "admin") { showLogin("当前登录的账号不是管理员。"); return; }
+              return fetch(SB_URL + "/auth/v1/user", { headers: { "apikey": SB_ANON, "Authorization": "Bearer " + session.access_token } })
+                .then(function (r) { return r.json(); }).then(function (u) { showAdmin(u); });
+            }).catch(function () { showLogin("登录已过期，请重新登录。"); });
+          }
+          showLogin("登录已过期，请重新登录。");
+        }).catch(function () { showLogin("连不上服务器，请检查网络后刷新。"); });
+    }
+
+    $("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var email = $("loginEmail").value.trim().toLowerCase();
+      var pw = $("loginPassword").value;
+      $("loginMsg").textContent = "";
+      if (!email || !pw) { $("loginMsg").textContent = "请输入邮箱和密码"; return; }
+      $("loginBtn").disabled = true; $("loginBtn").textContent = "登录中…";
+      fetch(SB_URL + "/auth/v1/token?grant_type=password", {
+        method: "POST",
+        headers: { "apikey": SB_ANON, "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email, password: pw })
+      }).then(function (r) { return r.text().then(function (t) { return { ok: r.ok, data: (function () { try { return JSON.parse(t); } catch (e) { return {}; } })() }; }); })
+        .then(function (res) {
+          if (!res.ok) {
+            var m = res.data.error_description || res.data.msg || res.data.message || "邮箱或密码不正确";
+            throw new Error(m);
+          }
+          session = saveSession(res.data, email);
+          if (session.role !== "admin") {
+            try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
+            throw new Error("这个账号不是管理员，请用管理员账号登录");
+          }
+          return fetch(SB_URL + "/auth/v1/user", { headers: { "apikey": SB_ANON, "Authorization": "Bearer " + session.access_token } })
+            .then(function (r) { return r.json(); }).then(function (u) { showAdmin(u); });
+        }).catch(function (err) {
+          $("loginMsg").textContent = err.message || "登录失败";
+        }).then(function () {
+          $("loginBtn").disabled = false; $("loginBtn").textContent = "登录后台";
+        });
+    });
+
+    $("logoutBtn").addEventListener("click", function () {
+      if (session && session.access_token) {
+        fetch(SB_URL + "/auth/v1/logout", { method: "POST", headers: { "apikey": SB_ANON, "Authorization": "Bearer " + session.access_token } }).catch(function () {});
+      }
+      try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
+      session = null; me = null;
+      $("loginPassword").value = "";
+      showLogin();
+    });
+
+    // 标签切换
+    document.querySelectorAll(".tab").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var t = b.dataset.tab;
+        document.querySelectorAll(".tab").forEach(function (x) { x.classList.toggle("active", x === b); });
+        $("tab-apps").hidden = t !== "apps";
+        $("tab-users").hidden = t !== "users";
+        $("tab-site").hidden = t !== "site";
+        if (t === "users") loadUsers();
+        if (t === "site") loadSiteSettings();
+        if (t === "apps") loadApps();
+      });
+    });
+
+    // ---------- 应用管理 ----------
+    function loadApps() {
+      api("/rest/v1/apps?select=*&order=id.asc").then(function (rows) {
+        appRows = rows || [];
+        renderApps();
+      }).catch(function (err) { $("appCount").textContent = "加载失败：" + err.message; });
+    }
+
+    function renderApps() {
+      var q = $("appSearch").value.trim().toLowerCase();
+      var rows = appRows.filter(function (a) {
+        return !q || (String(a.n || "") + " " + String(a.u || "") + " " + String(a.d || "") + " " + String(a.r || "")).toLowerCase().indexOf(q) >= 0;
+      });
+      $("appCount").textContent = "共 " + rows.length + " 个";
+      $("appList").innerHTML = rows.map(function (a) {
+        var icon = a.i ? '<img class="ic" src="' + esc(iconUrl(a.i)) + '" alt="" loading="lazy" />' : '<span class="ic ph">—</span>';
+        var meta = a.r ? ("GitHub · " + a.r + (a.s != null ? " · ★" + a.s : "")) : (a.u || "无链接") + (a.t ? " · " + a.t : "");
+        return '<div class="row" data-id="' + a.id + '">' + icon +
+          '<div class="row-main"><div class="row-title">' + esc(a.n) + ' <small>' + esc(CATS[a.c] || a.c || "") + '</small></div>' +
+          '<div class="row-meta">' + esc(meta) + '</div></div>' +
+          '<div class="row-actions"><button type="button" data-edit="' + a.id + '">编辑</button><button type="button" class="danger" data-del="' + a.id + '">删除</button></div></div>';
+      }).join("") || '<p class="muted">没有匹配的应用</p>';
+    }
+
+    $("appSearch").addEventListener("input", renderApps);
+
+    $("appList").addEventListener("click", function (e) {
+      var editId = e.target.getAttribute("data-edit");
+      var delId = e.target.getAttribute("data-del");
+      if (editId) {
+        var a = appRows.find(function (x) { return String(x.id) === String(editId); });
+        if (a) openAppModal(a);
+      }
+      if (delId) {
+        var app = appRows.find(function (x) { return String(x.id) === String(delId); });
+        if (!app) return;
+        if (!confirm("确定删除「" + app.n + "」吗？")) return;
+        api("/rest/v1/apps?id=eq." + encodeURIComponent(delId), { method: "DELETE" })
+          .then(function () { loadApps(); })
+          .catch(function (err) { alert("删除失败：" + err.message); });
+      }
+    });
+
+    function openAppModal(a) {
+      editingId = a ? a.id : null;
+      $("appModalTitle").textContent = a ? "编辑应用" : "新增应用";
+      $("f_n").value = a ? (a.n || "") : "";
+      $("f_c").value = a ? (a.c || "mine") : "mine";
+      $("f_u").value = a ? (a.u || "") : "";
+      $("f_t").value = a ? (a.t || "") : "";
+      $("f_p").value = a ? (a.p || "") : "";
+      $("f_r").value = a ? (a.r || "") : "";
+      $("f_s").value = a && a.s != null ? a.s : 0;
+      $("f_h").value = a && a.h != null ? a.h : 0;
+      $("f_i").value = a ? (a.i || "") : "";
+      $("f_d").value = a ? (a.d || "") : "";
+      $("f_w").value = a ? (a.w || "") : "";
+      $("f_tutorial").value = a ? (a.tutorial || "") : "";
+      $("appMsg").textContent = "";
+      updateIconPreview();
+      $("appModal").hidden = false;
+    }
+
+    function updateIconPreview() {
+      var v = $("f_i").value.trim();
+      var img = $("f_icon_preview");
+      if (v) { img.src = iconUrl(v); img.hidden = false; } else { img.hidden = true; img.removeAttribute("src"); }
+    }
+    $("f_i").addEventListener("input", updateIconPreview);
+
+    $("f_icon_file").addEventListener("change", function () {
+      var file = this.files && this.files[0];
+      if (!file) return;
+      $("appMsg").textContent = "正在上传图标…";
+      uploadAsset(file, "icons").then(function (url) {
+        $("f_i").value = url;
+        updateIconPreview();
+        $("appMsg").textContent = "图标已上传";
+      }).catch(function (err) { $("appMsg").textContent = "上传失败：" + err.message; });
+    });
+
+    $("newAppBtn").addEventListener("click", function () { openAppModal(null); });
+    $("appCancelBtn").addEventListener("click", function () { $("appModal").hidden = true; });
+    $("appModal").addEventListener("click", function (e) { if (e.target === $("appModal")) $("appModal").hidden = true; });
+
+    $("appForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var n = $("f_n").value.trim();
+      if (!n) { $("appMsg").textContent = "名称不能为空"; return; }
+      var body = {
+        n: n,
+        u: $("f_u").value.trim() || null,
+        t: $("f_t").value.trim() || null,
+        p: $("f_p").value.trim() || null,
+        r: $("f_r").value.trim() || null,
+        s: parseInt($("f_s").value || "0", 10) || 0,
+        h: parseInt($("f_h").value || "0", 10) || 0,
+        c: $("f_c").value || "mine",
+        i: $("f_i").value.trim() || null,
+        d: $("f_d").value.trim() || null,
+        w: $("f_w").value.trim() || null,
+        tutorial: $("f_tutorial").value.trim() || null
+      };
+      $("appSaveBtn").disabled = true;
+      $("appMsg").textContent = "";
+      var p = editingId != null
+        ? api("/rest/v1/apps?id=eq." + encodeURIComponent(editingId), { method: "PATCH", body: body, prefer: "return=minimal" })
+        : api("/rest/v1/apps", { method: "POST", body: body, prefer: "return=minimal" });
+      p.then(function () {
+        $("appModal").hidden = true;
+        loadApps();
+      }).catch(function (err) {
+        $("appMsg").textContent = "保存失败：" + err.message;
+      }).then(function () { $("appSaveBtn").disabled = false; });
+    });
+
+    // ---------- 注册用户 ----------
+    function loadUsers() {
+      $("userCount").textContent = "加载中…";
+      $("userList").innerHTML = "";
+      api("/rest/v1/rpc/admin_list_users", { method: "POST", body: {} }).then(function (rows) {
+        renderUsers(rows || []);
+      }).catch(function (err) {
+        $("userCount").textContent = "";
+        $("userList").innerHTML = '<p class="muted">加载用户失败：' + esc(err.message) + '</p>';
+      });
+    }
+
+    function renderUsers(rows) {
+      $("userCount").textContent = "共 " + rows.length + " 个注册用户";
+      $("userList").innerHTML = rows.map(function (u) {
+        var banned = u.banned_until && new Date(u.banned_until) > new Date();
+        var self = me && me.id === u.id;
+        return '<div class="row"><div class="row-main"><div class="row-title">' + esc(u.email || "（无邮箱）") +
+          (self ? ' <small>（我）</small>' : '') + ' <small class="' + (banned ? 'bad' : 'ok') + '">' + (banned ? '已禁用' : '正常') + '</small></div>' +
+          '<div class="row-meta">注册 ' + fmtDate(u.created_at) + ' · 最近登录 ' + fmtDate(u.last_sign_in_at) + '</div></div>' +
+          (self ? '' : '<div class="row-actions"><button type="button" data-ban="' + u.id + '" data-b="' + (banned ? '0' : '1') + '">' + (banned ? '解禁' : '禁用') + '</button>' +
+          '<button type="button" class="danger" data-deluser="' + u.id + '">删除</button></div>') + '</div>';
+      }).join("") || '<p class="muted">还没有注册用户</p>';
+    }
+
+    $("reloadUsersBtn").addEventListener("click", loadUsers);
+    $("userList").addEventListener("click", function (e) {
+      var banId = e.target.getAttribute("data-ban");
+      var delId = e.target.getAttribute("data-deluser");
+      if (banId) {
+        var ban = e.target.getAttribute("data-b") === "1";
+        e.target.disabled = true;
+        api("/rest/v1/rpc/admin_set_user_banned", { method: "POST", body: { target_id: banId, ban: ban } })
+          .then(function () { loadUsers(); })
+          .catch(function (err) { alert("操作失败：" + err.message); e.target.disabled = false; });
+      }
+      if (delId) {
+        if (!confirm("确定删除这个用户吗？删除后不能恢复。")) return;
+        e.target.disabled = true;
+        api("/rest/v1/rpc/admin_delete_user", { method: "POST", body: { target_id: delId } })
+          .then(function () { loadUsers(); })
+          .catch(function (err) { alert("删除失败：" + err.message); e.target.disabled = false; });
+      }
+    });
+
+    // ---------- 网站资料 ----------
+    function loadSiteSettings() {
+      $("siteMsg").textContent = "";
+      api("/rest/v1/site_settings?id=eq.1&select=*").then(function (rows) {
+        var s = (rows && rows[0]) || {};
+        $("s_name").value = s.name || "";
+        $("s_tagline").value = s.tagline || "";
+        $("s_bio").value = s.bio || "";
+        $("s_email").value = s.contact_email || "";
+        $("s_qq").value = s.contact_qq || "";
+        $("s_avatar_url").value = s.avatar_url || "";
+        updateAvatarPreview();
+      }).catch(function (err) { $("siteMsg").textContent = "加载失败：" + err.message; });
+    }
+
+    function updateAvatarPreview() {
+      var v = $("s_avatar_url").value.trim();
+      $("s_avatar_preview").src = v || "avatar.jpg";
+    }
+    $("s_avatar_url").addEventListener("input", updateAvatarPreview);
+
+    $("s_avatar_file").addEventListener("change", function () {
+      var file = this.files && this.files[0];
+      if (!file) return;
+      $("siteMsg").textContent = "正在上传头像…";
+      uploadAsset(file, "avatar").then(function (url) {
+        $("s_avatar_url").value = url;
+        updateAvatarPreview();
+        $("siteMsg").textContent = "头像已上传，记得点保存";
+        $("siteMsg").className = "msg ok";
+      }).catch(function (err) {
+        $("siteMsg").textContent = "上传失败：" + err.message;
+        $("siteMsg").className = "msg";
+      });
+    });
+
+    $("siteForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      $("siteMsg").className = "msg";
+      var body = {
+        name: $("s_name").value.trim(),
+        tagline: $("s_tagline").value.trim(),
+        bio: $("s_bio").value.trim(),
+        contact_email: $("s_email").value.trim(),
+        contact_qq: $("s_qq").value.trim(),
+        avatar_url: $("s_avatar_url").value.trim() || "avatar.jpg"
+      };
+      $("saveSiteBtn").disabled = true;
+      api("/rest/v1/site_settings?id=eq.1", { method: "PATCH", body: body, prefer: "return=minimal" })
+        .then(function () {
+          $("siteMsg").textContent = "已保存，网站刷新后生效";
+          $("siteMsg").className = "msg ok";
+        }).catch(function (err) {
+          $("siteMsg").textContent = "保存失败：" + err.message;
+        }).then(function () { $("saveSiteBtn").disabled = false; });
+    });
+
+    checkAdmin();
+  </script>
+</body>
+</html>

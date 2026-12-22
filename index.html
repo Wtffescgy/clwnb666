@@ -1,0 +1,1512 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>陈LW 的小站 · GitHub 收藏与 App 清单</title>
+  <meta name="description" content="陈LW 的小站：GitHub 收藏的项目和手机里在用的 App，附带用法" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%9F%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root { --ease: cubic-bezier(.22, 1, .36, 1); }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    a, button, input { -webkit-tap-highlight-color: transparent; }
+    @keyframes pageFade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes pageIn { from { opacity: 0; transform: translateY(8px) scale(.992); } to { opacity: 1; transform: none; } }
+    @keyframes authIn { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      color: #e8ecf8;
+      background:
+        radial-gradient(1100px 760px at 8% 4%, #1e2a78 0%, transparent 60%),
+        radial-gradient(900px 700px at 92% 96%, #0f6b6b 0%, transparent 55%),
+        #080c18;
+      overflow-x: hidden;
+    }
+    .orbs { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .45; }
+    .orb.a { width: 360px; height: 360px; left: -120px; top: -80px; background: #5b8cff; }
+    .orb.b { width: 300px; height: 300px; right: -100px; bottom: -90px; background: #35d0ba; }
+    .wrap { position: relative; max-width: 1060px; margin: 0 auto; padding: 44px 20px 36px; animation: pageIn .62s var(--ease) both; }
+    .hero { text-align: center; margin-bottom: 34px; }
+    .avatar {
+      width: 92px; height: 92px; margin: 0 auto 14px;
+      display: grid; place-items: center; overflow: hidden;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #5b8cff, #35d0ba);
+      box-shadow: 0 12px 30px rgba(80,140,255,.32);
+    }
+    .avatar img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    h1 { margin: 0; font-size: clamp(26px, 5vw, 34px); letter-spacing: .5px; }
+    .tagline { margin: 8px 0 0; font-size: 15px; color: #9fb0d6; }
+    .bio { margin: 14px auto 0; max-width: 620px; font-size: 14.5px; line-height: 1.8; color: #c9d4ee; }
+    .menu-btn {
+      position: fixed; top: 14px; right: 14px;
+      width: 44px; height: 44px; padding: 10px 9px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+      border-radius: 14px; cursor: pointer; z-index: 30;
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      transition: background .25s ease, transform .25s var(--ease), border-color .25s ease;
+    }
+    .menu-btn:hover { background: rgba(255,255,255,.14); }
+    .menu-btn:active { transform: scale(.94); }
+    .menu-btn span { display: block; width: 100%; height: 2.5px; border-radius: 2px; background: #e8ecf8; }
+    .drawer-mask {
+      position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 40;
+      opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s ease;
+    }
+    .drawer-mask.open { opacity: 1; visibility: visible; }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(290px, 82vw);
+      display: flex; flex-direction: column; padding: 18px 14px 16px; z-index: 50;
+      background: #0e1426; border-left: 1px solid rgba(255,255,255,.12);
+      box-shadow: -20px 0 60px rgba(0,0,0,.45);
+      transform: translateX(105%); transition: transform .3s ease;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer { overflow-y: auto; }
+    .sec-title { margin: 12px 6px 6px; font-size: 12px; font-weight: 700; letter-spacing: .4px; color: #8fa1c7; }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 12px; font-size: 15px; font-weight: 700; }
+    .drawer-close {
+      width: 34px; height: 34px; border-radius: 10px; cursor: pointer;
+      border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); color: #e8ecf8; font-size: 15px;
+    }
+    .menu-list { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
+    .menu-item {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; padding: 12px 14px; text-align: left; cursor: pointer;
+      font-family: inherit; font-size: 14px; font-weight: 600; color: #dbe6ff;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 12px;
+      transition: background .2s ease, border-color .2s ease, transform .28s var(--ease), color .2s ease;
+    }
+    .menu-item:hover { background: rgba(255,255,255,.11); }
+    .menu-item small { font-weight: 500; color: #8fa1c7; }
+    .menu-item.active { background: #5b8cff; border-color: #5b8cff; color: #fff; }
+    .menu-item.active small { color: rgba(255,255,255,.85); }
+    .drawer-foot { margin-top: auto; padding-top: 14px; }
+    .drawer-mail {
+      display: block; text-align: center; padding: 12px 10px; text-decoration: none;
+      border-radius: 12px; font-size: 13.5px; font-weight: 600;
+      color: #a9ecdf; background: rgba(53,208,186,.1); border: 1px solid rgba(53,208,186,.3);
+      transition: background .2s ease, transform .25s var(--ease);
+    }
+    .drawer-mail:hover { background: rgba(53,208,186,.18); transform: translateY(-1px); }
+    .search-box { position: relative; max-width: 620px; margin: 20px auto 0; }
+    .search-box input {
+      width: 100%; padding: 13px 46px 13px 44px;
+      font-family: inherit; font-size: 14.5px; color: #e8ecf8;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16);
+      border-radius: 999px; outline: none; -webkit-appearance: none; appearance: none;
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      transition: border-color .15s, box-shadow .15s, background .15s;
+    }
+    .search-box input::placeholder { color: #8fa1c7; }
+    .search-box input:focus { border-color: #5b8cff; background: rgba(255,255,255,.11); box-shadow: 0 0 0 4px rgba(91,140,255,.18); }
+    .search-box input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+    .search-icon { position: absolute; left: 16px; top: 50%; width: 17px; height: 17px; transform: translateY(-50%); color: #8fa1c7; pointer-events: none; }
+    .search-clear {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      width: 30px; height: 30px; border-radius: 50%; border: none; cursor: pointer;
+      font-family: inherit; font-size: 13px; line-height: 1;
+      color: #e8ecf8; background: rgba(255,255,255,.14);
+    }
+    .search-clear { transition: background .2s ease, transform .2s var(--ease); }
+    .search-clear:hover { background: rgba(255,255,255,.24); }
+    .search-clear:active { transform: translateY(-50%) scale(.9); }
+    .search-empty {
+      max-width: 620px; margin: 24px auto 0; padding: 20px 18px; text-align: center;
+      border-radius: 18px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+      animation: pageFade .3s ease both;
+    }
+    .search-empty[hidden] { display: none; }
+    .se-title { margin: 0; font-size: 14.5px; line-height: 1.6; color: #dbe6ff; word-break: break-word; }
+    .se-suggest { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 0; }
+    .se-suggest[hidden] { display: none; }
+    .se-suggest-item {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px 7px 8px;
+      font-family: inherit; font-size: 13.5px; font-weight: 600; color: #dbe6ff; cursor: pointer;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); border-radius: 999px;
+      transition: background .2s ease, border-color .2s ease, transform .25s var(--ease);
+    }
+    .se-suggest-item:hover { background: rgba(255,255,255,.14); border-color: rgba(91,140,255,.6); }
+    .se-suggest-item:active { transform: scale(.97); }
+    .se-suggest-item img { width: 24px; height: 24px; border-radius: 6px; object-fit: cover; display: block; }
+    .se-suggest-item .se-arrow { color: #8fa1c7; font-weight: 500; }
+    .se-note { margin: 14px 0 0; font-size: 13px; line-height: 1.7; color: #9fb0d6; }
+    .se-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 13px; }
+    .se-btn {
+      display: inline-block; padding: 9px 16px; border-radius: 999px; text-decoration: none; cursor: pointer;
+      font-family: inherit; font-size: 13px; font-weight: 700; color: #fff; background: #5b8cff; border: none;
+      transition: background .2s ease, transform .25s var(--ease);
+    }
+    .se-btn:hover { background: #6d9aff; }
+    .se-btn:active { transform: scale(.97); }
+    .se-btn.ghost { color: #dbe6ff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); }
+    .se-btn.ghost:hover { background: rgba(255,255,255,.15); }
+    .search-empty a.se-link { color: #9db9ff; }
+    .card.flash { animation: cardFlash 1.6s ease; }
+    @keyframes cardFlash {
+      0%, 100% { box-shadow: none; }
+      20%, 65% { box-shadow: 0 0 0 2px #5b8cff, 0 0 26px rgba(91,140,255,.45); }
+    }
+    .now { margin-top: 18px; font-size: 13px; color: #8fa1c7; }
+    .contact {
+      margin-top: 34px; padding: 24px 20px; text-align: center;
+      border-radius: 20px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+    }
+    .disclaimer {
+      margin-top: 16px; padding: 18px 20px; border-radius: 18px;
+      background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.09);
+    }
+    .disclaimer h3 { margin: 0 0 7px; font-size: 15px; color: #c9d4ee; }
+    .disclaimer p { margin: 0; font-size: 12.5px; line-height: 1.85; color: #8fa1c7; }
+    .disclaimer p + p { margin-top: 6px; }
+    .net-tip {
+      max-width: 700px; margin: 0 auto 16px; padding: 10px 14px; text-align: center;
+      font-size: 12.5px; line-height: 1.7; color: #8fa1c7;
+      background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.08); border-radius: 12px;
+    }
+    .drawer-profile {
+      display: block; margin-bottom: 8px; padding: 11px 10px; text-align: center; text-decoration: none;
+      font-size: 13.5px; font-weight: 600; color: #a9ecdf;
+      background: rgba(53,208,186,.1); border: 1px solid rgba(53,208,186,.3); border-radius: 12px;
+    }
+    .contact h3 { margin: 0 0 8px; font-size: 17px; }
+    .contact p { margin: 0 0 14px; font-size: 13.5px; line-height: 1.7; color: #c7d3ef; }
+    .mailbtn {
+      display: inline-block; padding: 11px 22px; border-radius: 999px; text-decoration: none;
+      background: #35d0ba; color: #062521; font-weight: 700; font-size: 14px;
+    }
+    button.drawer-mail { width: 100%; font-family: inherit; cursor: pointer; }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+    .contact-item {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; text-align: left;
+      border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+    }
+    .ci-label { flex: none; font-size: 13px; font-weight: 700; color: #9fb0d6; }
+    .ci-value { flex: 1; font-size: 14px; font-weight: 600; color: #e8ecf8; word-break: break-all; -webkit-user-select: all; user-select: all; }
+    .copy-btn, .action-btn {
+      flex: none; cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 600;
+      border: none; border-radius: 999px; padding: 6px 12px; text-decoration: none; display: inline-block;
+    }
+    .copy-btn { color: #062521; background: #35d0ba; transition: transform .2s var(--ease), filter .2s ease; }
+    .action-btn { color: #fff; background: #5b8cff; transition: transform .2s var(--ease), filter .2s ease; }
+    .copy-btn:hover, .action-btn:hover { filter: brightness(1.08); }
+    .copy-btn:active, .action-btn:active { transform: scale(.95); }
+    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 24px; }
+    .chip {
+      cursor: pointer; padding: 8px 15px;
+      font-family: inherit; font-size: 13px; font-weight: 600;
+      color: #dbe6ff; background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.16); border-radius: 999px;
+      transition: background .2s ease, transform .25s var(--ease), border-color .2s ease;
+    }
+    .chip:hover { background: rgba(255,255,255,.14); }
+    .chip:active { transform: scale(.96); }
+    .chip.active { background: #5b8cff; border-color: #5b8cff; color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+    .card {
+      display: flex; flex-direction: column; gap: 10px;
+      padding: 18px 18px 16px; border-radius: 18px;
+      background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.1);
+      animation: pageFade .4s ease both;
+      transition: transform .3s var(--ease), box-shadow .3s ease, border-color .25s ease, background .25s ease;
+    }
+    @media (hover: hover) {
+      .card:hover { transform: translateY(-3px); border-color: rgba(91,140,255,.42); box-shadow: 0 16px 38px rgba(0,0,0,.28); }
+    }
+    .card.hide { display: none; }
+    .card .more { align-self: flex-start; font-size: 12.5px; font-weight: 600; color: #9db9ff; text-decoration: none; }
+    .card .more:hover { color: #c2d4ff; }
+    .head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .title { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .app-icon {
+      width: 36px; height: 36px; flex: none;
+      border-radius: 9px; object-fit: cover; display: block;
+      box-shadow: 0 2px 8px rgba(0,0,0,.25);
+    }
+    .head h2 { margin: 0; font-size: 16.5px; font-weight: 650; letter-spacing: .2px; }
+    .head h2 a { color: inherit; text-decoration: none; }
+    .head h2 a:hover { color: #9db9ff; }
+    .stars { flex: none; font-size: 12px; color: #8fa1c7; }
+    .desc { margin: 0; font-size: 13.5px; line-height: 1.65; color: #c7d3ef; }
+    .use code, .desc code { overflow-wrap: anywhere; word-break: break-word; }
+    .use {
+      margin: 0; padding: 9px 11px;
+      font-size: 13px; line-height: 1.7; color: #a9ecdf;
+      background: rgba(53,208,186,.085);
+      border-left: 3px solid rgba(53,208,186,.55);
+      border-radius: 0 10px 10px 0;
+    }
+    .use b { margin-right: 5px; font-weight: 700; color: #7ff0df; }
+    code {
+      padding: 1px 5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .9em; background: rgba(255,255,255,.09); border-radius: 5px;
+    }
+    footer { margin-top: 36px; text-align: center; font-size: 12px; color: #7f8fb5; }
+    footer a { color: #a9b9de; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 560px) {
+      .wrap { padding: 32px 14px 28px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+    body.locked { overflow: hidden; }
+    .auth-gate {
+      position: fixed; inset: 0; z-index: 100; display: none;
+      align-items: center; justify-content: center; padding: 22px 16px; overflow-y: auto;
+      background:
+        radial-gradient(900px 620px at 10% 8%, #1e2a78 0%, transparent 62%),
+        radial-gradient(700px 560px at 90% 96%, #0f6b6b 0%, transparent 58%),
+        #080c18;
+    }
+    body.locked .auth-gate { display: flex; }
+    .auth-card {
+      width: 100%; max-width: 380px; padding: 26px 24px 20px; text-align: center;
+      border-radius: 24px; background: rgba(16,22,40,.94); border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 24px 60px rgba(0,0,0,.45);
+    }
+    .auth-avatar { width: 62px; height: 62px; margin: 0 auto 12px; border-radius: 50%; overflow: hidden; box-shadow: 0 8px 24px rgba(80,140,255,.28); }
+    .auth-avatar img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .auth-title { margin: 0; font-size: 20px; letter-spacing: .4px; color: #e8ecf8; }
+    .auth-sub { margin: 6px 0 18px; font-size: 13px; color: #9fb0d6; }
+    .auth-tabs { display: flex; padding: 4px; margin-bottom: 16px; border-radius: 12px; background: rgba(255,255,255,.06); }
+    .auth-tab {
+      flex: 1; padding: 9px 0; border: none; border-radius: 9px; background: transparent; cursor: pointer;
+      font-family: inherit; font-size: 14px; font-weight: 600; color: #9fb0d6;
+      transition: background .2s ease, color .2s ease;
+    }
+    .auth-tab.active { background: #5b8cff; color: #fff; }
+    .auth-field { display: block; margin-bottom: 12px; text-align: left; }
+    .auth-field[hidden] { display: none; }
+    .auth-field > span { display: block; margin-bottom: 5px; font-size: 12.5px; font-weight: 600; color: #9fb0d6; }
+    .auth-field input {
+      width: 100%; padding: 11px 12px; font-family: inherit; font-size: 15px; color: #e8ecf8;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15); border-radius: 12px;
+      outline: none; -webkit-appearance: none; appearance: none;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .auth-field input:focus { border-color: #5b8cff; box-shadow: 0 0 0 3px rgba(91,140,255,.18); }
+    .captcha-row { display: flex; align-items: center; gap: 8px; }
+    .captcha-q {
+      flex: 1; min-width: 0; padding: 11px 8px; text-align: center; white-space: nowrap;
+      font-size: 15px; font-weight: 700; color: #a9ecdf;
+      background: rgba(53,208,186,.08); border: 1px solid rgba(53,208,186,.25); border-radius: 12px;
+    }
+    .captcha-row input { width: 72px; flex: none; text-align: center; }
+    .captcha-refresh {
+      flex: none; padding: 10px 9px; border-radius: 10px; cursor: pointer;
+      border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.07); color: #dbe6ff;
+      font-family: inherit; font-size: 12px;
+    }
+    .auth-error { min-height: 18px; margin: 2px 0 8px; text-align: left; font-size: 12.5px; line-height: 1.5; color: #ff9b9b; }
+    .auth-submit {
+      width: 100%; padding: 12px; border: none; border-radius: 12px; cursor: pointer;
+      background: #5b8cff; color: #fff; font-family: inherit; font-size: 15px; font-weight: 700;
+      transition: background .2s ease, transform .2s var(--ease);
+    }
+    .auth-submit:hover { background: #6d9aff; }
+    .auth-submit:active { transform: scale(.98); }
+    .auth-submit:disabled { opacity: .6; cursor: default; }
+    .auth-note { margin: 12px 0 0; font-size: 12px; line-height: 1.6; color: #8fa1c7; }
+    .acct-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 8px; padding: 9px 10px; border-radius: 12px;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+      font-size: 12px; color: #9fb0d6;
+    }
+    .drawer-admin {
+      display: block; margin-bottom: 8px; padding: 11px 10px; text-align: center; text-decoration: none;
+      font-size: 13.5px; font-weight: 600; color: #dbe6ff;
+      background: rgba(91,140,255,.16); border: 1px solid rgba(91,140,255,.35); border-radius: 12px;
+    }
+    .drawer-admin[hidden] { display: none; }
+    .acct-row > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .acct-row button {
+      flex: none; padding: 5px 10px; border-radius: 999px; cursor: pointer;
+      border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.07);
+      color: #dbe6ff; font-family: inherit; font-size: 11.5px;
+    }
+    .login-top {
+      position: fixed; top: 14px; right: 68px; z-index: 30;
+      padding: 0 14px; height: 44px; border-radius: 999px; cursor: pointer;
+      font-family: inherit; font-size: 13px; font-weight: 600; color: #e8ecf8;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      transition: background .2s ease, transform .25s var(--ease);
+    }
+    .login-top:hover { background: rgba(255,255,255,.14); }
+    .login-top:active { transform: scale(.96); }
+    .login-top[hidden] { display: none; }
+    .scroll-brand {
+      position: fixed; top: 12px; left: 14px; z-index: 29;
+      display: flex; align-items: center; gap: 8px; padding: 5px 13px 5px 5px;
+      border-radius: 999px; text-decoration: none; color: #e8ecf8;
+      background: rgba(12,18,34,.82); border: 1px solid rgba(255,255,255,.15);
+      font-size: 13px; font-weight: 700; white-space: nowrap;
+      opacity: 0; transform: translateY(-10px) scale(.96); pointer-events: none;
+      transition: opacity .32s var(--ease), transform .32s var(--ease);
+    }
+    .scroll-brand img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; display: block; }
+    body.scrolled .scroll-brand { opacity: 1; transform: none; pointer-events: auto; }
+    .ip-badge {
+      position: fixed; left: 12px; bottom: 12px; z-index: 25;
+      max-width: 76vw; padding: 6px 10px; border-radius: 999px;
+      font-size: 11.5px; line-height: 1.2; color: #9fb0d6; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis;
+      background: rgba(12,18,34,.75); border: 1px solid rgba(255,255,255,.12);
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    }
+    .ip-badge[hidden] { display: none; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; }
+    .card-foot .upd { font-size: 11.5px; color: #7f8fb5; white-space: nowrap; }
+    .auth-card { position: relative; animation: authIn .36s var(--ease) both; }
+    .auth-close {
+      position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.07);
+      color: #dbe6ff; font-family: inherit; font-size: 14px; cursor: pointer;
+    }
+    .auth-close:hover { background: rgba(255,255,255,.14); }
+    @media (prefers-color-scheme: light) {
+      body {
+        color: #16203a;
+        background:
+          radial-gradient(1100px 760px at 8% 4%, #dbe5ff 0%, transparent 60%),
+          radial-gradient(900px 700px at 92% 96%, #c9f5ee 0%, transparent 55%),
+          #f6f8fc;
+      }
+      .tagline { color: #5a6b8c; }
+      .bio { color: #3d4a66; }
+      .menu-btn { background: rgba(255,255,255,.8); border-color: rgba(20,30,60,.12); }
+      .menu-btn span { background: #16203a; }
+      .drawer { background: #f6f8fc; border-left-color: rgba(20,30,60,.08); }
+      .sec-title { color: #6b7a99; }
+      .drawer-close, .menu-item { color: #16203a; background: rgba(255,255,255,.72); border-color: rgba(20,30,60,.1); }
+      .menu-item.active { color: #fff; }
+      .menu-item small { color: #6b7a99; }
+      .drawer-mail { color: #0d5b54; background: rgba(15,120,110,.08); border-color: rgba(15,120,110,.25); }
+      .search-box input { color: #16203a; background: rgba(255,255,255,.85); border-color: rgba(20,30,60,.14); }
+      .search-box input::placeholder { color: #7a88a5; }
+      .search-icon { color: #6b7a99; }
+      .search-clear { color: #16203a; background: rgba(20,30,60,.1); }
+      .search-empty { background: rgba(255,255,255,.78); border-color: rgba(20,30,60,.08); }
+      .se-title { color: #16203a; }
+      .se-suggest-item { color: #16203a; background: rgba(255,255,255,.85); border-color: rgba(20,30,60,.12); }
+      .se-suggest-item:hover { background: #fff; }
+      .se-suggest-item .se-arrow { color: #6b7a99; }
+      .se-note { color: #5a6b8c; }
+      .se-btn.ghost { color: #2c3a5c; background: rgba(255,255,255,.85); border-color: rgba(20,30,60,.12); }
+      .se-btn.ghost:hover { background: #fff; }
+      .search-empty a.se-link { color: #2f5bd0; }
+      .now { color: #6b7a99; }
+      .contact { background: rgba(255,255,255,.75); border-color: rgba(20,30,60,.08); }
+      .disclaimer { background: rgba(255,255,255,.6); border-color: rgba(20,30,60,.08); }
+      .disclaimer h3 { color: #2c3a5c; }
+      .disclaimer p { color: #5a6b8c; }
+      .net-tip { color: #5a6b8c; background: rgba(255,255,255,.6); border-color: rgba(20,30,60,.08); }
+      .drawer-profile { color: #0d5b54; background: rgba(15,120,110,.08); border-color: rgba(15,120,110,.25); }
+      .card .more { color: #2f5bd0; }
+      .contact p { color: #3d4a66; }
+      .contact-item { background: rgba(255,255,255,.8); border-color: rgba(20,30,60,.08); }
+      .ci-label { color: #5a6b8c; }
+      .ci-value { color: #16203a; }
+      .mailbtn { color: #fff; }
+      .chip { color: #2c3a5c; background: rgba(255,255,255,.85); border-color: rgba(20,30,60,.12); }
+      .chip:hover { background: #fff; }
+      .chip.active { color: #fff; }
+      .card { background: rgba(255,255,255,.78); border-color: rgba(20,30,60,.08); box-shadow: 0 14px 40px rgba(30,50,100,.07); }
+      .card:hover { border-color: rgba(47,91,208,.35); box-shadow: 0 18px 44px rgba(30,50,100,.16); }
+      .menu-item:hover { background: #fff; }
+      .se-suggest-item:hover { background: #fff; }
+      .se-btn.ghost:hover { background: #fff; }
+      .head h2 a:hover { color: #2f5bd0; }
+      .stars { color: #6b7a99; }
+      .desc { color: #3d4a66; }
+      .use { color: #0d5b54; background: rgba(15,120,110,.08); border-left-color: rgba(15,120,110,.45); }
+      .use b { color: #0f7a70; }
+      code { background: rgba(20,30,60,.07); }
+      footer { color: #7a88a5; }
+      footer a { color: #3d4a66; }
+      .auth-gate {
+        background:
+          radial-gradient(900px 620px at 10% 8%, #dbe5ff 0%, transparent 62%),
+          radial-gradient(700px 560px at 90% 96%, #c9f5ee 0%, transparent 58%),
+          #f6f8fc;
+      }
+      .auth-card { background: rgba(255,255,255,.96); border-color: rgba(20,30,60,.1); box-shadow: 0 24px 60px rgba(30,50,100,.16); }
+      .auth-title { color: #16203a; }
+      .auth-sub, .auth-note, .auth-field > span { color: #5a6b8c; }
+      .auth-tabs { background: rgba(20,30,60,.06); }
+      .auth-tab { color: #5a6b8c; }
+      .auth-tab.active { color: #fff; }
+      .auth-field input { color: #16203a; background: #fff; border-color: rgba(20,30,60,.14); }
+      .captcha-q { color: #0d5b54; background: rgba(15,120,110,.08); border-color: rgba(15,120,110,.25); }
+      .captcha-refresh, .acct-row button { color: #2c3a5c; background: rgba(255,255,255,.85); border-color: rgba(20,30,60,.12); }
+      .auth-error { color: #cf2f2f; }
+      .acct-row { color: #5a6b8c; background: rgba(255,255,255,.75); border-color: rgba(20,30,60,.08); }
+      .drawer-admin { color: #2c3a5c; background: rgba(91,140,255,.12); border-color: rgba(91,140,255,.3); }
+      .login-top { color: #2c3a5c; background: rgba(255,255,255,.85); border-color: rgba(20,30,60,.12); }
+      .scroll-brand { color: #16203a; background: rgba(255,255,255,.9); border-color: rgba(20,30,60,.12); }
+      .ip-badge { color: #5a6b8c; background: rgba(255,255,255,.8); border-color: rgba(20,30,60,.1); }
+      .card-foot .upd { color: #7a88a5; }
+      .auth-close { color: #16203a; background: rgba(20,30,60,.05); border-color: rgba(20,30,60,.12); }
+    }
+    button:focus-visible, a:focus-visible { outline: 2px solid #5b8cff; outline-offset: 2px; border-radius: 6px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .001ms !important; animation-delay: 0ms !important;
+        transition-duration: .001ms !important; transition-delay: 0ms !important;
+      }
+      .card { animation: none !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <button class="login-top" id="loginTop" type="button">登录 / 注册</button>
+  <a class="scroll-brand" id="scrollBrand" href="./" aria-label="陈陆炜的小站">
+    <img id="brandAvatar" src="avatar.jpg" alt="" />
+    <span>陈陆炜の小站</span>
+  </a>
+  <div class="ip-badge" id="ipBadge" hidden></div>
+  <div class="auth-gate" id="authGate">
+    <div class="auth-card">
+      <button class="auth-close" id="authClose" type="button" aria-label="关闭">✕</button>
+      <div class="auth-avatar"><img src="avatar.jpg" alt="陈LW 的头像" /></div>
+      <h2 class="auth-title">陈LW 的小站</h2>
+      <p class="auth-sub">登录后查看收藏的 App 和项目</p>
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" id="tabLogin" type="button" role="tab" aria-selected="true">登录</button>
+        <button class="auth-tab" id="tabSignup" type="button" role="tab" aria-selected="false">注册</button>
+      </div>
+      <form id="authForm" novalidate>
+        <label class="auth-field">
+          <span>邮箱</span>
+          <input id="authEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required />
+        </label>
+        <label class="auth-field">
+          <span>密码</span>
+          <input id="authPassword" type="password" autocomplete="current-password" placeholder="至少 6 位" required />
+        </label>
+        <label class="auth-field" id="authConfirmWrap" hidden>
+          <span>确认密码</span>
+          <input id="authPassword2" type="password" autocomplete="new-password" placeholder="再输一遍密码" />
+        </label>
+        <div class="auth-field">
+          <span>人机验证</span>
+          <div class="captcha-row">
+            <span class="captcha-q" id="captchaQ">3 + 4 = ?</span>
+            <input id="authCaptcha" type="text" inputmode="numeric" autocomplete="off" placeholder="答案" aria-label="人机验证答案" />
+            <button class="captcha-refresh" id="captchaRefresh" type="button">换一题</button>
+          </div>
+        </div>
+        <p class="auth-error" id="authError" role="alert"></p>
+        <button class="auth-submit" id="authSubmit" type="submit">登录</button>
+      </form>
+      <p class="auth-note" id="authNote">用邮箱和密码登录；没有账号就点「注册」，注册后直接进入，不会发邮件。</p>
+    </div>
+  </div>
+
+  <div class="orbs" aria-hidden="true">
+    <span class="orb a"></span>
+    <span class="orb b"></span>
+  </div>
+
+  <div class="wrap">
+    <button class="menu-btn" id="menuBtn" aria-label="打开分类菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+    <header class="hero">
+      <div class="avatar"><img id="avatarImg" src="avatar.jpg" alt="陈LW 的头像" /></div>
+      <h1 id="siteName">陈LW</h1>
+      <p class="tagline" id="siteTagline">欢迎来到陈LW的小站 👋</p>
+      <p class="bio" id="siteBio">这里收录了我 GitHub 上收藏的开源项目，还有手机里在用的 App —— 每个都配了图标、链接和一句用法。想找好用的 iOS 折腾工具、阅读音乐 App、自托管服务或科学上网工具，从这里翻就行。</p>
+      <div class="search-box" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>
+        <input id="searchInput" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="搜索 App、项目或用法，多个词用空格隔开" aria-label="搜索 App、项目或用法" />
+        <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索" hidden>✕</button>
+      </div>
+      <div class="now" id="now"></div>
+    </header>
+
+    <p class="net-tip">提示：如果点开链接或打开应用时打不开，可能是网络环境问题，请自行更换节点后再试。</p>
+
+    <main class="grid" id="grid"></main>
+    <div class="search-empty" id="searchEmpty" hidden>
+      <p class="se-title" id="seTitle"></p>
+      <div class="se-suggest" id="seSuggest" hidden></div>
+      <p class="se-note" id="seNote"></p>
+      <div class="se-actions">
+        <a class="se-btn" id="seMail" href="#">📮 推荐给作者</a>
+        <button class="se-btn ghost" id="seCopy" type="button">复制推荐内容</button>
+      </div>
+    </div>
+
+    <section class="contact" id="contact">
+      <h3>有意见，或者想添加 App？</h3>
+      <p>哪个链接不对、想加什么 App、哪里想改，用下面任一方式找我，点「复制」就行。</p>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <span class="ci-label">📮 邮箱</span>
+          <span class="ci-value" id="contactEmail">s3445861246@163.com</span>
+          <a class="action-btn" id="emailJump" href="mailto:s3445861246@163.com?subject=%E7%BD%91%E7%AB%99%E5%8F%8D%E9%A6%88">跳转</a>
+          <button class="copy-btn" id="emailCopy" type="button" data-copy="s3445861246@163.com">复制</button>
+        </div>
+        <div class="contact-item">
+          <span class="ci-label">🐧 QQ</span>
+          <span class="ci-value" id="contactQQ">2233211523</span>
+          <a class="action-btn" id="qqJump" href="mqqwpa://im/chat?chat_type=wpa&amp;uin=2233211523&amp;version=1&amp;src_type=web">跳转</a>
+          <button class="copy-btn" id="qqCopy" type="button" data-copy="2233211523">复制</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="disclaimer" id="disclaimer">
+      <h3>免责声明</h3>
+      <p>本站只是个人的 App 与项目推荐、收藏分享页面，内容均整理自网络，仅供学习交流使用；本站不提供任何资源下载，与任何项目、开发者、商家均没有任何盈利关系。使用本站推荐的软件、网站或服务时，请自行判断并承担风险。</p>
+      <p>侵权处理：如果本站内容侵犯了你的合法权益，请通过页面下方的邮箱或 QQ 联系我，说明具体内容，我会尽快核实并删除。</p>
+    </section>
+
+    <footer>© <span id="year">2026</span> 陈LW · <a href="https://github.com/Wtffescgy" target="_blank" rel="noopener">GitHub</a> · <a href="#contact">联系 / 反馈</a> · <a href="#disclaimer">免责声明</a> · <span>clwnb666.xyz</span></footer>
+  </div>
+
+  <div class="drawer-mask" id="mask"></div>
+  <aside class="drawer" id="drawer" aria-label="分类菜单">
+    <div class="drawer-head"><span>浏览</span><button class="drawer-close" id="closeBtn" aria-label="关闭菜单">✕</button></div>
+    <div class="sec-title">按应用类型</div>
+    <div class="menu-list" id="menuCat"></div>
+    <div class="sec-title">按跳转类型</div>
+    <div class="menu-list" id="menuLink"></div>
+    <div class="drawer-foot">
+      <a class="drawer-profile" id="profileLink" href="profile.html">👤 个人主页 / 设置</a>
+      <a class="drawer-admin" id="adminLink" href="admin.html" hidden>⚙️ 管理员后台</a>
+      <div class="acct-row"><span>👤 <span id="acctEmail">—</span></span><button type="button" id="logoutBtn">退出</button></div>
+      <button class="drawer-mail" id="contactBtn" type="button">📮 联系 / 反馈</button>
+    </div>
+  </aside>
+
+  <script>
+    const APPS = [
+      { n: "Drift", u: "https://github.com/soci-art/Drift", r: "soci-art/Drift", s: 16, c: "ios", i: "drift.jpg", d: "Drift 是一款刷交互壁纸和视频壁纸的 App，覆盖 iOS 17–27，支持多种刷入方式。", w: "装好后选要用的壁纸 / 视频壁纸，按仓库 README 里说的方式刷入。" },
+      { n: "iReloc", u: "https://github.com/copymuse/iReloc", r: "copymuse/iReloc", s: 1343, c: "ios", i: "ireloc.jpg", d: "iOS 外设级定位模拟（虚拟 Accessory GPS），用来改位置、走轨迹。", w: "按 README 配置外设通道注入坐标；跨城模拟时按提示屏蔽 gs-loc.apple.com 或飞行模式关 Wi-Fi，不然会被拉回真实位置。" },
+      { n: "Reloc", u: "https://github.com/Reukix/Reloc", r: "Reukix/Reloc", s: 5643, c: "ios", i: "reloc.jpg", d: "另一款 iOS 外设级定位模拟器（iAP2 / MFi-v3 / NMEA），支持轨迹和画中画提示。", w: "装好后选起终点开始轨迹定位；超过 15 km 要配防回弹规则或关 Wi-Fi；后台运行时间有限。" },
+      { n: "玻璃助手", u: "https://github.com/zhosix/LiquidGlassHelper", r: "zhosix/LiquidGlassHelper", s: 189, c: "ios", i: "glasshelper.jpg", d: "给直板 iPhone 上的微信、QQ、微博、小红书、B站等开启液态玻璃界面（iOS 26+）。", w: "用 SideKite / AltStore / SideStore 安装，勾选要开的 App，写完重启对应 App 生效。" },
+      { n: "WCLab", u: "https://github.com/huami1314/WCLab", r: "huami1314/WCLab", s: 1196, c: "ios", i: "wclab.jpg", d: "微信实验室：在 iPhone 上开关微信灰度实验（液态玻璃、首页搜索等），不注入不越狱。", w: "装好后按分类打开实验开关，写入后重启微信；改前自动备份，可一键还原。" },
+      { n: "MiniWatts", u: "https://github.com/ResistanceTo/MiniWatts", r: "ResistanceTo/MiniWatts", s: 673, c: "ios", i: "miniwatts.jpg", d: "电池 / 充电 / 温度仪表：看真实充电功率、入电功率和 30 个温度传感器。", w: "侧载安装后打开就能看实时读数（用了私有 API，只能自签安装）。" },
+      { n: "Husk", u: "https://github.com/Leviidev/Husk", r: "Leviidev/Husk", s: 3800, c: "ios", i: "husk.jpg", d: "Husk：在 iPhone / iPad 上运行 Android 应用和游戏的工具——自带翻译层直接跑 Android 的 64 位原生代码，跑不了的应用还能走 QEMU 模拟，免越狱，支持 iOS 15.5+。", w: "用 SideStore / AltStore / TrollStore 侧载安装（GitHub Releases 下载 Husk.ipa，或在 SideStore / AltStore 里添加源 <code>https://itslevii.dev/repo.json</code>）；装好后导入 APK（也支持 XAPK / APKM / OBB），点应用图标全屏运行，部分游戏需要开 JIT。" },
+      { n: "CarWithin", u: "https://github.com/xmz28/CarWithin", r: "xmz28/CarWithin", s: 1852, c: "ios", i: "carwithin.jpg", d: "在 iPhone 上直接运行和操作 CarPlay，还支持浏览器投屏、无线 CarLife 和兼容仪表。", w: "连 Wi-Fi 保存网络 → 点「启动 CarPlay」；在「设置 → 当前输出」选投屏目标；想锁屏继续去系统设置里打开「锁定时允许 CarPlay」。" },
+      { n: "WQManager", u: "https://github.com/hseons/WQManager", r: "hseons/WQManager", s: 483, c: "ios", i: "wqmanager.jpg", d: "iOS 26 免越狱的 App 数据管理器：备份、恢复、清缓存。", w: "选一个 App 把数据打包成 .wqbackup 备份；恢复时自动先备份再校验；Cleaner 里清 Caches 和 tmp。" },
+      { n: "WQ Toolkit", u: "https://github.com/MchinaMd57764/WQToolkit", r: "MchinaMd57764/WQToolkit", s: 136, c: "ios", i: "wqtoolkit.jpg", d: "基于 App Group 容器查询的 iOS 工具箱：文件浏览器 + 维护面板。", w: "下载 IPA 用自己的证书重签（要 App Group）后安装；可以浏览、复制、移动、重命名、删除容器里的文件。" },
+      { n: "Placard", u: "https://github.com/frs0n/placard", r: "frs0n/placard", s: 1025, c: "ios", i: "placard.jpg", d: "iOS 26–27 的 PosterBoard 壁纸管理：浏览、创建、导入 .tendies 壁纸。", w: "浏览社区壁纸或导入 .tendies 包；可以把最长 12 秒的视频做成动态壁纸，装好后到锁屏看。" },
+      { n: "GestaltEdit", u: "https://github.com/frs0n/GestaltEdit", r: "frs0n/GestaltEdit", s: 1442, c: "ios", i: "gestaltedit.jpg", d: "iOS 27 的 MobileGestalt 编辑器，带预设、字段编辑和备份。", w: "下载 IPA 用 iLoader 等签名安装（需开发者模式），选预设或直接改键值，改完重启。" },
+      { n: "可玩签", u: "https://i.kyzsalist.cn/", t: "官网", h: 17, c: "sign", i: "ksign.jpg", d: "iOS 签名工具：IPA 签名、证书管理、插件注入、资源修改和应用安装。", w: "打开官网安装，导入证书和 IPA 一键签名安装，还能注入插件、改图标名称。" },
+      { n: "3106", u: "https://github.com/QuinnTangO/3106", r: "QuinnTangO/3106", s: 66, c: "ios", i: "3106.jpg", d: "3106：无越狱的 iOS 容器管理工具（3105 的续作），可以浏览和管理应用容器 / App Group 数据、导入导出补丁、清理缓存、备份恢复，还能改壁纸和拨号主题。", w: "用 AltStore / SideStore / Sideloadly 等自签安装未签名 IPA（iOS 26.7+ / 27.x 签名时要保留 App Group entitlement）；装好先做备份，再在对应模块里改数据、打补丁、清缓存、换壁纸和拨号主题。" },
+      { n: "AirBeep", u: "https://github.com/LinkPass888/AirBeep", r: "LinkPass888/AirBeep", s: 1559, c: "ios", i: "airbeep.jpg", d: "自定义录音提示音：把 iPhone 通话录音的提示音静掉。", w: "打开先「备份原始提示音」，再点静音写入等长静音；想还原随时用备份恢复。" },
+      { n: "交互壁纸", u: "https://wallive2.18ir.cn/", t: "App Store", h: 14, c: "media", i: "jiaohu.jpg", d: "动态壁纸 App（也叫 Wallive）：自然风景、科技、治愈动画等风格，4K 动态壁纸。", w: "打开选喜欢的壁纸下载，设为壁纸即可（需要 iOS 26+）。" },
+      { n: "Mori", u: "https://github.com/coflyn/Mori", r: "coflyn/Mori", s: 621, c: "media", i: "mori.jpg", d: "从 16 个平台保存视频、图片、音频，无水印，全部在本机处理。", w: "复制视频 / 图片链接 → 打开 Mori 自动读剪贴板 → 保存到相册或音乐；IPA 用 AltStore 等侧载。" },
+      { n: "LCSign", u: "https://sign.lc/install", t: "官网", h: 18, c: "sign", i: "lcsign.jpg", d: "iOS 本地签名工具：IPA 导入、证书管理、重签名、插件注入，内置动态插件管理。", w: "打开 sign.lc/install 在线安装，导入证书和 IPA 签名安装。" },
+      { n: "全局高刷", u: "https://github.com/Yoroin/GlobalRefresh-PiP", r: "Yoroin/GlobalRefresh-PiP", s: 454, c: "ios", i: "global120.jpg", d: "用画中画悬浮窗辅助解锁 ProMotion 120Hz，支持隐藏悬浮窗、后台保活。", w: "安装后开一个画中画悬浮窗保持运行，高刷就能一直生效；悬浮窗大小可调或隐藏。" },
+      { n: "LiveContainer", u: "https://github.com/LiveContainer/LiveContainer", r: "LiveContainer/LiveContainer", s: 15677, c: "ios", i: "livecontainer.jpg", d: "不用安装就能运行 IPA 的容器，绕过 3 个自签 App 的限制。", w: "先用 SideStore 等装好 LiveContainer，再把 IPA 放进去直接运行；续签只需续容器本身。" },
+      { n: "牛蛙助手", u: "https://www.ios222.com/", t: "PC + 手机", h: 21, c: "sign", i: "niuwa.jpg", d: "苹果手机助手：定位 / 步数 / 照片模拟，Apple ID 签名证书，IPA 签名。", w: "电脑端装牛蛙助手，数据线连手机信任后：生成 ID 证书给 IPA 签名，也能改定位、步数。" },
+      { n: "MapMx", u: "https://apps.apple.com/cn/app/mapmx/id6451409413", t: "App Store", h: 5, c: "ios", i: "mapmx.jpg", d: "MapMx：配合「定位尾插」用的 iOS 改定位 App，国区 App Store 就能下。把尾插插到 iPhone 充电口，在 App 里连接设备、选好位置，就能修改手机定位。", w: "国区 App Store 搜 MapMx 下载；把定位尾插插到充电口，打开 App 连接设备，再在地图上选点改定位。尾插是单独买的硬件；新系统兼容性看 App 评论或问卖家。" },
+      { n: "漫蛙漫画", u: "https://manwajs.vip/", t: "官网", h: 10, c: "read", i: "manwa.jpg", d: "漫蛙漫画 App：二次元 / BL 漫画，支持书架收藏。", w: "打开官网发布页（manwajs.vip）拿最新地址或下载 App，进站后搜漫画或逛分类，收藏到书架，部分章节付费解锁。" },
+      { n: "栗子漫画", u: "https://gss6.lizimh.com/", t: "官网", h: 11, c: "read", i: "lizi.jpg", d: "栗子漫画：免费漫画阅读 App / 平台，全网漫画聚合一站畅读，海量漫画资源每日更新（在动漫共和国官网的「其他应用」里也有入口）。", w: "打开 gss6.lizimh.com 下载 App 或直接在线看，按分类或搜索找漫画；资源来自网络聚合，注意甄别。" },
+      { n: "WeBand", t: "App", h: 0, c: "watch", i: "weband.jpg", d: "腕上微博（WeBand）：Apple Watch 上的微博浏览器 / 客户端，把微博时间线搬到手表上，抬腕就能刷微博、看热搜和互动。", w: "在 Apple Watch 上安装后打开，登录微博账号就能直接在手表上刷时间线；请求直接发往微博官方服务器，不经过第三方。" },
+      { n: "悦音音乐", t: "开源", h: 0, c: "watch", i: "yueyin.jpg", d: "悦音音乐：专为 Apple Watch 打造的手表音乐播放器，抬腕就能选歌、切歌、调音量，跑步或散步时不用掏手机。", w: "在 Apple Watch 上安装后打开就能直接浏览和播放音乐，也能接管正在播放的歌曲；适合搭配手表本地歌曲或 iPhone 音乐库使用。" },
+      { n: "小豆", u: "https://apps.apple.com/cn/app/id6815582077", t: "App Store", h: 16, c: "ai", i: "xiaodou.jpg", d: "豆包旗下 AI 个人助理：问答、日程待办、生活服务、办公辅助。", w: "对话问问题，或说「加个明早 9 点提醒」；支持语音和文字，部分功能需订阅。" },
+      { n: "SideKite", u: "https://github.com/zhosix/sidekite", r: "zhosix/sidekite", s: 252, c: "sign", i: "sidekite.jpg", d: "全能、美观、高效的 iOS 端签名工具。", w: "用证书给 IPA 签名并安装；还能导出远程配对文件，配合桌面端 sidekitepair 用。" },
+      { n: "LocalDevVPN", u: "https://github.com/jkcoxson/LocalDevVPN", r: "jkcoxson/LocalDevVPN", s: 312, c: "net", i: "localdevvpn.jpg", d: "LocalDevVPN：本机回环 VPN 工具，SideStore / LiveContainer 自签续签时靠它把连接转回本机（10.7.0.1）。App Store 已全球下架，之前下过的可以在已购里重下，没有的话去找别人砸壳的最新版 IPA 侧载安装。", w: "装好后打开开关建立回环，SideStore / LiveContainer 里设备 IP 填 <code>10.7.0.1</code> 就能续签；已下架，想自己编译源码看 <code>jkcoxson/LocalDevVPN</code>（需要付费开发者账号的 VPN 权限），或者找砸壳版最新 IPA 安装，也可以改用 Shadowrocket / Loon 等代理工具的回环规则。" },
+      { n: "OSDWAN", u: "https://www.osdwan.cn/download", t: "官网", h: 7, c: "net", i: "osdwan.jpg", d: "企业 SD-WAN / 跨境网络客户端（不开放注册，要联系客服开账号）。", w: "装好后用开通的账号登录；Windows / macOS / iOS / Android 都有。" },
+      { n: "求原图", u: "https://ynvan.com", t: "网页工具", h: 2, c: "tool", i: "qiuyuantu.jpg", d: "求原图（Qiuyuantu）：网页版在线工具，不用装 App——粘贴分享链接就能提取无水印原图 / 视频，也能下载 QQ 音乐、网易云歌单和专辑封面，支持把动图封面和视频转成 GIF 或 Live Photo。", w: "打开 ynvan.com，粘贴分享链接或图片，自动解析原图 / 无水印视频；也能提取 QQ 音乐、网易云封面，以及转 GIF / Live Photo，免费不用登录。" },
+      { n: "PodHours", u: "https://github.com/Matrtex/PodHours-PodsStats", r: "Matrtex/PodHours-PodsStats", s: 10, c: "tool", i: "podhours.jpg", d: "耳机聆听报告：本机解析 Apple 健康数据，看 AirPods 累计听歌时长、音量等。", w: "从健康 App 导出数据，导入 PodHours 生成报告，不上传服务器。" },
+      { n: "Andarium", u: "https://github.com/imxieyi/Kernarium/releases/tag/andarium-1.3", r: "imxieyi/Kernarium", s: 3884, c: "ios", i: "andarium.jpg", d: "Andarium（Kernarium）：在 iPhone / iPad 上用真 Linux 内核原生跑 Android 的安卓虚拟机。", w: "去 Releases 下载最新 Andarium 1.3（IPA + Prebuilts），签名装好后把 APK 导入进去安装；支持多点触控、分辨率、快照和多 Profile。" },
+      { n: "OldOS", u: "https://github.com/zzanehip/The-OldOS-Project", r: "zzanehip/The-OldOS-Project", s: 3569, c: "ios", i: "oldos.jpg", d: "用 SwiftUI 复刻 iOS 4 的开源项目。", w: "用 Xcode 构建或装打包好的 IPA；打开后能在里面玩 iPod、地图、Safari 等 iOS 4 原生应用。" },
+      { n: "AuraRead", u: "https://apps.apple.com/cn/app/id6770079462", t: "App Store", h: 13, c: "read", i: "auraread.jpg", d: "本地小说阅读器：支持 TXT / EPUB / MOBI / PDF / CBZ / CBR / AZW3。", w: "导入书籍阅读，可开离线 AI 朗读（VITS / MeloTTS 等）、画中画跟读和锁屏控制。" },
+      { n: "动漫共和国", u: "https://www.oneghg.com/", t: "官网", h: 1, c: "media", i: "dongman.jpg", d: "动漫共和国（原 Guoguo）：集在线追番、智能推荐、多端同步于一体的动漫 App，海量日漫、国创、经典番剧和剧场版免费看，支持安卓、iOS 和 Windows。", w: "打开官网 www.oneghg.com 下载对应版本（iOS 走安装页 / IPA 签名安装，安卓下 APK）；装好后搜索或按分类找番，登录账号可多端同步进度。" },
+      { n: "NB 全能助手", u: "https://nbtool8.com/", t: "官网", h: 20, c: "sign", i: "nbhelper.jpg", d: "NB 全能助手（原 NB 助手）：iOS 自签 / 内测工具，支持用免费或付费 Apple ID 给 IPA 签名、证书管理、App Store 应用安装、Macho 查看、全局修改定位和 JIT（支持 iPhone 17 / iOS 26）。", w: "打开官网 nbtool8.com 下载安装；导入 IPA 选免费或付费 Apple ID 签名安装，还能管理证书、改全局定位和开 JIT。" },
+      { n: "GBox", u: "https://gbox.run/", t: "官网", h: 19, c: "sign", i: "gbox.jpg", d: "iOS 签名工具，支持 iOS 12.0–26，给 IPA 重签并安装。", w: "打开 gbox.run 下载安装，导入证书和 IPA 签名；iOS 16+ 先开开发者模式。" },
+      { n: "全能签", u: "https://sign.nuosike.com/signall", t: "官网", h: 22, c: "sign", i: "quannengqian.jpg", d: "iOS 开发调试 / 签名工具：证书管理、IPA 签名安装。", w: "从官网装好，导入证书和 IPA 后签名安装。" },
+      { n: "轻松签", t: "已下架", h: 23, c: "sign", i: "qingsongqian.jpg", d: "iOS 自签 / 签名工具：导入证书和 IPA 就能签名安装，也能改名称、图标、注入插件；另有免证书的轻松签+。目前已下架。", w: "已下架，官网和 App Store 都找不到；之前装过的还能继续用，想再用可以找备份 IPA，或者换用全能签、可玩签、GBox 等同类签名工具。" },
+      { n: "爱思助手", u: "https://www.i4.cn/", t: "官网", h: 26, c: "sign", i: "aisizhushou.jpg", d: "苹果设备管理助手（i4Tools）：刷机、备份、装应用、传文件。", w: "电脑端装爱思助手，数据线连手机信任后就能看设备信息、一键刷机、备份恢复、导照片。" },
+      { n: "Shadowrocket", u: "https://apps.apple.com/us/app/shadowrocket/id932747118", t: "App Store", h: 27, c: "net", i: "shadowrocket.jpg", d: "小火箭：iOS 代理客户端，支持 SS / VMess / VLESS / Trojan / Hysteria 等和规则分流。", w: "用美区等外区 Apple ID 在 App Store 购买下载，添加节点或导入订阅后点连接，可设置全局 / 配置分流。" },
+      { n: "Quantumult X", u: "https://apps.apple.com/us/app/quantumult-x/id1443988620", t: "App Store", h: 25, c: "net", i: "quantumultx.jpg", d: "圈 X：代理 + 规则分流 + MITM 重写 / 去广告的 iOS 网络工具。", w: "外区 App Store 购买下载，导入节点或订阅并配置分流；用 HTTPS 重写要先信任 MITM 证书。" },
+      { n: "Stash", u: "https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349", t: "App Store", h: 24, c: "net", i: "stash.jpg", d: "iOS 代理客户端，兼容 Clash 配置和规则。", w: "外区 App Store 购买下载，导入 Clash 订阅 / 配置文件后开连接。" },
+      { n: "直板也要玻璃", u: "https://github.com/VincentGan260/GlassForSlabs", r: "VincentGan260/GlassForSlabs", s: 251, c: "ios", i: "glassforslabs.jpg", d: "给直板 iPhone 批量设置微信、QQ、小红书等 App 的液态玻璃效果，支持状态检查和还原。", w: "安装后选要开的 App（单独或批量）点应用；可随时检查状态或还原。" },
+
+      { n: "SideInstaller", u: "https://github.com/FrizzleM/SideInstaller", r: "FrizzleM/SideInstaller", s: 3048, c: "sign", i: "sideinstaller.jpg", d: "不用电脑，直接在 iPhone / iPad 上安装 SideStore 和 LiveContainer。", w: "打开官网 sideinstaller.net 安装；在 App 里选要装的工具，按提示登录 Apple ID 完成签名。注意别去 sideinstaller.com，那是假站。" },
+      { n: "ipadn", u: "https://github.com/mengangs/ipadn", r: "mengangs/ipadn", s: 3755, c: "sign", i: "ipadn.jpg", d: "在设备上搜 App Store 应用、下载 IPA 并直接安装。", w: "装好后搜索应用 → 选版本 → 下载 IPA → 安装即可。公开仓库停在 v2.3.5，新版走爱发电 / @ipadn_bot。" },
+      { n: "WQFiles", u: "https://github.com/kolbicz/WQFiles", r: "kolbicz/WQFiles", s: 2276, c: "ios", i: "wqfiles.jpg", d: "iOS 15–27 免越狱的文件浏览器、App 数据管理器和缓存清理器。", w: "浏览和管理各 App 的沙盒文件，备份 / 恢复 App 数据，清理缓存；iOS 26/27 走 worse_query，iOS 15–18 走 hotd0g。" },
+      { n: "Filza", u: "https://github.com/0xjohnnydev/FilzaSlop", r: "0xjohnnydev/FilzaSlop", s: 483, c: "ios", i: "filza.jpg", d: "Filza 文件管理器（免越狱改版 FilzaSlop）：在 iOS 18 / 26 / 27 上浏览文件，还能访问 App 容器和系统缓存。", w: "去 Releases 下载未签名的 IPA，用 SideKite / 轻松签等签名安装；打开后就能像 Filza 一样浏览和管理沙盒内文件、App 容器，可访问范围看系统版本和当前漏洞。" },
+      { n: "Facet", u: "https://github.com/huami1314/Facet", r: "huami1314/Facet", s: 1385, c: "ios", i: "facet.jpg", d: "钱包卡面、图标角标、状态栏等系统外观定制（iOS 16–27.3 RC）。", w: "装好之后在对应页面选卡面、图标或状态栏样式，应用后就能看到效果。" },
+      { n: "GestaltX", u: "https://github.com/huami1314/GestaltX", r: "huami1314/GestaltX", s: 10022, c: "ios", i: "gestaltx.jpg", d: "iOS 27.0–27.3b1 的 MobileGestalt 编辑器，能改地区码、开隐藏功能，自带备份。", w: "打开后先确认自动备份，再去「Intelligence」等预设里改地区码 / 功能，改完重启；改坏了用备份恢复硬件参数。" },
+      { n: "Erosion-CN", u: "https://github.com/Kianuni/Erosion-CN", r: "Kianuni/Erosion-CN", s: 3718, c: "ios", i: "erosion.jpg", d: "国行 Apple 智能、eSIM 与 MobileGestalt 的系统配置工具箱（防白苹果加固版）。", w: "用带 App Group 的证书（SideStore / AltStore / Feather 等）签名安装；先用「原厂双备份」备份，再按页面预设开功能。" },
+      { n: "StikDebug", u: "https://github.com/StikDebug/StikDebug", r: "StikDebug/StikDebug", s: 3603, c: "ios", d: "iOS 17.4+ 的端上调试器 / JIT 开启工具。", w: "准备好配对文件，在设置里按指引配好 loopback VPN（Clash Mi 导入 loopback.yaml），之后就能给侧载 App 开 JIT、挂调试器，还能模拟定位。" },
+      { n: "worse_query", u: "https://github.com/forcequitOS/worse_query", r: "forcequitOS/worse_query", s: 906, c: "ios", d: "iOS 26 / 27 的沙盒逃逸研究项目，是 WQFiles、Erosion 等工具的底层。", w: "给开发者研究用的，不是成品 App；设置好 App Group 后由宿主 App 调用，普通用户直接用成品工具就行。" },
+      { n: "TikTok-Unlock", u: "https://github.com/Semporia/TikTok-Unlock", r: "Semporia/TikTok-Unlock", s: 12311, c: "ios", d: "TikTok 免拔卡解锁：地区切换、发视频、直播、点赞评论、私信。", w: "App Store 装最新版 TikTok，代理工具配好分流规则 + 支持 TikTok 的节点即可，不用装旧版本，也不用解密 HTTPS。" },
+      { n: "iCTRL", u: "https://github.com/OpenMinis/iCTRL", r: "OpenMinis/iCTRL", s: 742, c: "tool", d: "基于 XCUITest 的 iOS / iPadOS 自动化服务，AI agent 可以无线操作设备。", w: "装着开好服务（默认 HTTP 8200 端口，JSON-RPC 2.0），客户端就能点按、输入、读屏、截屏、启动 App；只连自己的设备。" },
+      { n: "fish-pocket", u: "https://apps.apple.com/cn/app/fish-pocket/id6830703602", r: "imsai-sh/fish-pocket", s: 573, c: "ai", i: "fish-pocket.jpg", d: "DSH（DeepSeek Harness）的 iOS 移动版，在 iPhone / iPad 本机运行，界面完全原生。", w: "App Store 搜 Fish Pocket 下载；装上就是一台本机跑的 DSH，还能用日历、提醒、照片等设备能力——你现在用的就是它 😄" },
+      { n: "Poki", u: "https://github.com/JosssphZhou/poki", r: "JosssphZhou/poki", s: 2900, c: "ai", i: "poki.jpg", d: "Poki：开源的 iPhone Agent（AI 智能体），会读取屏幕并在真实 App 里点击、输入、滑动，替你操作整台 iPhone；支持语音、保存技能和按 App 记忆，付款 / 删除 / 钱包操作会先停下来等你确认。", w: "先用 Mac / Windows 电脑通过 USB 连 iPhone 完成一次安装（或从 GitHub Releases 下载 Poki Setup），需要 iOS 18+（也支持 iPadOS 18+）；按提示信任、开启开发者模式，把 <code>10.7.0.1</code> 路由回本机（可用 LocalDevVPN、Shadowrocket 等），再登录 ChatGPT Plus/Pro 或填自己的模型 API Key 就能用。" },
+
+      { n: "Aidoku", u: "https://github.com/Aidoku/Aidoku", r: "Aidoku/Aidoku", s: 4927, c: "read", i: "aidoku.jpg", d: "iOS / iPadOS / macOS 上的开源漫画阅读器。", w: "装好后去源管理里添加图源（比如下面的中文图源），就能搜索、阅读和收藏漫画。" },
+      { n: "Coda", u: "https://github.com/Wow-CaiCai/Coda", r: "Wow-CaiCai/Coda", s: 2031, c: "read", i: "coda.jpg", d: "Mac / iPhone / iPad 的原生 SwiftUI 音乐客户端。", w: "IPA 用 AltStore / SideStore 安装；装好先到「设置 › 插件」里加插件，才能搜索和播放在线歌曲。" },
+      { n: "Folia", u: "https://github.com/chthollyphile/folia-major", r: "chthollyphile/folia-major", s: 15000, c: "read", i: "folia.jpg", d: "Folia（辞曲新境）：以全屏沉浸式歌词为核心的在线音乐播放器，支持本地音乐、Navidrome 和网易云 / 酷狗 / QQ 音乐，内置 AI 配色主题和多种歌词动画。", w: "桌面端从 GitHub Releases 下载安装包，或一键部署 Web 版到 Vercel；手机用浏览器打开部署好的地址「添加到主屏幕」当 PWA 用。搜索或导入歌曲后选全屏歌词主题即可。" },
+      { n: "Darock-Bili · 喵哩喵哩", u: "https://github.com/Darock-Studio/Darock-Bili", r: "Darock-Studio/Darock-Bili", s: 270, c: "read", i: "miaolimiaoli.jpg", d: "跨平台的 Swift 原生 B 站客户端，还能在 Apple Watch 上刷。", w: "通过官方 TestFlight 或 GitHub Releases 安装，登录后就能在手机 / 手表上刷 B 站。" },
+      { n: "aidoku-zh-sources", u: "https://github.com/suiyuran/aidoku-zh-sources", r: "suiyuran/aidoku-zh-sources", s: 923, c: "read", d: "Aidoku 的中文图源合集。", w: "在 Aidoku 的源设置里添加这个仓库的源地址，导入后就能刷中文漫画站。" },
+      { n: "Wenku8_Flutter", u: "https://github.com/mikufoxxx/Wenku8_Flutter", r: "mikufoxxx/Wenku8_Flutter", s: 3309, c: "read", d: "文庫8 + 本地书籍阅读器，支持 Android / iOS / 鸿蒙。", w: "在书架里搜书或导入本地书，支持离线阅读、朗读、小组件和 S3 同步。" },
+      { n: "phira", u: "https://apps.apple.com/us/app/phira/id6447435864", r: "TeamFlos/phira", s: 2851, c: "read", i: "phira.jpg", d: "开源音乐节奏游戏，Phigros 自制谱播放器。", w: "iOS 在 App Store 搜 Phira 下载，其他平台去 GitHub Releases；导入谱面后就能玩。" },
+
+      { n: "Pawdroid/Free-servers", u: "https://github.com/Pawdroid/Free-servers", r: "Pawdroid/Free-servers", s: 20089, c: "net", d: "免费节点订阅仓库：每 6 小时更新一次，提供 Clash / v2ray / Trojan 订阅地址。", w: "把仓库里的订阅链接复制到 Shadowrocket / Clash / v2rayN 里导入即可用；共享节点，别当主力。" },
+      { n: "limbopro · 机场推荐", u: "https://github.com/limbopro/JichangTuijian", r: "limbopro/JichangTuijian", s: 8359, c: "net", d: "机场推荐 / 测评清单，按博主自用体验整理，附带套餐和节点情况。", w: "去仓库看最新的推荐表和优惠，选机场前多对比价格和评价。" },
+      { n: "jctz123 · 机场推荐 2026", u: "https://github.com/jctz123/jichang-tuijian", r: "jctz123/jichang-tuijian", s: 7212, c: "net", d: "2026 机场推荐清单，收录多家机场并标注测速 / 订阅情况。", w: "打开仓库按需求挑机场，看实时价格和可用性再决定。" },
+      { n: "immich", u: "https://github.com/immich-app/immich", r: "immich-app/immich", s: 122502, c: "selfhost", d: "高性能自托管照片 / 视频管理，Google Photos 的替代品。", w: "用 Docker Compose 在 NAS / 服务器部署，手机装 Immich App 连上服务器，打开自动备份。" },
+      { n: "hiddify-app", u: "https://github.com/hiddify/hiddify-app", r: "hiddify/hiddify-app", s: 35240, c: "net", d: "多平台自动代理客户端，支持 Sing-box、Xray 等多种协议。", w: "导入订阅链接后点连接，可按规则或全局模式分流。" },
+      { n: "Clash Verge Rev", u: "https://github.com/clash-verge-rev/clash-verge-rev", r: "clash-verge-rev/clash-verge-rev", s: 166059, c: "net", i: "clash-verge.jpg", d: "基于 Tauri 的现代 Clash 客户端，支持 Windows / macOS / Linux。", w: "下载对应系统安装包，导入订阅链接 → 选节点 → 打开系统代理（或开 TUN 虚拟网卡）。" },
+      { n: "FlClash", u: "https://github.com/chen08209/FlClash", r: "chen08209/FlClash", s: 71538, c: "net", i: "flclash.jpg", d: "基于 ClashMeta 的多平台代理客户端，简单好用、开源无广告。", w: "支持 Windows / macOS / Linux / Android，导入订阅后开连接，可开 VPN / 虚拟网卡模式。" },
+      { n: "Douyin_TikTok_Download_API", u: "https://github.com/Evil0ctal/Douyin_TikTok_Download_API", r: "Evil0ctal/Douyin_TikTok_Download_API", s: 22003, c: "selfhost", d: "自托管的抖音 / TikTok 数据采集与无水印视频下载 API，带网页控制台和 MCP。", w: "<code>docker compose up</code> 起服务，浏览器打开控制台贴链接解析下载；也可以调 REST API / MCP 给脚本用。" },
+      { n: "FreeDomain", u: "https://github.com/DigitalPlatDev/FreeDomain", r: "DigitalPlatDev/FreeDomain", s: 211811, c: "tool", d: "DigitalPlat 的免费域名注册 + DNS 教程项目。", w: "到 dashboard.digitalplat.org 注册、GitHub 验证后申请域名、加 DNS 记录——本站 clwnb666.qd.je 就是它给的。" },
+
+      { n: "sherlock", u: "https://github.com/sherlock-project/sherlock", r: "sherlock-project/sherlock", s: 123574, c: "tool", d: "按用户名在各大社交平台查账号。", w: "<code>pip install sherlock-project</code>，然后 <code>sherlock 用户名</code>，就能看到各平台找到的账号链接。" },
+      { n: "playwright", u: "https://github.com/microsoft/playwright", r: "microsoft/playwright", s: 102947, c: "tool", d: "微软的浏览器自动化 / 测试框架，一套 API 驱动 Chromium、Firefox、WebKit。", w: "<code>npm i -D playwright</code> 写脚本自动打开网页、点击、抓内容；<code>npx playwright codegen</code> 还能录操作直接生成脚本。" }
+    ];
+
+    const CATS = [
+      { k: "all", l: "全部" },
+      { k: "ios", l: "iOS 折腾" },
+      { k: "sign", l: "签名 · 侧载" },
+      { k: "read", l: "阅读 · 音乐" },
+      { k: "media", l: "影音 · 下载" },
+      { k: "net", l: "网络 · 代理" },
+      { k: "ai", l: "AI 智能体" },
+      { k: "selfhost", l: "自托管" },
+      { k: "tool", l: "工具 · 效率" },
+      { k: "watch", l: "手表应用" }
+    ];
+
+    const LTYPES = [
+      { k: "appstore", l: "App Store" },
+      { k: "github", l: "GitHub" },
+      { k: "site", l: "其他官网" }
+    ];
+
+    const grid = document.getElementById("grid");
+    const menuCat = document.getElementById("menuCat");
+    const menuLink = document.getElementById("menuLink");
+    const menuBtn = document.getElementById("menuBtn");
+    const drawer = document.getElementById("drawer");
+    const mask = document.getElementById("mask");
+    const now = document.getElementById("now");
+    var searchInput = document.getElementById("searchInput");
+    var searchClear = document.getElementById("searchClear");
+    var searchEmpty = document.getElementById("searchEmpty");
+    var seTitle = document.getElementById("seTitle");
+    var seSuggest = document.getElementById("seSuggest");
+    var seNote = document.getElementById("seNote");
+    var seMail = document.getElementById("seMail");
+    var seCopy = document.getElementById("seCopy");
+    var filterMode = "cat";
+    var activeKey = "all";
+    var searchTokens = [];
+
+    function normalizeText(s) {
+      return String(s || "").replace(/<[^>]*>/g, " ").toLowerCase();
+    }
+
+    function normLoose(s) {
+      return normalizeText(s).replace(/[\s\-_·.,，。!?！？:：'"“”‘’()（）\[\]【】/\\]/g, "");
+    }
+
+    function isSubsequence(s, t) {
+      var i = 0;
+      for (var j = 0; j < t.length && i < s.length; j++) {
+        if (s.charAt(i) === t.charAt(j)) i++;
+      }
+      return i === s.length;
+    }
+
+    function levenshtein(a, b) {
+      if (a === b) return 0;
+      var m = a.length, n = b.length;
+      if (!m) return n;
+      if (!n) return m;
+      var prev = [], cur = [];
+      for (var j = 0; j <= n; j++) prev[j] = j;
+      for (var i = 1; i <= m; i++) {
+        cur[0] = i;
+        for (var k = 1; k <= n; k++) {
+          cur[k] = Math.min(prev[k] + 1, cur[k - 1] + 1, prev[k - 1] + (a.charAt(i - 1) === b.charAt(k - 1) ? 0 : 1));
+        }
+        var tmp = prev; prev = cur; cur = tmp;
+      }
+      return prev[n];
+    }
+
+    // 近似子串匹配：query 和 text 里任意一段的最小编辑距离，返回 0–1 相似度
+    function approxSubstring(text, q) {
+      var m = q.length, n = text.length;
+      if (!m || !n) return 0;
+      var prev = [], cur = [];
+      for (var j = 0; j <= m; j++) prev[j] = j;
+      var best = m;
+      for (var i = 1; i <= n; i++) {
+        cur[0] = 0;
+        for (var k = 1; k <= m; k++) {
+          var cost = q.charAt(k - 1) === text.charAt(i - 1) ? 0 : 1;
+          cur[k] = Math.min(prev[k] + 1, cur[k - 1] + 1, prev[k - 1] + cost);
+        }
+        if (cur[m] < best) best = cur[m];
+        var tmp = prev; prev = cur; cur = tmp;
+      }
+      return 1 - best / m;
+    }
+
+    function scoreApp(a, raw) {
+      var q = normLoose(raw);
+      if (!q) return 0;
+      var name = normLoose(a.n);
+      var hay = normLoose(haystack(a));
+      var score = 0;
+      if (name === q) return 1;
+      if (name.indexOf(q) >= 0) score = Math.max(score, 0.96);
+      if (q.indexOf(name) >= 0 && name.length >= 2) score = Math.max(score, 0.88);
+      if (hay.indexOf(q) >= 0) score = Math.max(score, 0.8);
+      if (q.length >= 3 && isSubsequence(q, name) && q.length / name.length >= 0.5) {
+        score = Math.max(score, 0.7);
+      }
+      if (q.length >= 2) {
+        var ns = approxSubstring(name, q);
+        if (ns >= 0.55) score = Math.max(score, ns * 0.92);
+        var hs = approxSubstring(hay, q);
+        if (hs >= 0.62) score = Math.max(score, hs * 0.86);
+      }
+      return score;
+    }
+
+    function smartMatches(raw) {
+      return APPS.map(function (a) { return { a: a, s: scoreApp(a, raw) }; })
+        .filter(function (x) { return x.s >= 0.5; })
+        .sort(function (x, y) { return y.s - x.s; })
+        .slice(0, 4);
+    }
+
+    function haystack(a) {
+      var cat = (CATS.find(function (x) { return x.k === a.c; }) || {}).l || "";
+      var lt = (LTYPES.find(function (x) { return x.k === linkType(a); }) || {}).l || "";
+      return normalizeText([a.n, a.d, a.w, a.t, a.r, a.u, a.p, cat, lt].join(" "));
+    }
+
+    function attrText(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    }
+
+    function cardMatches(c) {
+      if (!searchTokens.length) return true;
+      var q = c.dataset.q || "";
+      return searchTokens.every(function (t) { return q.indexOf(t) >= 0; });
+    }
+
+    function linkType(a) {
+      if (a.u) {
+        if (a.u.indexOf("apps.apple.com") >= 0) return "appstore";
+        if (a.u.indexOf("github.com") >= 0) return "github";
+        return "site";
+      }
+      if (a.t === "App Store") return "appstore";
+      return "site";
+    }
+
+    function fmtStars(n) {
+      if (n == null) return "";
+      if (n >= 100000) return Math.round(n / 1000) + "k";
+      if (n >= 1000) return (Math.round(n / 100) / 10).toFixed(1).replace(/\.0$/, "") + "k";
+      return String(n);
+    }
+
+    function sortApps() {
+      APPS.sort(function (a, b) {
+        var ag = a.r ? 1 : 0, bg = b.r ? 1 : 0;
+        if (ag !== bg) return bg - ag;
+        if (ag) return (b.s || 0) - (a.s || 0);
+        return (b.h || 0) - (a.h || 0);
+      });
+    }
+
+    function iconSrc(i) {
+      return /^(https?:)?\/\//.test(i) || i.indexOf("data:") === 0 ? i : "icons/" + i;
+    }
+
+    function card(a) {
+      var icon = a.i ? '<img class="app-icon" src="' + iconSrc(a.i) + '" alt="" loading="lazy" />' : '';
+      var detailHref = "app.html?id=" + encodeURIComponent(a.id != null ? a.id : "") + (a.id == null ? "&name=" + encodeURIComponent(a.n) : "");
+      var name = '<a href="' + detailHref + '">' + a.n + '</a>';
+      var tag;
+      if (a.rstat === "missing") tag = "已下架";
+      else if (a.r) tag = '★ ' + fmtStars(a.s) + (a.rstat === "archived" ? ' · 已归档' : '');
+      else tag = a.t || '';
+      return '<article class="card' + (a.i ? ' has-icon' : '') + '" data-name="' + attrText(a.n) + '" data-cat="' + a.c + '" data-link="' + linkType(a) + '" data-q="' + attrText(haystack(a)) + '">' +
+        '<div class="head"><div class="title">' + icon + '<h2>' + name + '</h2></div>' +
+        (tag ? '<span class="stars">' + tag + '</span>' : '') + '</div>' +
+        '<p class="desc">' + a.d + '</p>' +
+        '<p class="use"><b>用法</b>' + a.w + '</p>' +
+        '<div class="card-foot"><a class="more" href="' + detailHref + '">查看详情 →</a>' +
+        (a.up ? '<span class="upd">更新 ' + attrText(a.up) + '</span>' : '') + '</div></article>';
+    }
+
+    function renderGrid() {
+      sortApps();
+      grid.innerHTML = APPS.map(card).join("");
+      applyFilter();
+    }
+
+    function catCount(k) {
+      return k === "all" ? APPS.length : APPS.filter(function (x) { return x.c === k; }).length;
+    }
+
+    function linkCount(k) {
+      return APPS.filter(function (x) { return linkType(x) === k; }).length;
+    }
+
+    function applyFilter() {
+      var visible = 0;
+      grid.querySelectorAll(".card").forEach(function (c) {
+        var ok = filterMode === "cat"
+          ? (activeKey === "all" || c.dataset.cat === activeKey)
+          : (c.dataset.link === activeKey);
+        ok = ok && cardMatches(c);
+        c.classList.toggle("hide", !ok);
+        if (ok) visible++;
+      });
+      if (searchTokens.length && visible === 0) {
+        showSmartResults(searchInput.value.trim());
+      } else {
+        searchEmpty.hidden = true;
+      }
+      updateNow(visible);
+    }
+
+    function setMailText(q) {
+      searchEmpty.dataset.q = q;
+      var subject = "App 推荐：" + q;
+      var body = "你好，我在你的小站（clwnb666.dpdns.org）没找到「" + q + "」，想推荐这个 App：\n\n名称：" + q + "\n简介 / 它是什么：\n在哪里看到的 / 链接：\n";
+      seMail.href = "mailto:s3445861246@163.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    }
+
+    function showSmartResults(q) {
+      var cands = smartMatches(q);
+      seTitle.textContent = cands.length
+        ? "列表里没直接找到「" + q + "」，你是不是想找："
+        : "没找到「" + q + "」";
+      seSuggest.innerHTML = "";
+      cands.forEach(function (x) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "se-suggest-item";
+        if (x.a.i) {
+          var img = document.createElement("img");
+          img.src = iconSrc(x.a.i); img.alt = ""; img.loading = "lazy";
+          b.appendChild(img);
+        }
+        var nm = document.createElement("span"); nm.textContent = x.a.n; b.appendChild(nm);
+        var ar = document.createElement("span"); ar.className = "se-arrow"; ar.textContent = "→"; b.appendChild(ar);
+        b.addEventListener("click", function () { jumpToApp(x.a); });
+        seSuggest.appendChild(b);
+      });
+      seSuggest.hidden = cands.length === 0;
+      seNote.textContent = cands.length
+        ? "都不是？想要别的 App 可以推荐给作者，作者看到会加进来。"
+        : "列表里暂时没有这个。想要的话，给作者发个信息推荐一下，作者会看看要不要加。";
+      setMailText(q);
+      searchEmpty.hidden = false;
+    }
+
+    function jumpToApp(a) {
+      if (filterMode !== "cat" || activeKey !== "all") setFilter("cat", "all");
+      searchInput.value = a.n;
+      setSearch(a.n);
+      setTimeout(function () {
+        var cards = grid.querySelectorAll(".card");
+        for (var i = 0; i < cards.length; i++) {
+          if (cards[i].dataset.name === a.n) {
+            var c = cards[i];
+            c.scrollIntoView({ behavior: "smooth", block: "center" });
+            c.classList.add("flash");
+            setTimeout(function () { c.classList.remove("flash"); }, 1800);
+            break;
+          }
+        }
+      }, 80);
+    }
+
+    function updateNow(visible) {
+      var base;
+      if (filterMode === "cat") {
+        var c = CATS.find(function (x) { return x.k === activeKey; }) || CATS[0];
+        base = "按应用类型 · " + c.l + " · " + catCount(activeKey) + " 个";
+      } else {
+        var l = LTYPES.find(function (x) { return x.k === activeKey; }) || LTYPES[0];
+        base = "按跳转类型 · " + l.l + " · " + linkCount(activeKey) + " 个";
+      }
+      if (searchTokens.length) {
+        base += " · 搜索「" + searchInput.value.trim() + "」找到 " + (visible || 0) + " 个";
+      }
+      now.textContent = base;
+    }
+
+    function setSearch(q) {
+      q = String(q || "").trim();
+      searchTokens = q ? q.toLowerCase().split(/\s+/).filter(Boolean) : [];
+      searchClear.hidden = !q;
+      applyFilter();
+    }
+
+    function setFilter(mode, key) {
+      var changed = filterMode !== mode || activeKey !== key;
+      filterMode = mode;
+      activeKey = key;
+      menuCat.querySelectorAll(".menu-item").forEach(function (b) {
+        b.classList.toggle("active", mode === "cat" && b.dataset.k === key);
+      });
+      menuLink.querySelectorAll(".menu-item").forEach(function (b) {
+        b.classList.toggle("active", mode === "link" && b.dataset.k === key);
+      });
+      applyFilter();
+      if (changed && grid.animate && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+        grid.animate([{ opacity: .5, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(.22,1,.36,1)" });
+      }
+    }
+
+    function openDrawer() {
+      drawer.classList.add("open"); mask.classList.add("open");
+      menuBtn.setAttribute("aria-expanded", "true");
+    }
+    function closeDrawer() {
+      drawer.classList.remove("open"); mask.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    }
+
+    function renderMenus() {
+      menuCat.innerHTML = "";
+      menuLink.innerHTML = "";
+      CATS.forEach(function (c) {
+        var b = document.createElement("button");
+        b.className = "menu-item" + (filterMode === "cat" && activeKey === c.k ? " active" : "");
+        b.dataset.k = c.k;
+        b.innerHTML = "<span>" + c.l + "</span><small>" + catCount(c.k) + "</small>";
+        b.addEventListener("click", function () { setFilter("cat", c.k); closeDrawer(); });
+        menuCat.appendChild(b);
+      });
+      LTYPES.forEach(function (c) {
+        var b = document.createElement("button");
+        b.className = "menu-item" + (filterMode === "link" && activeKey === c.k ? " active" : "");
+        b.dataset.k = c.k;
+        b.innerHTML = "<span>" + c.l + "</span><small>" + linkCount(c.k) + "</small>";
+        b.addEventListener("click", function () { setFilter("link", c.k); closeDrawer(); });
+        menuLink.appendChild(b);
+      });
+    }
+    renderMenus();
+
+    menuBtn.addEventListener("click", openDrawer);
+    document.getElementById("closeBtn").addEventListener("click", closeDrawer);
+    mask.addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrawer(); });
+
+    searchInput.addEventListener("input", function () { setSearch(searchInput.value); });
+    searchClear.addEventListener("click", function () {
+      searchInput.value = ""; setSearch(""); searchInput.focus();
+    });
+    seCopy.addEventListener("click", function () {
+      var q = searchEmpty.dataset.q || searchInput.value.trim();
+      var txt = "App 推荐：" + q + "\n\n名称：" + q + "\n简介 / 它是什么：\n在哪里看到的 / 链接：\n";
+      var done = function () {
+        var old = seCopy.textContent; seCopy.textContent = "已复制";
+        setTimeout(function () { seCopy.textContent = old; }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done).catch(function () { fallbackCopy(txt); done(); });
+      } else { fallbackCopy(txt); done(); }
+    });
+    document.addEventListener("keydown", function (e) {
+      var tag = (document.activeElement && document.activeElement.tagName) || "";
+      if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(tag) && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault(); searchInput.focus();
+      } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault(); searchInput.focus(); searchInput.select();
+      } else if (e.key === "Escape" && document.activeElement === searchInput) {
+        searchInput.value = ""; setSearch(""); searchInput.blur();
+      }
+    });
+
+    document.getElementById("contactBtn").addEventListener("click", function () {
+      closeDrawer();
+      var el = document.getElementById("contact");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    function fallbackCopy(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    document.querySelectorAll(".copy-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var text = btn.getAttribute("data-copy") || "";
+        var done = function () {
+          var old = btn.textContent; btn.textContent = "已复制";
+          setTimeout(function () { btn.textContent = old; }, 1400);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text); done(); });
+        } else { fallbackCopy(text); done(); }
+      });
+    });
+
+    function parseStars(v) {
+      if (v == null) return null;
+      v = String(v).replace(/,/g, "").trim().toLowerCase();
+      var mult = 1;
+      if (v.slice(-1) === "k") { mult = 1000; v = v.slice(0, -1); }
+      else if (v.slice(-1) === "m") { mult = 1000000; v = v.slice(0, -1); }
+      var x = parseFloat(v);
+      return isNaN(x) ? null : Math.round(x * mult);
+    }
+
+    function applyRepoData(d) {
+      var changed = false;
+      APPS.forEach(function (a) {
+        if (!a.r || !d || !d[a.r]) return;
+        var x = d[a.r];
+        if (typeof x === "number") x = { s: x };
+        if (x.s != null && x.s !== a.s) { a.s = x.s; changed = true; }
+        if (x.up && x.up !== a.up) { a.up = x.up; changed = true; }
+        var rs = x.missing ? "missing" : (x.archived ? "archived" : "");
+        if (rs !== (a.rstat || "")) { a.rstat = rs; changed = true; }
+      });
+      if (changed) renderGrid();
+    }
+
+    function refreshRepoData() {
+      var KEY = "clw_repo_v1", OLD_KEY = "clw_stars_v1", week = 7 * 24 * 3600 * 1000;
+      var cache = null;
+      try { cache = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+      if (cache && cache.t && (Date.now() - cache.t) < week && cache.d) { applyRepoData(cache.d); return; }
+      var repos = [];
+      APPS.forEach(function (a) { if (a.r && repos.indexOf(a.r) < 0) repos.push(a.r); });
+      if (!repos.length) return;
+      var got = {}, done = 0, idx = 0, running = 0;
+      function next() {
+        if (idx >= repos.length) return;
+        var r = repos[idx++];
+        running++;
+        fetch("https://api.github.com/repos/" + r, { headers: { "Accept": "application/vnd.github+json" } })
+          .then(function (res) {
+            if (res.status === 404) { got[r] = { missing: true }; return null; }
+            if (!res.ok) return null;
+            return res.json();
+          })
+          .then(function (j) {
+            if (j && j.stargazers_count != null) {
+              got[r] = { s: j.stargazers_count, up: (j.pushed_at || "").slice(0, 10), archived: !!j.archived };
+            }
+          })
+          .catch(function () {})
+          .then(function () {
+            running--; done++;
+            if (done === repos.length) {
+              if (Object.keys(got).length > repos.length * 0.5) {
+                try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d: got })); } catch (e) {}
+                applyRepoData(got);
+              }
+            } else {
+              while (running < 4 && idx < repos.length) next();
+            }
+          });
+      }
+      while (running < 4 && idx < repos.length) next();
+    }
+
+    function refreshStars() { refreshRepoData(); }
+
+    // ---------- 邮箱账号登录（Supabase Auth）+ 算术人机验证 ----------
+    var SB_URL = "https://awkjfkjkdigjqfztvwzk.supabase.co";
+    var SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF3a2pma2prZGlnanFmenR2d3prIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NzI3MzksImV4cCI6MjExMzM0ODczOX0.qD19ujrZ2GM-YlUq7JXZTkzYZNSvQhmFUxjzN-GOevE";
+    var AUTH_KEY = "clw_auth_v1";
+    var authGate = document.getElementById("authGate");
+    var authForm = document.getElementById("authForm");
+    var authEmail = document.getElementById("authEmail");
+    var authPassword = document.getElementById("authPassword");
+    var authPassword2 = document.getElementById("authPassword2");
+    var authConfirmWrap = document.getElementById("authConfirmWrap");
+    var authCaptcha = document.getElementById("authCaptcha");
+    var captchaQ = document.getElementById("captchaQ");
+    var captchaRefresh = document.getElementById("captchaRefresh");
+    var authError = document.getElementById("authError");
+    var authSubmit = document.getElementById("authSubmit");
+    var authNote = document.getElementById("authNote");
+    var tabLogin = document.getElementById("tabLogin");
+    var tabSignup = document.getElementById("tabSignup");
+    var acctEmail = document.getElementById("acctEmail");
+    var logoutBtn = document.getElementById("logoutBtn");
+    var adminLink = document.getElementById("adminLink");
+    var profileLink = document.getElementById("profileLink");
+    var loginTop = document.getElementById("loginTop");
+    var authClose = document.getElementById("authClose");
+    var scrollBrand = document.getElementById("scrollBrand");
+    var brandAvatar = document.getElementById("brandAvatar");
+    var ipBadge = document.getElementById("ipBadge");
+    var pendingHref = null;
+    var currentSession = null;
+    var siteName = document.getElementById("siteName");
+    var siteTagline = document.getElementById("siteTagline");
+    var siteBio = document.getElementById("siteBio");
+    var avatarImg = document.getElementById("avatarImg");
+    var contactEmail = document.getElementById("contactEmail");
+    var contactQQ = document.getElementById("contactQQ");
+    var emailJump = document.getElementById("emailJump");
+    var emailCopy = document.getElementById("emailCopy");
+    var qqJump = document.getElementById("qqJump");
+    var qqCopy = document.getElementById("qqCopy");
+    var authMode = "login";
+    var authSubmitting = false;
+    var captchaAnswer = 0;
+
+    function newCaptcha() {
+      var op = Math.random() < 0.5 ? "+" : "×";
+      var a, b, ans;
+      if (op === "+") {
+        a = 2 + Math.floor(Math.random() * 11);
+        b = 2 + Math.floor(Math.random() * 11);
+        ans = a + b;
+      } else {
+        a = 2 + Math.floor(Math.random() * 8);
+        b = 2 + Math.floor(Math.random() * 8);
+        ans = a * b;
+      }
+      captchaAnswer = ans;
+      captchaQ.textContent = a + " " + op + " " + b + " = ?";
+      authCaptcha.value = "";
+    }
+
+    function sbAuth(path, opt) {
+      opt = opt || {};
+      var headers = { "apikey": SB_ANON, "Content-Type": "application/json" };
+      if (opt.token) headers["Authorization"] = "Bearer " + opt.token;
+      return fetch(SB_URL + path, {
+        method: opt.method || "GET",
+        headers: headers,
+        body: opt.body
+      }).then(function (res) {
+        return res.text().then(function (txt) {
+          var data = null;
+          try { data = txt ? JSON.parse(txt) : null; } catch (e) {}
+          if (!res.ok) {
+            var msg = (data && (data.error_description || data.msg || data.error || data.message)) || ("请求失败（" + res.status + "）");
+            throw new Error(msg);
+          }
+          return data || {};
+        });
+      });
+    }
+
+    function authErrorText(err) {
+      var m = String((err && err.message) || err || "").toLowerCase();
+      if (m.indexOf("invalid login credentials") >= 0) return "邮箱或密码不正确";
+      if (m.indexOf("user already registered") >= 0 || m.indexOf("already been registered") >= 0 || m.indexOf("user_already_exists") >= 0) return "这个邮箱已经注册过了，直接点「登录」就行";
+      if (m.indexOf("password") >= 0 && (m.indexOf("6") >= 0 || m.indexOf("least") >= 0)) return "密码至少要 6 位";
+      if (m.indexOf("invalid email") >= 0 || m.indexOf("unable to validate email") >= 0 || m.indexOf("email address is invalid") >= 0) return "邮箱格式不对，检查一下";
+      if (m.indexOf("rate limit") >= 0 || m.indexOf("too many") >= 0) return "操作太频繁了，等一会儿再试";
+      if (m.indexOf("failed to fetch") >= 0 || m.indexOf("networkerror") >= 0 || m.indexOf("load failed") >= 0) return "连不上登录服务，检查一下网络再试";
+      return "出错了：" + ((err && err.message) || "请再试一次");
+    }
+
+    function loadSession() {
+      try { return JSON.parse(localStorage.getItem(AUTH_KEY) || "null"); } catch (e) { return null; }
+    }
+
+    var SESSION_KEEP_MS = 7 * 24 * 3600 * 1000;
+
+    function saveSession(d, fallbackEmail, fallbackRole, keepUntil) {
+      var sess = {
+        access_token: d.access_token,
+        refresh_token: d.refresh_token,
+        expires_at: d.expires_at ? d.expires_at * 1000 : Date.now() + ((d.expires_in || 3600) * 1000),
+        keep_until: keepUntil || (Date.now() + SESSION_KEEP_MS),
+        email: (d.user && d.user.email) || fallbackEmail || "",
+        role: (d.user && d.user.app_metadata && d.user.app_metadata.role) || fallbackRole || ""
+      };
+      try { localStorage.setItem(AUTH_KEY, JSON.stringify(sess)); } catch (e) {}
+      return sess;
+    }
+
+    function refreshAuth(sess) {
+      return sbAuth("/auth/v1/token?grant_type=refresh_token", {
+        method: "POST",
+        body: JSON.stringify({ refresh_token: sess.refresh_token })
+      }).then(function (d) {
+        if (!d.access_token) throw new Error("refresh failed");
+        return saveSession(d, sess.email, sess.role, sess.keep_until);
+      });
+    }
+
+    function unlockSite(sess) {
+      currentSession = sess;
+      acctEmail.textContent = sess.email || "已登录";
+      logoutBtn.textContent = "退出";
+      loginTop.hidden = true;
+      profileLink.hidden = false;
+      adminLink.hidden = sess.role !== "admin";
+      authError.textContent = "";
+      authPassword.value = "";
+      authPassword2.value = "";
+      authCaptcha.value = "";
+      authSubmitting = false;
+      authSubmit.disabled = false;
+      authSubmit.textContent = authMode === "login" ? "登录" : "注册并进入";
+      document.body.classList.remove("locked");
+      if (pendingHref) { var h = pendingHref; pendingHref = null; location.href = h; }
+    }
+
+    function showGuest() {
+      currentSession = null;
+      acctEmail.textContent = "未登录";
+      logoutBtn.textContent = "登录";
+      loginTop.hidden = false;
+      profileLink.hidden = true;
+      adminLink.hidden = true;
+      document.body.classList.remove("locked");
+    }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      var isLogin = mode === "login";
+      tabLogin.classList.toggle("active", isLogin);
+      tabSignup.classList.toggle("active", !isLogin);
+      tabLogin.setAttribute("aria-selected", isLogin ? "true" : "false");
+      tabSignup.setAttribute("aria-selected", isLogin ? "false" : "true");
+      authConfirmWrap.hidden = isLogin;
+      authPassword.setAttribute("autocomplete", isLogin ? "current-password" : "new-password");
+      authSubmit.textContent = isLogin ? "登录" : "注册并进入";
+      authNote.textContent = isLogin
+        ? "用邮箱和密码登录；没有账号就点「注册」，注册后直接进入，不会发邮件。"
+        : "用邮箱设一个密码就能注册，注册后直接进入，不会发邮件，也不需验证邮箱。";
+      authError.textContent = "";
+      newCaptcha();
+    }
+
+    function openAuthGate(msg) {
+      document.body.classList.add("locked");
+      setAuthMode("login");
+      authPassword.value = "";
+      authPassword2.value = "";
+      if (msg) authError.textContent = msg;
+    }
+
+    function showAuthGate() { openAuthGate(); }
+
+    function initAuth() {
+      var s = loadSession();
+      if (s && (!s.keep_until || s.keep_until <= Date.now())) {
+        try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
+        s = null;
+      }
+      if (s && s.access_token && s.expires_at && s.expires_at > Date.now() + 30000) {
+        unlockSite(s);
+        finishGuestInit();
+        return;
+      }
+      if (s && s.refresh_token) {
+        refreshAuth(s).then(function (ns) { unlockSite(ns); finishGuestInit(); }).catch(function () {
+          try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
+          showGuest();
+          finishGuestInit();
+        });
+        return;
+      }
+      showGuest();
+      finishGuestInit();
+    }
+
+    function finishGuestInit() {
+      var params = new URLSearchParams(location.search);
+      if (!currentSession && (params.get("login") === "1" || params.get("login") === "true")) {
+        openAuthGate("登录后才能查看详情和跳转链接");
+      }
+    }
+
+    tabLogin.addEventListener("click", function () { setAuthMode("login"); });
+    tabSignup.addEventListener("click", function () { setAuthMode("signup"); });
+    captchaRefresh.addEventListener("click", newCaptcha);
+
+    authForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (authSubmitting) return;
+      authError.textContent = "";
+      var email = authEmail.value.trim().toLowerCase();
+      var pw = authPassword.value;
+      if (!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(email)) {
+        authError.textContent = "邮箱格式不对，请检查一下"; authEmail.focus(); return;
+      }
+      if (pw.length < 6) {
+        authError.textContent = "密码至少要 6 位"; authPassword.focus(); return;
+      }
+      if (authMode === "signup" && pw !== authPassword2.value) {
+        authError.textContent = "两次输入的密码不一样"; authPassword2.focus(); return;
+      }
+      var cap = authCaptcha.value.trim();
+      if (!/^\d+$/.test(cap) || parseInt(cap, 10) !== captchaAnswer) {
+        authError.textContent = "人机验证算错了，再算一次"; newCaptcha(); authCaptcha.focus(); return;
+      }
+      authSubmitting = true;
+      authSubmit.disabled = true;
+      authSubmit.textContent = authMode === "login" ? "登录中…" : "注册中…";
+      var req = authMode === "login"
+        ? sbAuth("/auth/v1/token?grant_type=password", { method: "POST", body: JSON.stringify({ email: email, password: pw }) })
+        : sbAuth("/auth/v1/signup", { method: "POST", body: JSON.stringify({ email: email, password: pw }) });
+      req.then(function (data) {
+        if (data && data.access_token) {
+          unlockSite(saveSession(data, email));
+        } else {
+          setAuthMode("login");
+          authError.textContent = "注册成功，请直接登录";
+        }
+      }).catch(function (err) {
+        var msg = authErrorText(err);
+        if (msg.indexOf("已经注册") >= 0) setAuthMode("login");
+        authError.textContent = msg;
+        newCaptcha();
+      }).then(function () {
+        authSubmitting = false;
+        authSubmit.disabled = false;
+        authSubmit.textContent = authMode === "login" ? "登录" : "注册并进入";
+      });
+    });
+
+    loginTop.addEventListener("click", function () { openAuthGate(); });
+    authClose.addEventListener("click", function () {
+      pendingHref = null;
+      document.body.classList.remove("locked");
+      if (!currentSession) showGuest();
+    });
+    document.querySelector("#authGate").addEventListener("click", function (e) {
+      if (e.target === this) { pendingHref = null; document.body.classList.remove("locked"); if (!currentSession) showGuest(); }
+    });
+    document.addEventListener("click", function (e) {
+      if (currentSession && currentSession.access_token) return;
+      var a = e.target && e.target.closest ? e.target.closest("a") : null;
+      if (!a) return;
+      var href = a.getAttribute("href") || "";
+      if (href.indexOf("app.html") === 0) {
+        e.preventDefault();
+        pendingHref = a.href;
+        openAuthGate("登录后才能查看详情和跳转链接");
+      }
+    });
+    logoutBtn.addEventListener("click", function () {
+      var s = loadSession();
+      if (!s || !s.access_token) { closeDrawer(); openAuthGate(); return; }
+      if (s && s.access_token) {
+        fetch(SB_URL + "/auth/v1/logout", {
+          method: "POST",
+          headers: { "apikey": SB_ANON, "Authorization": "Bearer " + s.access_token }
+        }).catch(function () {});
+      }
+      try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
+      closeDrawer();
+      showGuest();
+    });
+
+    function loadRemoteApps() {
+      return fetch(SB_URL + "/rest/v1/apps?select=*&order=id.asc", {
+        headers: { "apikey": SB_ANON, "Accept": "application/json" }, cache: "no-store"
+      }).then(function (r) { return r.ok ? r.json() : null; }).then(function (rows) {
+        if (!Array.isArray(rows)) return;
+        APPS.splice(0, APPS.length);
+        rows.forEach(function (r) {
+          var a = {};
+          ["id", "n", "u", "t", "r", "s", "h", "c", "i", "d", "w", "tutorial", "p", "up"].forEach(function (k) {
+            if (r[k] !== null && r[k] !== undefined) a[k] = r[k];
+          });
+          APPS.push(a);
+        });
+        try {
+          var cache = JSON.parse(localStorage.getItem("clw_repo_v1") || "null");
+          if (cache && cache.d) applyRepoData(cache.d);
+        } catch (e) {}
+        renderMenus();
+        renderGrid();
+      }).catch(function () {});
+    }
+
+    function loadSiteSettings() {
+      return fetch(SB_URL + "/rest/v1/site_settings?id=eq.1&select=*", {
+        headers: { "apikey": SB_ANON, "Accept": "application/json" }, cache: "no-store"
+      }).then(function (r) { return r.ok ? r.json() : null; }).then(function (rows) {
+        if (!Array.isArray(rows) || !rows.length) return;
+        var s = rows[0];
+        if (s.name) {
+          siteName.textContent = s.name;
+          document.title = s.name + " 的小站 · GitHub 收藏与 App 清单";
+          var at = document.querySelector(".auth-title");
+          if (at) at.textContent = s.name + " 的小站";
+        }
+        if (s.tagline) siteTagline.textContent = s.tagline;
+        if (s.bio) siteBio.textContent = s.bio;
+        if (s.contact_email) {
+          contactEmail.textContent = s.contact_email;
+          emailCopy.setAttribute("data-copy", s.contact_email);
+          emailJump.href = "mailto:" + s.contact_email + "?subject=" + encodeURIComponent("网站反馈");
+        }
+        if (s.contact_qq) {
+          contactQQ.textContent = s.contact_qq;
+          qqCopy.setAttribute("data-copy", s.contact_qq);
+          qqJump.href = "mqqwpa://im/chat?chat_type=wpa&uin=" + encodeURIComponent(s.contact_qq) + "&version=1&src_type=web";
+        }
+        if (s.avatar_url) {
+          avatarImg.src = s.avatar_url;
+          if (brandAvatar) brandAvatar.src = s.avatar_url;
+          document.querySelectorAll(".auth-avatar img").forEach(function (im) { im.src = s.avatar_url; });
+        }
+      }).catch(function () {});
+    }
+
+    var lastScrolled = false;
+    window.addEventListener("scroll", function () {
+      var sc = window.scrollY > 90;
+      if (sc !== lastScrolled) { lastScrolled = sc; document.body.classList.toggle("scrolled", sc); }
+    }, { passive: true });
+
+    function showIpInfo(d, flag) {
+      if (!d) return false;
+      var parts = [];
+      if (d.ip) parts.push("IP " + d.ip);
+      var loc = [d.country, d.region, d.city].filter(Boolean).join(" ");
+      if (loc) parts.push(loc);
+      if (!parts.length) return false;
+      ipBadge.textContent = (flag ? flag + " " : "") + parts.join(" · ");
+      ipBadge.hidden = false;
+      return true;
+    }
+    function loadIpInfo() {
+      fetch("https://ipwho.is/?lang=zh-CN", { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error("ip"); return r.json(); })
+        .then(function (d) {
+          if (!d || d.success === false || !showIpInfo(d, d.flag && d.flag.emoji)) throw new Error("ip");
+        })
+        .catch(function () {
+          fetch("https://api.ip.sb/geoip", { cache: "no-store" })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) { showIpInfo(d, ""); }).catch(function () {});
+        });
+    }
+
+    renderGrid();
+    refreshStars();
+    loadRemoteApps();
+    loadSiteSettings();
+    loadIpInfo();
+    document.getElementById("year").textContent = new Date().getFullYear();
+    initAuth();
+  </script>
+</body>
+</html>

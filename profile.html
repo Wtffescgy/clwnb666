@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>个人主页 · 陈LW 的小站</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; min-height: 100svh; color: #e8ecf8;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background:
+        radial-gradient(1000px 700px at 8% 4%, #1e2a78 0%, transparent 60%),
+        radial-gradient(800px 640px at 92% 96%, #0f6b6b 0%, transparent 55%),
+        #080c18;
+    }
+    a { color: #9db9ff; text-decoration: none; }
+    button, input { font-family: inherit; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 22px 16px 40px; animation: pageIn .45s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes pageIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .topbar .links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex; align-items: center; padding: 9px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; color: #dbe6ff; cursor: pointer;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+    }
+    .pill:hover { background: rgba(255,255,255,.13); }
+    .pill[hidden] { display: none; }
+    .card { padding: 22px 20px; border-radius: 22px; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.1); }
+    .profile-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .avatar {
+      width: 82px; height: 82px; flex: none; border-radius: 50%; overflow: hidden; display: grid; place-items: center;
+      font-size: 30px; font-weight: 700; color: #fff;
+      background: linear-gradient(135deg, #5b8cff, #35d0ba); box-shadow: 0 10px 26px rgba(80,140,255,.28);
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .profile-main { flex: 1; min-width: 200px; }
+    .profile-main h1 { margin: 0 0 5px; font-size: 23px; }
+    .profile-main p { margin: 2px 0; font-size: 13px; color: #9fb0d6; word-break: break-all; }
+    .tabs { display: flex; gap: 6px; padding: 4px; margin: 18px 0 14px; background: rgba(255,255,255,.06); border-radius: 14px; }
+    .tab { flex: 1; padding: 10px 8px; border: none; border-radius: 10px; background: transparent; color: #9fb0d6; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+    .tab.active { background: #5b8cff; color: #fff; }
+    .section-title { margin: 0 0 10px; font-size: 16px; color: #c9d4ee; }
+    .fav-list { display: flex; flex-direction: column; gap: 9px; }
+    .fav-item {
+      display: flex; align-items: center; gap: 11px; padding: 11px 12px; text-decoration: none;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 14px;
+    }
+    .fav-item:hover { background: rgba(255,255,255,.09); }
+    .fav-item .ic { width: 40px; height: 40px; flex: none; border-radius: 10px; object-fit: cover; background: rgba(255,255,255,.08); display: grid; place-items: center; color: #8fa1c7; }
+    .fav-main { flex: 1; min-width: 0; }
+    .fav-name { font-size: 14.5px; font-weight: 650; color: #e8ecf8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .fav-desc { margin-top: 3px; font-size: 12px; color: #8fa1c7; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .fav-remove {
+      flex: none; padding: 7px 10px; border-radius: 9px; font-size: 12px; font-weight: 600; cursor: pointer;
+      color: #ffb1b1; background: rgba(217,83,79,.14); border: 1px solid rgba(217,83,79,.4);
+    }
+    .empty { padding: 22px 10px; text-align: center; font-size: 13.5px; color: #8fa1c7; }
+    .field { display: block; margin-bottom: 13px; }
+    .field > span { display: block; margin-bottom: 6px; font-size: 12.5px; font-weight: 600; color: #9fb0d6; }
+    input[type=text], input[type=email] {
+      width: 100%; padding: 11px 12px; font-size: 15px; color: #e8ecf8;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15); border-radius: 12px; outline: none;
+    }
+    input[type=text]:focus { border-color: #5b8cff; box-shadow: 0 0 0 3px rgba(91,140,255,.18); }
+    input[disabled] { opacity: .65; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 11px 16px; border-radius: 12px; border: none; cursor: pointer;
+      font-size: 14px; font-weight: 700; text-decoration: none;
+    }
+    .btn.primary { color: #fff; background: #5b8cff; }
+    .btn.primary:hover { background: #6d9aff; }
+    .btn.ghost { color: #dbe6ff; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); }
+    .btn.small { padding: 8px 12px; font-size: 12.5px; border-radius: 10px; }
+    .btn:disabled { opacity: .6; cursor: default; }
+    .avatar-edit { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .msg { min-height: 18px; margin: 4px 0 10px; font-size: 12.5px; color: #ff9b9b; }
+    .msg.ok { color: #7ff0df; }
+    .settings-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 6px; }
+    @media (prefers-color-scheme: light) {
+      body { color: #16203a; background: radial-gradient(1000px 700px at 8% 4%, #dbe5ff 0%, transparent 60%), radial-gradient(800px 640px at 92% 96%, #c9f5ee 0%, transparent 55%), #f6f8fc; }
+      a { color: #2f5bd0; }
+      .pill, .btn.ghost { color: #2c3a5c; background: rgba(255,255,255,.85); border-color: rgba(20,30,60,.12); }
+      .card { background: rgba(255,255,255,.8); border-color: rgba(20,30,60,.08); }
+      .profile-main p { color: #5a6b8c; }
+      .section-title { color: #2c3a5c; }
+      .fav-item { background: rgba(255,255,255,.8); border-color: rgba(20,30,60,.08); }
+      .fav-name { color: #16203a; }
+      .tab { color: #5a6b8c; }
+      .tab.active { color: #fff; }
+      .field > span { color: #5a6b8c; }
+      input[type=text], input[type=email] { color: #16203a; background: #fff; border-color: rgba(20,30,60,.14); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="pill" href="./">← 返回列表</a>
+      <div class="links">
+        <a class="pill" id="adminLink" href="admin.html" hidden>⚙️ 管理员后台</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="profile-head">
+        <div class="avatar" id="avatarBox">?</div>
+        <div class="profile-main">
+          <h1 id="nickname">加载中…</h1>
+          <p id="email"></p>
+          <p id="joinDate"></p>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" type="button" data-tab="home">个人主页</button>
+        <button class="tab" type="button" data-tab="settings">个人设置</button>
+      </div>
+
+      <section id="tab-home">
+        <h2 class="section-title">我的收藏</h2>
+        <div class="fav-list" id="favList"></div>
+      </section>
+
+      <section id="tab-settings" hidden>
+        <h2 class="section-title">个人资料</h2>
+        <form id="profileForm">
+          <label class="field"><span>昵称</span><input id="nickInput" type="text" maxlength="24" placeholder="给自己起个昵称" /></label>
+          <label class="field"><span>邮箱（登录账号，不能修改）</span><input id="emailInput" type="email" disabled /></label>
+          <div class="field">
+            <span>头像</span>
+            <div class="avatar-edit">
+              <div class="avatar" id="avatarPreview">?</div>
+              <label class="btn ghost small">上传头像<input id="avatarFile" type="file" accept="image/*" hidden /></label>
+              <button class="btn ghost small" id="removeAvatarBtn" type="button">用回默认头像</button>
+            </div>
+          </div>
+          <p class="msg" id="profileMsg"></p>
+          <div class="settings-actions">
+            <button class="btn primary" id="saveProfileBtn" type="submit">保存设置</button>
+            <button class="btn ghost" id="logoutBtn" type="button">退出登录</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    var SB_URL = "https://awkjfkjkdigjqfztvwzk.supabase.co";
+    var SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF3a2pma2prZGlnanFmenR2d3prIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NzI3MzksImV4cCI6MjExMzM0ODczOX0.qD19ujrZ2GM-YlUq7JXZTkzYZNSvQhmFUxjzN-GOevE";
+    var AUTH_KEY = "clw_auth_v1";
+    var session = null, user = null, profile = null, favApps = [], pendingAvatar = null;
+
+    function $(id) { return document.getElementById(id); }
+    function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function iconSrc(i) { return /^(https?:)?\/\//.test(i) || i.indexOf("data:") === 0 ? i : "icons/" + i; }
+    function fmtDate(s) { if (!s) return ""; var d = new Date(s); return isNaN(d) ? "" : d.toLocaleDateString("zh-CN"); }
+    function loadSession() { try { return JSON.parse(localStorage.getItem(AUTH_KEY) || "null"); } catch (e) { return null; } }
+    function goLogin() { location.href = "./?login=1"; }
+
+    function api(path, opt) {
+      opt = opt || {};
+      var headers = { "apikey": SB_ANON, "Accept": "application/json", "Content-Type": "application/json" };
+      if (session && session.access_token) headers["Authorization"] = "Bearer " + session.access_token;
+      if (opt.prefer) headers["Prefer"] = opt.prefer;
+      return fetch(SB_URL + path, { method: opt.method || "GET", headers: headers, body: opt.body !== undefined ? JSON.stringify(opt.body) : undefined })
+        .then(function (res) {
+          return res.text().then(function (txt) {
+            var data = null; try { data = txt ? JSON.parse(txt) : null; } catch (e) {}
+            if (!res.ok) {
+              var msg = (data && (data.message || data.msg || data.error_description || data.error)) || ("请求失败（" + res.status + "）");
+              var err = new Error(msg); err.status = res.status; throw err;
+            }
+            return data || {};
+          });
+        });
+    }
+
+    function avatarHtml(url, name) {
+      if (url) return '<img src="' + esc(url) + '" alt="" />';
+      var ch = (name || "?").trim().charAt(0).toUpperCase() || "?";
+      return esc(ch);
+    }
+    function renderProfile() {
+      var name = (profile && profile.nickname) || (user.email || "").split("@")[0] || "用户";
+      document.title = name + " · 个人主页";
+      $("nickname").textContent = name;
+      $("email").textContent = user.email || "";
+      $("joinDate").textContent = user.created_at ? ("加入于 " + fmtDate(user.created_at)) : "";
+      $("avatarBox").innerHTML = avatarHtml(profile && profile.avatar_url, name);
+      $("avatarPreview").innerHTML = avatarHtml(profile && profile.avatar_url, name);
+      $("nickInput").value = name;
+      $("emailInput").value = user.email || "";
+      $("adminLink").hidden = !(session && session.role === "admin");
+    }
+
+    function renderFavorites() {
+      if (!favApps.length) {
+        $("favList").innerHTML = '<div class="empty">还没有收藏，去列表里点进 App 详情页收藏吧。</div>';
+        return;
+      }
+      $("favList").innerHTML = favApps.map(function (a) {
+        var icon = a.i ? '<img class="ic" src="' + esc(iconSrc(a.i)) + '" alt="" loading="lazy" />' : '<span class="ic">📦</span>';
+        return '<div class="fav-item" data-id="' + a.id + '"><a style="display:flex;align-items:center;gap:11px;flex:1;min-width:0;text-decoration:none" href="app.html?id=' + encodeURIComponent(a.id) + '">' + icon +
+          '<div class="fav-main"><div class="fav-name">' + esc(a.n) + '</div><div class="fav-desc">' + esc(a.d || "") + '</div></div></a>' +
+          '<button class="fav-remove" type="button" data-remove="' + a.id + '">取消收藏</button></div>';
+      }).join("");
+    }
+
+    function loadFavorites() {
+      return api("/rest/v1/favorites?user_id=eq." + encodeURIComponent(user.id) + "&select=app_id,created_at&order=created_at.desc")
+        .then(function (rows) {
+          var ids = (rows || []).map(function (r) { return r.app_id; });
+          if (!ids.length) { favApps = []; renderFavorites(); return; }
+          return api("/rest/v1/apps?id=in.(" + ids.join(",") + ")&select=*").then(function (apps) {
+            var map = {}; (apps || []).forEach(function (a) { map[a.id] = a; });
+            favApps = ids.map(function (id) { return map[id]; }).filter(Boolean);
+            renderFavorites();
+          });
+        }).catch(function (err) {
+          if (err.status === 401) { goLogin(); return; }
+          $("favList").innerHTML = '<div class="empty">收藏加载失败：' + esc(err.message) + '</div>';
+        });
+    }
+
+    $("favList").addEventListener("click", function (e) {
+      var id = e.target.getAttribute("data-remove");
+      if (!id) return;
+      e.target.disabled = true;
+      api("/rest/v1/favorites?user_id=eq." + encodeURIComponent(user.id) + "&app_id=eq." + encodeURIComponent(id), { method: "DELETE" })
+        .then(function () { favApps = favApps.filter(function (a) { return String(a.id) !== String(id); }); renderFavorites(); })
+        .catch(function (err) { alert("取消失败：" + err.message); e.target.disabled = false; });
+    });
+
+    document.querySelectorAll(".tab").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll(".tab").forEach(function (x) { x.classList.toggle("active", x === b); });
+        $("tab-home").hidden = b.dataset.tab !== "home";
+        $("tab-settings").hidden = b.dataset.tab !== "settings";
+      });
+    });
+
+    $("avatarFile").addEventListener("change", function () {
+      var file = this.files && this.files[0];
+      if (!file) return;
+      $("profileMsg").className = "msg";
+      $("profileMsg").textContent = "正在上传头像…";
+      var ext = (file.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
+      var path = "avatars/" + user.id + "/" + Date.now() + "." + ext;
+      fetch(SB_URL + "/storage/v1/object/site-assets/" + path, {
+        method: "POST",
+        headers: { "apikey": SB_ANON, "Authorization": "Bearer " + session.access_token, "Content-Type": file.type || "application/octet-stream" },
+        body: file
+      }).then(function (res) {
+        return res.text().then(function (t) {
+          if (!res.ok) throw new Error(t || ("上传失败 " + res.status));
+          pendingAvatar = SB_URL + "/storage/v1/object/public/site-assets/" + path;
+          $("avatarPreview").innerHTML = avatarHtml(pendingAvatar, $("nickInput").value);
+          $("avatarBox").innerHTML = avatarHtml(pendingAvatar, $("nickInput").value);
+          $("profileMsg").className = "msg ok";
+          $("profileMsg").textContent = "头像已上传，记得点保存设置";
+        });
+      }).catch(function (err) {
+        $("profileMsg").className = "msg";
+        $("profileMsg").textContent = "上传失败：" + err.message;
+      });
+    });
+
+    $("removeAvatarBtn").addEventListener("click", function () {
+      pendingAvatar = "";
+      $("avatarPreview").innerHTML = avatarHtml("", $("nickInput").value);
+      $("avatarBox").innerHTML = avatarHtml("", $("nickInput").value);
+      $("profileMsg").className = "msg";
+      $("profileMsg").textContent = "已选回默认头像，记得保存设置";
+    });
+
+    $("profileForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var nick = $("nickInput").value.trim();
+      if (!nick) { $("profileMsg").className = "msg"; $("profileMsg").textContent = "昵称不能为空"; return; }
+      var avatar = pendingAvatar !== null ? pendingAvatar : ((profile && profile.avatar_url) || "");
+      $("saveProfileBtn").disabled = true;
+      $("profileMsg").className = "msg";
+      $("profileMsg").textContent = "";
+      api("/rest/v1/profiles?on_conflict=id", {
+        method: "POST",
+        body: { id: user.id, nickname: nick, avatar_url: avatar || null, updated_at: new Date().toISOString() },
+        prefer: "resolution=merge-duplicates,return=minimal"
+      }).then(function () {
+        profile = profile || {}; profile.nickname = nick; profile.avatar_url = avatar || null;
+        pendingAvatar = null;
+        renderProfile();
+        $("profileMsg").className = "msg ok";
+        $("profileMsg").textContent = "设置已保存";
+      }).catch(function (err) {
+        $("profileMsg").className = "msg";
+        $("profileMsg").textContent = "保存失败：" + err.message;
+      }).then(function () { $("saveProfileBtn").disabled = false; });
+    });
+
+    $("logoutBtn").addEventListener("click", function () {
+      if (session && session.access_token) {
+        fetch(SB_URL + "/auth/v1/logout", { method: "POST", headers: { "apikey": SB_ANON, "Authorization": "Bearer " + session.access_token } }).catch(function () {});
+      }
+      try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
+      location.href = "./";
+    });
+
+    function refreshSession() {
+      return fetch(SB_URL + "/auth/v1/token?grant_type=refresh_token", {
+        method: "POST",
+        headers: { "apikey": SB_ANON, "Content-Type": "application/json" },
+        body: JSON.stringify({ refresh_token: session.refresh_token })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (!d || !d.access_token) throw new Error("refresh failed");
+        session.access_token = d.access_token;
+        session.refresh_token = d.refresh_token || session.refresh_token;
+        session.expires_at = d.expires_at ? d.expires_at * 1000 : Date.now() + ((d.expires_in || 3600) * 1000);
+        if (d.user && d.user.email) session.email = d.user.email;
+        if (d.user && d.user.app_metadata && d.user.app_metadata.role) session.role = d.user.app_metadata.role;
+        try { localStorage.setItem(AUTH_KEY, JSON.stringify(session)); } catch (e) {}
+        return session;
+      });
+    }
+    function fetchUser() {
+      return fetch(SB_URL + "/auth/v1/user", { headers: { "apikey": SB_ANON, "Authorization": "Bearer " + session.access_token } })
+        .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    }
+    function init() {
+      session = loadSession();
+      if (!session || !session.access_token) { goLogin(); return; }
+      if (session.keep_until && session.keep_until <= Date.now()) { try { localStorage.removeItem(AUTH_KEY); } catch (e) {} goLogin(); return; }
+      fetchUser().then(function (u) {
+        if (u) return u;
+        if (!session.refresh_token) return null;
+        return refreshSession().then(fetchUser).catch(function () { return null; });
+      })
+        .then(function (u) {
+          if (!u) { goLogin(); return; }
+          user = u;
+          return api("/rest/v1/profiles?id=eq." + encodeURIComponent(user.id) + "&select=*").then(function (rows) {
+            profile = (rows && rows[0]) || null;
+            if (!profile) {
+              var def = { id: user.id, nickname: (user.email || "").split("@")[0] };
+              return api("/rest/v1/profiles", { method: "POST", body: def, prefer: "return=representation" }).then(function (r) {
+                profile = (r && r[0]) || def;
+              }).catch(function () { profile = def; });
+            }
+          }).then(function () {
+            renderProfile();
+            loadFavorites();
+          });
+        }).catch(function () { goLogin(); });
+    }
+
+    init();
+  </script>
+</body>
+</html>

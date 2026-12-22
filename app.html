@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>App 详情 · 陈LW 的小站</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100svh; color: #e8ecf8;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background:
+        radial-gradient(1000px 700px at 8% 4%, #1e2a78 0%, transparent 60%),
+        radial-gradient(800px 640px at 92% 96%, #0f6b6b 0%, transparent 55%),
+        #080c18;
+    }
+    a { color: #9db9ff; text-decoration: none; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 22px 16px 40px; animation: pageIn .45s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes pageIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .topbar .links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex; align-items: center; padding: 9px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; color: #dbe6ff;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+    }
+    .pill:hover { background: rgba(255,255,255,.13); }
+    .card {
+      padding: 22px 20px; border-radius: 22px;
+      background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.1);
+    }
+    .hero { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .icon { width: 78px; height: 78px; flex: none; border-radius: 18px; object-fit: cover; display: block; box-shadow: 0 10px 26px rgba(0,0,0,.28); }
+    .icon.ph { display: grid; place-items: center; font-size: 26px; color: #8fa1c7; background: rgba(255,255,255,.08); }
+    .hero-main { flex: 1; min-width: 200px; }
+    .hero h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: .3px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.5px; color: #8fa1c7; }
+    .tags span { padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); }
+    .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 11px 16px; border-radius: 13px; border: none; cursor: pointer;
+      font-family: inherit; font-size: 14px; font-weight: 700; text-decoration: none;
+    }
+    .btn.primary { color: #fff; background: #5b8cff; }
+    .btn.primary:hover { background: #6d9aff; }
+    .btn.fav { color: #fff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); }
+    .btn.fav.on { color: #2a1a00; background: #ffd45e; border-color: #ffd45e; }
+    .btn.ghost { color: #dbe6ff; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15); }
+    .btn:disabled { opacity: .6; cursor: default; }
+    .section { margin-top: 18px; }
+    .section h2 { margin: 0 0 8px; font-size: 16px; color: #c9d4ee; }
+    .section .body {
+      font-size: 14px; line-height: 1.85; color: #c7d3ef;
+      padding: 14px 15px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+    }
+    .section .body p { margin: 0 0 8px; }
+    .section .body p:last-child { margin-bottom: 0; }
+    .use-box { color: #a9ecdf; background: rgba(53,208,186,.08); border-color: rgba(53,208,186,.22); }
+    .use-box code { padding: 1px 5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; background: rgba(255,255,255,.09); border-radius: 5px; overflow-wrap: anywhere; word-break: break-word; }
+    .muted { color: #8fa1c7; }
+    .msg { margin-top: 12px; font-size: 13px; color: #ff9b9b; min-height: 18px; }
+    .net-note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.7; color: #8fa1c7; }
+    .net-note[hidden] { display: none; }
+    @media (prefers-color-scheme: light) {
+      body { color: #16203a; background: radial-gradient(1000px 700px at 8% 4%, #dbe5ff 0%, transparent 60%), radial-gradient(800px 640px at 92% 96%, #c9f5ee 0%, transparent 55%), #f6f8fc; }
+      a { color: #2f5bd0; }
+      .pill, .btn.ghost { color: #2c3a5c; background: rgba(255,255,255,.85); border-color: rgba(20,30,60,.12); }
+      .card { background: rgba(255,255,255,.8); border-color: rgba(20,30,60,.08); }
+      .hero h1 { color: #16203a; }
+      .tags span { color: #5a6b8c; background: rgba(255,255,255,.8); border-color: rgba(20,30,60,.1); }
+      .section h2 { color: #2c3a5c; }
+      .section .body { color: #3d4a66; background: rgba(255,255,255,.8); border-color: rgba(20,30,60,.08); }
+      .net-note { color: #5a6b8c; }
+      .use-box { color: #0d5b54; background: rgba(15,120,110,.08); border-color: rgba(15,120,110,.2); }
+      .btn.fav { color: #2c3a5c; background: rgba(255,255,255,.85); border-color: rgba(20,30,60,.12); }
+      .btn.fav.on { color: #3a2a00; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .001ms !important; animation-duration: .001ms !important; }
+      .wrap { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="pill" href="./">← 返回列表</a>
+      <div class="links">
+        <a class="pill" href="profile.html">个人主页</a>
+      </div>
+    </div>
+
+    <main class="card" id="appCard">
+      <div class="hero">
+        <div id="iconWrap"></div>
+        <div class="hero-main">
+          <h1 id="appName">加载中…</h1>
+          <div class="tags" id="appTags"></div>
+        </div>
+      </div>
+      <div class="actions" id="appActions"></div>
+      <p class="net-note" id="netNote" hidden>打不开上面的链接？可能是网络环境问题，请自行更换节点后再试。</p>
+      <p class="msg" id="pageMsg"></p>
+
+      <section class="section">
+        <h2>介绍</h2>
+        <div class="body" id="appDesc"></div>
+      </section>
+
+      <section class="section">
+        <h2>用法 / 说明</h2>
+        <div class="body use-box" id="appUse"></div>
+      </section>
+
+      <section class="section">
+        <h2>教程</h2>
+        <div class="body" id="appTutorial"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    var SB_URL = "https://awkjfkjkdigjqfztvwzk.supabase.co";
+    var SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF3a2pma2prZGlnanFmenR2d3prIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NzI3MzksImV4cCI6MjExMzM0ODczOX0.qD19ujrZ2GM-YlUq7JXZTkzYZNSvQhmFUxjzN-GOevE";
+    var AUTH_KEY = "clw_auth_v1";
+    var CATS = { ios: "iOS 折腾", sign: "签名 · 侧载", read: "阅读 · 音乐", media: "影音 · 下载", net: "网络 · 代理", ai: "AI 智能体", selfhost: "自托管", tool: "工具 · 效率", watch: "手表应用" };
+
+    var app = null;
+    var session = null;
+    var user = null;
+    var favorited = false;
+
+    function $(id) { return document.getElementById(id); }
+    function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function iconSrc(i) { return /^(https?:)?\/\//.test(i) || i.indexOf("data:") === 0 ? i : "icons/" + i; }
+    function fmtStars(n) {
+      if (n == null) return "";
+      if (n >= 100000) return Math.round(n / 1000) + "k";
+      if (n >= 1000) return (Math.round(n / 100) / 10).toFixed(1).replace(/\.0$/, "") + "k";
+      return String(n);
+    }
+    function loadSession() {
+      try { return JSON.parse(localStorage.getItem(AUTH_KEY) || "null"); } catch (e) { return null; }
+    }
+    function goLogin() { location.href = "./?login=1"; }
+
+    function api(path, opt) {
+      opt = opt || {};
+      var headers = { "apikey": SB_ANON, "Accept": "application/json", "Content-Type": "application/json" };
+      if (session && session.access_token) headers["Authorization"] = "Bearer " + session.access_token;
+      if (opt.prefer) headers["Prefer"] = opt.prefer;
+      return fetch(SB_URL + path, { method: opt.method || "GET", headers: headers, body: opt.body !== undefined ? JSON.stringify(opt.body) : undefined })
+        .then(function (res) {
+          return res.text().then(function (txt) {
+            var data = null; try { data = txt ? JSON.parse(txt) : null; } catch (e) {}
+            if (!res.ok) {
+              var msg = (data && (data.message || data.msg || data.error_description || data.error)) || ("请求失败（" + res.status + "）");
+              var err = new Error(msg); err.status = res.status; throw err;
+            }
+            return data || {};
+          });
+        });
+    }
+
+    function renderApp() {
+      document.title = app.n + " · 陈LW 的小站";
+      $("appName").textContent = app.n;
+      $("iconWrap").innerHTML = app.i
+        ? '<img class="icon" src="' + esc(iconSrc(app.i)) + '" alt="" />'
+        : '<span class="icon ph">📦</span>';
+      var tags = [];
+      if (CATS[app.c]) tags.push(CATS[app.c]);
+      if (app.p) tags.push("支持 " + app.p);
+      if (app.r) tags.push("★ " + fmtStars(app.s));
+      else if (app.t) tags.push(app.t);
+      if (app.up) tags.push("更新 " + app.up);
+      if (app.rstat === "missing") tags.push("仓库已下架 / 不可访问");
+      else if (app.rstat === "archived") tags.push("仓库已归档");
+      if (app.r) tags.push("GitHub · " + app.r);
+      $("appTags").innerHTML = tags.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("");
+
+      var acts = [];
+      if (app.u) {
+        var label = app.u.indexOf("apps.apple.com") >= 0 ? "前往 App Store" : (app.u.indexOf("github.com") >= 0 ? "前往 GitHub" : "打开官网 / 下载");
+        acts.push('<a class="btn primary" href="' + esc(app.u) + '" target="_blank" rel="noopener">' + label + '</a>');
+      }
+      if (app.r && (!app.u || app.u.indexOf("github.com") < 0)) {
+        acts.push('<a class="btn ghost" href="https://github.com/' + esc(app.r) + '" target="_blank" rel="noopener">GitHub 仓库</a>');
+      }
+      acts.push('<button class="btn fav' + (favorited ? ' on' : '') + '" id="favBtn" type="button">' + (favorited ? "★ 已收藏" : "☆ 收藏") + '</button>');
+      $("appActions").innerHTML = acts.join("");
+
+      $("appDesc").innerHTML = app.d || '<span class="muted">暂无介绍。</span>';
+      $("appUse").innerHTML = app.w || '<span class="muted">暂无用法说明。</span>';
+      $("appTutorial").innerHTML = app.tutorial ? app.tutorial : '<span class="muted">教程还在慢慢补充中，之后会加上。</span>';
+
+      $("netNote").hidden = !app.u;
+      $("favBtn").addEventListener("click", toggleFavorite);
+    }
+
+    function toggleFavorite() {
+      if (!user) { goLogin(); return; }
+      var btn = $("favBtn");
+      btn.disabled = true;
+      var req = favorited
+        ? api("/rest/v1/favorites?user_id=eq." + encodeURIComponent(user.id) + "&app_id=eq." + encodeURIComponent(app.id), { method: "DELETE" })
+        : api("/rest/v1/favorites", { method: "POST", body: { user_id: user.id, app_id: app.id }, prefer: "return=minimal" });
+      req.then(function () {
+        favorited = !favorited;
+        btn.classList.toggle("on", favorited);
+        btn.textContent = favorited ? "★ 已收藏" : "☆ 收藏";
+        $("pageMsg").textContent = "";
+      }).catch(function (err) {
+        if (err.status === 401) { goLogin(); return; }
+        $("pageMsg").textContent = "操作失败：" + err.message;
+      }).then(function () { btn.disabled = false; });
+    }
+
+    function getApp() {
+      var params = new URLSearchParams(location.search);
+      var id = params.get("id");
+      var name = params.get("name");
+      if (id) return api("/rest/v1/apps?id=eq." + encodeURIComponent(id) + "&select=*").then(function (rows) { return rows && rows[0]; });
+      if (name) return api("/rest/v1/apps?n=eq." + encodeURIComponent(name) + "&select=*").then(function (rows) { return rows && rows[0]; });
+      return Promise.resolve(null);
+    }
+
+    function refreshSession() {
+      return fetch(SB_URL + "/auth/v1/token?grant_type=refresh_token", {
+        method: "POST",
+        headers: { "apikey": SB_ANON, "Content-Type": "application/json" },
+        body: JSON.stringify({ refresh_token: session.refresh_token })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (!d || !d.access_token) throw new Error("refresh failed");
+        session.access_token = d.access_token;
+        session.refresh_token = d.refresh_token || session.refresh_token;
+        session.expires_at = d.expires_at ? d.expires_at * 1000 : Date.now() + ((d.expires_in || 3600) * 1000);
+        if (d.user && d.user.email) session.email = d.user.email;
+        if (d.user && d.user.app_metadata && d.user.app_metadata.role) session.role = d.user.app_metadata.role;
+        try { localStorage.setItem(AUTH_KEY, JSON.stringify(session)); } catch (e) {}
+        return session;
+      });
+    }
+    function fetchUser() {
+      return fetch(SB_URL + "/auth/v1/user", { headers: { "apikey": SB_ANON, "Authorization": "Bearer " + session.access_token } })
+        .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    }
+    function checkUser() {
+      session = loadSession();
+      if (!session || !session.access_token) { goLogin(); return Promise.resolve(null); }
+      if (session.keep_until && session.keep_until <= Date.now()) { try { localStorage.removeItem(AUTH_KEY); } catch (e) {} goLogin(); return Promise.resolve(null); }
+      return fetchUser().then(function (u) {
+        if (u) return u;
+        if (!session.refresh_token) return null;
+        return refreshSession().then(fetchUser).catch(function () { return null; });
+      });
+    }
+
+    function init() {
+      var pUser = checkUser();
+      var pApp = getApp();
+      Promise.all([pUser, pApp]).then(function (res) {
+        user = res[0]; app = res[1];
+        if (!user) { goLogin(); return; }
+        if (app && app.r) {
+          try {
+            var cache = JSON.parse(localStorage.getItem("clw_repo_v1") || "null");
+            var x = cache && cache.d ? cache.d[app.r] : null;
+            if (x) {
+              if (typeof x === "number") x = { s: x };
+              if (x.s != null) app.s = x.s;
+              if (x.up) app.up = x.up;
+              if (x.missing) app.rstat = "missing";
+              else if (x.archived) app.rstat = "archived";
+            }
+          } catch (e) {}
+        }
+        if (!app) { $("appName").textContent = "没有找到这个 App"; $("appDesc").innerHTML = '<span class="muted">可能已经被删除或链接不对。</span>'; $("appUse").innerHTML = '<span class="muted">返回列表重新找一下吧。</span>'; $("appTutorial").innerHTML = ""; return; }
+        return api("/rest/v1/favorites?user_id=eq." + encodeURIComponent(user.id) + "&app_id=eq." + encodeURIComponent(app.id) + "&select=app_id").then(function (rows) {
+          favorited = !!(rows && rows.length);
+        }).catch(function () {}).then(renderApp);
+      }).catch(function () { goLogin(); });
+    }
+
+    init();
+  </script>
+</body>
+</html>
