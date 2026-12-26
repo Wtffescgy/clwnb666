@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 推荐榜 · 陈LW 的小站</title>
+  <style>
+    :root {
+      --label: #f5f5f7; --label-2: rgba(235,235,245,.72); --label-3: rgba(235,235,245,.45);
+      --separator: rgba(84,84,88,.65); --bg-grouped: #050507; --bg-cell: #1c1c1e;
+      --fill-2: rgba(120,120,128,.28); --accent: #0a84ff; --accent-fill: #0974df; --accent-text: #3f9eff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100svh; color: var(--label);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      background: radial-gradient(900px 620px at 50% -12%, #14224a 0%, transparent 62%), var(--bg-grouped);
+    }
+    a { color: var(--accent-text); text-decoration: none; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 26px 20px 44px; animation: pageIn .45s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes pageIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+    .pill {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; color: var(--label);
+      background: var(--bg-cell); border: 1px solid var(--separator); text-decoration: none;
+    }
+    h1 { margin: 0 0 8px; font-size: 2.125rem; line-height: 1.2; letter-spacing: -.02em; }
+    .meta { margin: 0; color: var(--label-2); font-size: .9375rem; line-height: 1.6; }
+    .summary {
+      margin-top: 20px; padding: 18px; border-radius: 22px; background: var(--bg-cell); border: 1px solid var(--separator);
+      font-size: 1rem; line-height: 1.7;
+    }
+    .summary strong { color: #fff; }
+    h2 { margin: 28px 0 10px; font-size: 1.25rem; letter-spacing: -.01em; }
+    h3 { margin: 20px 0 8px; font-size: 1.0625rem; color: var(--label-2); }
+    .table-wrap { overflow-x: auto; border-radius: 22px; border: 1px solid var(--separator); background: var(--bg-cell); }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: .9375rem; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--separator); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    th { color: var(--label-2); font-size: .8125rem; font-weight: 600; }
+    td:first-child { font-weight: 600; white-space: nowrap; }
+    .rank { color: var(--label-3); font-variant-numeric: tabular-nums; }
+    .badge { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; color: var(--accent-text); background: var(--fill-2); }
+    .note { margin-top: 12px; color: var(--label-2); font-size: .8125rem; line-height: 1.7; }
+    .sources { margin-top: 24px; padding: 16px 18px; border-radius: 22px; background: var(--bg-cell); border: 1px solid var(--separator); font-size: .875rem; line-height: 1.8; color: var(--label-2); }
+    .sources a { word-break: break-all; }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --label: #1c1c1e; --label-2: rgba(60,60,67,.72); --label-3: rgba(60,60,67,.45);
+        --separator: rgba(60,60,67,.29); --bg-grouped: #f2f2f7; --bg-cell: #fff;
+        --fill-2: rgba(120,120,128,.14); --accent: #007aff; --accent-fill: #0071ec; --accent-text: #0062ce;
+      }
+      body { background: radial-gradient(900px 620px at 50% -12%, #e1ebff 0%, transparent 62%), var(--bg-grouped); }
+      .summary strong { color: #000; }
+    }
+    @media (prefers-reduced-motion: reduce) { .wrap { animation: none; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="pill" href="./">← 返回小站</a>
+      <a class="pill" href="https://github.com/dickwu/apple-design-skill" target="_blank" rel="noopener">Apple 设计参考</a>
+    </div>
+
+    <h1>AI 推荐榜</h1>
+    <p class="meta">整理时间：2026 年 12 月 26 日 · 综合 LMArena、Artificial Analysis、中国信通院「方升」等公开榜单</p>
+
+    <div class="summary">
+      <p style="margin:0 0 8px"><strong>当前综合最强：Claude Opus 5.6 / Claude Fable 5.2（Anthropic）</strong></p>
+      <p style="margin:0;color:var(--label-2)">不同榜单的第一名会有波动：Artificial Analysis 12 月 24 日由 <strong>Claude Opus 5.6</strong> 以 65.2 分登顶；LMArena 和中国信通院 12 月榜单里 <strong>Claude Fable 5.2</strong> 排第一。<strong>GPT-6.3 Astra</strong> 紧随其后，<strong>Gemini 4 Neon</strong> 稳居前四。国产模型里 <strong>MiniMax M4</strong> 最强，Kimi K3.1 Pro、Qwen4-Max、GLM-5.4 也在第一梯队。</p>
+    </div>
+
+    <h2>综合能力排行</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>排名</th><th>模型</th><th>厂商</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td class="rank">1</td><td>Claude Opus 5.6</td><td>Anthropic</td><td>Artificial Analysis Intelligence Index v5.1.1 第 1（65.2），编码/智能体能力强</td></tr>
+          <tr><td class="rank">2</td><td>Claude Fable 5.2</td><td>Anthropic</td><td>LMArena 12/17 第 1、信通院「方升」综合第 1</td></tr>
+          <tr><td class="rank">3</td><td>GPT-6.3 Astra</td><td>OpenAI</td><td>LMArena 前二、Artificial Analysis 61.5 分</td></tr>
+          <tr><td class="rank">4</td><td>Gemini 4 Neon</td><td>Google DeepMind</td><td>多模态和通用对话强，AA 59.4 分</td></tr>
+          <tr><td class="rank">5</td><td>Claude Sonnet 5.6</td><td>Anthropic</td><td>速度和成本更均衡，AA 59.3 分</td></tr>
+          <tr><td class="rank">6</td><td>Gemini 4 Carbon</td><td>Google DeepMind</td><td>综合稳定，AA 55.3 分</td></tr>
+          <tr><td class="rank">7</td><td>MiniMax M4 <span class="badge">国产第 1</span></td><td>MiniMax</td><td>信通院「方升」综合第 10、国产第 1（61.5 分）</td></tr>
+          <tr><td class="rank">8</td><td>Kimi K3.1 Pro <span class="badge">国产</span></td><td>月之暗面</td><td>信通院国产前列，长文本和推理强</td></tr>
+          <tr><td class="rank">9</td><td>Qwen4-Max <span class="badge">国产</span></td><td>阿里巴巴</td><td>信通院国产前列，通用能力均衡</td></tr>
+          <tr><td class="rank">10</td><td>GLM-5.4 <span class="badge">国产</span></td><td>智谱 AI</td><td>信通院国产第一梯队</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>不同榜单的第一名</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>榜单</th><th>时间</th><th>第一名</th><th>备注</th></tr></thead>
+        <tbody>
+          <tr><td>LMArena</td><td>2026-12-17</td><td>Claude Fable 5.2 (Max)</td><td>GPT-6.3 Astra (Max)、Claude Opus 5.5 紧随其后</td></tr>
+          <tr><td>Artificial Analysis Intelligence Index v5.1.1</td><td>2026-12-24</td><td>Claude Opus 5.6（65.2）</td><td>Claude Fable 5.2、GPT-6.3 Astra 分列二三位</td></tr>
+          <tr><td>中国信通院「方升」</td><td>2026-12</td><td>Claude Fable 5.2</td><td>GPT-6.2 Astra 第二；国产第一 MiniMax M4</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>怎么选</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>需求</th><th>推荐</th></tr></thead>
+        <tbody>
+          <tr><td>写代码 / 做智能体</td><td>Claude Opus 5.6、GPT-6.3 Astra、Kimi K3.1 Pro</td></tr>
+          <tr><td>日常问答 / 多模态</td><td>Gemini 4 Neon、GPT-6.3 Astra、Claude Fable 5.2</td></tr>
+          <tr><td>国内直接可用、性价比</td><td>MiniMax M4、Kimi K3.1 Pro、Qwen4-Max、GLM-5.4</td></tr>
+          <tr><td>预算敏感 / 轻量任务</td><td>Claude Sonnet 5.6、Gemini 4 Carbon、国产中端模型</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="note">说明：AI 榜单更新很快，同一模型在不同榜单、不同时间、不同推理档位下排名会变化；这里按“大多数人评价 + 多个主流榜单综合”整理，不是官方结论。</p>
+
+    <div class="sources">
+      <strong>参考来源</strong><br />
+      · <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noopener">LMArena leaderboard dataset（Hugging Face）</a><br />
+      · <a href="https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">Artificial Analysis：Claude Opus 5.6 登顶 Intelligence Index</a><br />
+      · <a href="https://benchgecko.ai/benchmark/aa-intelligence-index-v5-1-1" target="_blank" rel="noopener">BenchGecko：Artificial Analysis Intelligence Index v5.1.1（2026-12-24）</a><br />
+      · <a href="https://www.ncsti.gov.cn/kjdt/kjrd/202612/t20261210_268691.html" target="_blank" rel="noopener">中国信通院 2026 年 12 月「方升」大模型基准测试</a>
+    </div>
+  </div>
+</body>
+</html>
