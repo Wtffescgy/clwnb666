@@ -585,6 +585,51 @@
       border-radius: 999px; background: var(--accent-fill); color: #fff; font-size: .875rem; font-weight: 600; text-decoration: none;
     }
     @media (max-width: 420px) { .app-promo { flex-wrap: wrap; } .app-promo-btn { width: 100%; justify-content: center; } }
+
+    /* ---- Home masthead ---- */
+    .hero { margin: 0 0 22px; text-align: left; }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 38px; }
+    .hero-id { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .hero .avatar {
+      width: 64px; height: 64px; margin: 0; border-radius: 20px; flex: none;
+      border: 1px solid var(--separator); box-shadow: 0 8px 22px rgba(0,0,0,.2);
+    }
+    .hero-copy { min-width: 0; }
+    .hero h1 { margin: 0; font-size: 1.5rem; line-height: 1.3; letter-spacing: -.02em; }
+    .hero .tagline { margin: 3px 0 0; font-size: .875rem; line-height: 1.35; color: var(--label-2); }
+    .hero .search-box { flex: 0 1 400px; width: 100%; max-width: 400px; margin: 0; }
+    .hero .search-box input {
+      min-height: 46px; padding: 12px 44px 12px 42px; border-radius: 15px;
+      font-size: .9375rem; background: var(--bg-cell); border: 1px solid var(--separator);
+    }
+    .hero .search-icon { left: 15px; width: 16px; height: 16px; }
+    .hero-about { display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; }
+    .hero .bio {
+      flex: 1; max-width: 840px; margin: 0; font-size: .875rem; line-height: 1.6; color: var(--label-2);
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+    }
+    .hero .bio.open { display: block; -webkit-line-clamp: unset; overflow: visible; }
+    .bio-toggle {
+      flex: none; margin-top: 1px; padding: 0; min-height: 30px; border: 0; background: none;
+      color: var(--accent-text); font-family: inherit; font-size: .8125rem; font-weight: 600; cursor: pointer;
+    }
+    .bio-toggle[hidden] { display: none; }
+    .hero .now {
+      display: flex; align-items: center; gap: 8px; margin-top: 16px; padding-top: 14px;
+      border-top: 1px solid var(--separator); font-size: .8125rem; color: var(--label-2);
+    }
+    .hero .now:before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+    @media (max-width: 720px) {
+      .hero-top { display: block; padding-top: 0; }
+      .hero-id { gap: 10px; padding-right: 148px; }
+      .hero .avatar { width: 46px; height: 46px; border-radius: 14px; }
+      .hero h1 { font-size: 1.25rem; line-height: 1.3; }
+      .hero .tagline { font-size: .75rem; max-width: 160px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .hero .search-box { max-width: none; margin-top: 14px; }
+      .hero .search-box input { min-height: 48px; font-size: 1rem; }
+      .hero-about { margin-top: 12px; }
+      .hero .now { margin-top: 14px; padding-top: 12px; }
+    }
   </style>
 </head>
 <body>
@@ -640,14 +685,23 @@
   <div class="wrap">
     <button class="menu-btn" id="menuBtn" aria-label="打开分类菜单" aria-expanded="false"><span></span><span></span><span></span></button>
     <header class="hero">
-      <div class="avatar"><img id="avatarImg" src="avatar.jpg" alt="陈LW 的头像" /></div>
-      <h1 id="siteName">陈LW</h1>
-      <p class="tagline" id="siteTagline">欢迎来到陈LW的小站 👋</p>
-      <p class="bio" id="siteBio">这里收录了我 GitHub 上收藏的开源项目，还有手机里在用的 App —— 每个都配了图标、链接和一句用法。想找好用的 iOS 折腾工具、阅读音乐 App、自托管服务或科学上网工具，从这里翻就行。</p>
-      <div class="search-box" role="search">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>
-        <input id="searchInput" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="搜索 App、项目或用法，多个词用空格隔开" aria-label="搜索 App、项目或用法" />
-        <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索" hidden>✕</button>
+      <div class="hero-top">
+        <div class="hero-id">
+          <div class="avatar"><img id="avatarImg" src="avatar.jpg" alt="陈LW 的头像" /></div>
+          <div class="hero-copy">
+            <h1 id="siteName">陈LW</h1>
+            <p class="tagline" id="siteTagline">欢迎来到陈LW的小站 👋</p>
+          </div>
+        </div>
+        <div class="search-box" role="search">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>
+          <input id="searchInput" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="搜索 App、项目或用法，多个词用空格隔开" aria-label="搜索 App、项目或用法" />
+          <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索" hidden>✕</button>
+        </div>
+      </div>
+      <div class="hero-about">
+        <p class="bio" id="siteBio">这里收录了我 GitHub 上收藏的开源项目，还有手机里在用的 App —— 每个都配了图标、链接和一句用法。想找好用的 iOS 折腾工具、阅读音乐 App、自托管服务或科学上网工具，从这里翻就行。</p>
+        <button class="bio-toggle" id="bioToggle" type="button" aria-expanded="false" aria-controls="siteBio" hidden>展开</button>
       </div>
       <div class="now" id="now"></div>
     </header>
@@ -1293,6 +1347,7 @@
     var siteName = document.getElementById("siteName");
     var siteTagline = document.getElementById("siteTagline");
     var siteBio = document.getElementById("siteBio");
+    var bioToggle = document.getElementById("bioToggle");
     var avatarImg = document.getElementById("avatarImg");
     var contactEmail = document.getElementById("contactEmail");
     var contactQQ = document.getElementById("contactQQ");
@@ -1600,8 +1655,39 @@
           if (brandAvatar) brandAvatar.src = s.avatar_url;
           document.querySelectorAll(".auth-avatar img").forEach(function (im) { im.src = s.avatar_url; });
         }
+        measureBio();
       }).catch(function () {});
     }
+
+    function measureBio() {
+      if (!siteBio || !bioToggle) return;
+      if (siteBio.classList.contains("open")) {
+        bioToggle.hidden = false;
+        bioToggle.textContent = "收起";
+        bioToggle.setAttribute("aria-expanded", "true");
+        return;
+      }
+      bioToggle.hidden = true;
+      var over = siteBio.scrollHeight > siteBio.clientHeight + 1;
+      bioToggle.hidden = !over;
+      bioToggle.textContent = "展开";
+      bioToggle.setAttribute("aria-expanded", "false");
+    }
+    function toggleBio() {
+      if (!siteBio || !bioToggle) return;
+      var open = siteBio.classList.toggle("open");
+      if (open) {
+        bioToggle.hidden = false;
+        bioToggle.textContent = "收起";
+        bioToggle.setAttribute("aria-expanded", "true");
+      } else {
+        measureBio();
+      }
+    }
+    if (bioToggle) bioToggle.addEventListener("click", toggleBio);
+    window.addEventListener("resize", function () {
+      if (siteBio && !siteBio.classList.contains("open")) measureBio();
+    });
 
     var lastScrolled = false;
     window.addEventListener("scroll", function () {
@@ -1637,9 +1723,19 @@
     refreshStars();
     loadRemoteApps();
     loadSiteSettings();
+    measureBio();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureBio);
     loadIpInfo();
     document.getElementById("year").textContent = new Date().getFullYear();
     initAuth();
+  </script>
+  <script>
+    (function () {
+      if (!/Safari\//.test(navigator.userAgent)) {
+        var promo = document.querySelector('.app-promo');
+        if (promo) promo.style.display = 'none';
+      }
+    })();
   </script>
 </body>
 </html>
