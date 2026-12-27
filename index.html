@@ -638,14 +638,14 @@
 <body>
   <button class="login-top" id="loginTop" type="button">登录 / 注册</button>
   <a class="scroll-brand" id="scrollBrand" href="./" aria-label="陈陆炜的小站">
-    <img id="brandAvatar" src="avatar.jpg" alt="" />
+    <img id="brandAvatar" src="avatar.jpg?v=320" alt="" />
     <span>陈LWの小站</span>
   </a>
   <div class="ip-badge" id="ipBadge" hidden></div>
   <div class="auth-gate" id="authGate">
     <div class="auth-card">
       <button class="auth-close" id="authClose" type="button" aria-label="关闭">✕</button>
-      <div class="auth-avatar"><img src="avatar.jpg" alt="陈LW 的头像" /></div>
+      <div class="auth-avatar"><img src="avatar.jpg?v=320" alt="陈LW 的头像" /></div>
       <h2 class="auth-title">陈LW 的小站</h2>
       <p class="auth-sub">登录后查看收藏的 App 和项目</p>
       <div class="auth-tabs" role="tablist">
@@ -690,7 +690,7 @@
     <header class="hero">
       <div class="hero-top">
         <div class="hero-id">
-          <div class="avatar"><img id="avatarImg" src="avatar.jpg" alt="陈LW 的头像" width="96" height="96" fetchpriority="high" decoding="async" /></div>
+          <div class="avatar"><img id="avatarImg" src="avatar.jpg?v=320" alt="陈LW 的头像" width="96" height="96" fetchpriority="high" decoding="async" /></div>
           <div class="hero-copy">
             <h1 id="siteName">陈LW</h1>
             <p class="tagline" id="siteTagline">欢迎来到陈LW的小站 👋</p>
@@ -1642,9 +1642,11 @@
           qqJump.href = "mqqwpa://im/chat?chat_type=wpa&uin=" + encodeURIComponent(s.contact_qq) + "&version=1&src_type=web";
         }
         if (s.avatar_url) {
-          avatarImg.src = s.avatar_url;
-          if (brandAvatar) brandAvatar.src = s.avatar_url;
-          document.querySelectorAll(".auth-avatar img").forEach(function (im) { im.src = s.avatar_url; });
+          var av = s.avatar_url;
+          if (/^avatar\.jpg(\?|$)/.test(av)) av = "avatar.jpg?v=320";
+          avatarImg.src = av;
+          if (brandAvatar) brandAvatar.src = av;
+          document.querySelectorAll(".auth-avatar img").forEach(function (im) { im.src = av; });
         }
         measureBio();
       }).catch(function () {});
@@ -1698,7 +1700,7 @@
       return true;
     }
     function loadIpInfo() {
-      if (/ClwnbApp/i.test(navigator.userAgent)) return;
+      if (window.__CLWN_APP__ || /ClwnbApp/i.test(navigator.userAgent)) return;
       fetch("https://ipwho.is/?lang=zh-CN", { cache: "no-store" })
         .then(function (r) { if (!r.ok) throw new Error("ip"); return r.json(); })
         .then(function (d) {
