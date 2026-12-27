@@ -92,6 +92,23 @@
     .modal-card { width: 100%; max-width: 620px; padding: 20px; border-radius: 20px; background: #10162a; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 24px 60px rgba(0,0,0,.5); }
     .modal-card h2 { margin: 0 0 14px; font-size: 18px; }
     .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .stat { padding: 14px; border-radius: 16px; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.1); }
+    .stat-label { display: block; font-size: 12px; color: #8fa1c7; }
+    .stat-value { display: block; margin: 4px 0 2px; font-size: 27px; font-weight: 750; line-height: 1.1; }
+    .stat-sub { display: block; font-size: 11.5px; color: #8fa1c7; }
+    .dash { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .panel-title { margin: 0 0 10px; font-size: 15px; }
+    .cat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .cat-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 10px; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.08); font-size: 13px; }
+    .cat-item b { font-variant-numeric: tabular-nums; color: #dbe6ff; }
+    .bar select { flex: 0 0 auto; width: auto; min-width: 112px; padding: 9px 10px; font-size: 13px; }
+    .bar .btn { flex: 0 0 auto; }
+    .empty { padding: 10px 0; color: #8fa1c7; font-size: 13px; }
+    @media (max-width: 720px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dash { grid-template-columns: 1fr; }
+    }
     @media (max-width: 640px) {
       .form-grid { grid-template-columns: 1fr; }
       .row { flex-wrap: wrap; }
@@ -125,23 +142,58 @@
     </div>
 
     <div class="tabs">
-      <button class="tab active" data-tab="apps" type="button">应用管理</button>
+      <button class="tab active" data-tab="overview" type="button">数据概览</button>
+      <button class="tab" data-tab="apps" type="button">应用管理</button>
+      <button class="tab" data-tab="favs" type="button">收藏排行</button>
       <button class="tab" data-tab="users" type="button">注册用户</button>
       <button class="tab" data-tab="site" type="button">网站资料</button>
     </div>
 
-    <section id="tab-apps">
+    <section id="tab-overview">
+      <div class="bar">
+        <button class="btn" id="ovNewBtn" type="button">＋ 新增应用</button>
+        <button class="btn ghost" id="ovRefreshBtn" type="button">刷新数据</button>
+        <span class="count" id="ovUpdated"></span>
+      </div>
+      <div class="stats" id="ovStats"></div>
+      <div class="dash">
+        <div class="panel"><h2 class="panel-title">分类分布</h2><div class="cat-grid" id="ovCats"></div></div>
+        <div class="panel"><h2 class="panel-title">最近更新</h2><div class="list" id="ovRecent"></div></div>
+      </div>
+      <div class="panel"><h2 class="panel-title">收藏最多</h2><div class="list" id="ovFavs"></div></div>
+    </section>
+
+    <section id="tab-apps" hidden>
       <div class="bar">
         <button class="btn" id="newAppBtn" type="button">＋ 新增应用</button>
         <input id="appSearch" type="search" placeholder="搜索应用名称 / 链接 / 介绍…" />
+        <select id="appCatFilter" aria-label="按分类筛选">
+          <option value="">全部分类</option>
+        </select>
+        <select id="appLinkFilter" aria-label="按来源筛选">
+          <option value="">全部来源</option>
+          <option value="github">GitHub</option>
+          <option value="appstore">App Store</option>
+          <option value="site">官网 / 网页</option>
+        </select>
+        <button class="btn ghost small" id="refreshAppsBtn" type="button">刷新</button>
         <span class="count" id="appCount"></span>
       </div>
       <div class="list" id="appList"></div>
     </section>
 
+    <section id="tab-favs" hidden>
+      <div class="bar">
+        <button class="btn ghost" id="reloadFavsBtn" type="button">刷新排行</button>
+        <span class="count" id="favCount"></span>
+      </div>
+      <div class="list" id="favList"></div>
+    </section>
+
     <section id="tab-users" hidden>
       <div class="bar">
         <button class="btn ghost" id="reloadUsersBtn" type="button">刷新列表</button>
+        <input id="userSearch" type="search" placeholder="搜索注册邮箱…" />
         <span class="count" id="userCount"></span>
       </div>
       <div class="list" id="userList"></div>
@@ -224,6 +276,8 @@
     var session = null;
     var me = null;
     var appRows = [];
+    var userRows = [];
+    var favRows = [];
     var editingId = null;
 
     function $(id) { return document.getElementById(id); }
@@ -294,7 +348,7 @@
       $("loginView").hidden = true;
       $("adminView").hidden = false;
       $("adminWho").textContent = "当前登录：" + (u.email || "管理员") + "（管理员）";
-      loadApps();
+      loadOverview();
       loadSiteSettings();
     }
 
@@ -377,14 +431,107 @@
       b.addEventListener("click", function () {
         var t = b.dataset.tab;
         document.querySelectorAll(".tab").forEach(function (x) { x.classList.toggle("active", x === b); });
+        $("tab-overview").hidden = t !== "overview";
         $("tab-apps").hidden = t !== "apps";
+        $("tab-favs").hidden = t !== "favs";
         $("tab-users").hidden = t !== "users";
         $("tab-site").hidden = t !== "site";
+        if (t === "overview") loadOverview();
+        if (t === "apps") loadApps();
+        if (t === "favs") loadFavs();
         if (t === "users") loadUsers();
         if (t === "site") loadSiteSettings();
-        if (t === "apps") loadApps();
       });
     });
+
+    function linkKind(a) {
+      var u = String(a.u || "");
+      if (a.r || u.indexOf("github.com") >= 0) return "github";
+      if (u.indexOf("apps.apple.com") >= 0) return "appstore";
+      return "site";
+    }
+
+    function favCountMap() {
+      var map = {};
+      (favRows || []).forEach(function (f) {
+        var id = String(f.app_id);
+        map[id] = (map[id] || 0) + 1;
+      });
+      return map;
+    }
+
+    function recentRow(a) {
+      var icon = a.i ? '<img class="ic" src="' + esc(iconUrl(a.i)) + '" alt="" loading="lazy" />' : '<span class="ic ph">—</span>';
+      return '<div class="row">' + icon + '<div class="row-main"><div class="row-title">' + esc(a.n) +
+        ' <small>' + esc(CATS[a.c] || a.c || "") + '</small></div><div class="row-meta">' +
+        esc((a.up ? "更新 " + a.up : "暂无更新日期") + (a.p ? " · " + a.p : "")) + '</div></div></div>';
+    }
+
+    function loadOverview() {
+      $("ovUpdated").textContent = "加载中…";
+      Promise.all([
+        api("/rest/v1/apps?select=*&order=id.asc"),
+        api("/rest/v1/favorites?select=app_id,user_id").catch(function () { return []; }),
+        api("/rest/v1/rpc/admin_list_users", { method: "POST", body: {} }).catch(function () { return []; })
+      ]).then(function (res) {
+        appRows = res[0] || [];
+        favRows = res[1] || [];
+        renderOverview(res[2] || []);
+      }).catch(function (err) { $("ovUpdated").textContent = "加载失败：" + err.message; });
+    }
+
+    function renderOverview(users) {
+      var map = favCountMap();
+      var favApps = Object.keys(map).length;
+      var banned = users.filter(function (u) { return u.banned_until && new Date(u.banned_until) > new Date(); }).length;
+      var gh = appRows.filter(function (a) { return linkKind(a) === "github"; }).length;
+      var appstore = appRows.filter(function (a) { return linkKind(a) === "appstore"; }).length;
+      var site = appRows.filter(function (a) { return linkKind(a) === "site"; }).length;
+      var withIcon = appRows.filter(function (a) { return a.i; }).length;
+      $("ovStats").innerHTML =
+        '<div class="stat"><span class="stat-label">应用总数</span><strong class="stat-value">' + appRows.length + '</strong><span class="stat-sub">' + Object.keys(CATS).length + ' 个分类 · ' + withIcon + ' 个有图标</span></div>' +
+        '<div class="stat"><span class="stat-label">注册用户</span><strong class="stat-value">' + users.length + '</strong><span class="stat-sub">已禁用 ' + banned + ' 个</span></div>' +
+        '<div class="stat"><span class="stat-label">收藏总数</span><strong class="stat-value">' + favRows.length + '</strong><span class="stat-sub">' + favApps + ' 个应用被收藏</span></div>' +
+        '<div class="stat"><span class="stat-label">应用来源</span><strong class="stat-value">' + gh + '</strong><span class="stat-sub">GitHub ' + gh + ' · App Store ' + appstore + ' · 官网 ' + site + '</span></div>';
+
+      var counts = {};
+      appRows.forEach(function (a) { counts[a.c] = (counts[a.c] || 0) + 1; });
+      $("ovCats").innerHTML = Object.keys(CATS).map(function (k) {
+        return '<div class="cat-item"><span>' + esc(CATS[k]) + '</span><b>' + (counts[k] || 0) + '</b></div>';
+      }).join("");
+
+      var recent = appRows.filter(function (a) { return a.up; }).sort(function (a, b) { return String(b.up).localeCompare(String(a.up)); }).slice(0, 6);
+      $("ovRecent").innerHTML = recent.map(recentRow).join("") || '<div class="empty">还没有更新日期</div>';
+
+      var favs = appRows.map(function (a) { return { a: a, n: map[String(a.id)] || 0 }; }).filter(function (x) { return x.n > 0; }).sort(function (x, y) { return y.n - x.n; }).slice(0, 5);
+      $("ovFavs").innerHTML = favs.map(function (x) {
+        var icon = x.a.i ? '<img class="ic" src="' + esc(iconUrl(x.a.i)) + '" alt="" loading="lazy" />' : '<span class="ic ph">—</span>';
+        return '<div class="row">' + icon + '<div class="row-main"><div class="row-title">' + esc(x.a.n) + ' <small>' + esc(CATS[x.a.c] || "") + '</small></div><div class="row-meta">被收藏 ' + x.n + ' 次</div></div></div>';
+      }).join("") || '<div class="empty">还没有人收藏</div>';
+      $("ovUpdated").textContent = "更新于 " + new Date().toLocaleTimeString("zh-CN", { hour12: false });
+    }
+
+    function loadFavs() {
+      $("favCount").textContent = "加载中…";
+      $("favList").innerHTML = "";
+      Promise.all([
+        api("/rest/v1/apps?select=*&order=id.asc"),
+        api("/rest/v1/favorites?select=app_id,user_id")
+      ]).then(function (res) {
+        appRows = res[0] || [];
+        favRows = res[1] || [];
+        var map = favCountMap();
+        var rows = appRows.map(function (a) { return { a: a, n: map[String(a.id)] || 0 }; }).filter(function (x) { return x.n > 0; }).sort(function (x, y) { return y.n - x.n; });
+        $("favCount").textContent = "共 " + favRows.length + " 次收藏 · " + rows.length + " 个应用";
+        $("favList").innerHTML = rows.map(function (x) {
+          var a = x.a;
+          var icon = a.i ? '<img class="ic" src="' + esc(iconUrl(a.i)) + '" alt="" loading="lazy" />' : '<span class="ic ph">—</span>';
+          return '<div class="row" data-id="' + a.id + '">' + icon + '<div class="row-main"><div class="row-title">' + esc(a.n) +
+            ' <small>' + esc(CATS[a.c] || "") + '</small></div><div class="row-meta">' + x.n + ' 次收藏 · ' + esc(a.p || "未标注平台") + '</div></div>' +
+            '<div class="row-actions"><button type="button" data-edit="' + a.id + '">编辑</button></div></div>';
+        }).join("") || '<div class="empty">还没有收藏</div>';
+      }).catch(function (err) { $("favCount").textContent = "加载失败：" + err.message; });
+    }
 
     // ---------- 应用管理 ----------
     function loadApps() {
@@ -396,13 +543,19 @@
 
     function renderApps() {
       var q = $("appSearch").value.trim().toLowerCase();
+      var cat = $("appCatFilter").value;
+      var link = $("appLinkFilter").value;
       var rows = appRows.filter(function (a) {
+        if (cat && a.c !== cat) return false;
+        if (link && linkKind(a) !== link) return false;
         return !q || (String(a.n || "") + " " + String(a.u || "") + " " + String(a.d || "") + " " + String(a.r || "")).toLowerCase().indexOf(q) >= 0;
       });
-      $("appCount").textContent = "共 " + rows.length + " 个";
+      $("appCount").textContent = "显示 " + rows.length + " / 共 " + appRows.length + " 个";
       $("appList").innerHTML = rows.map(function (a) {
         var icon = a.i ? '<img class="ic" src="' + esc(iconUrl(a.i)) + '" alt="" loading="lazy" />' : '<span class="ic ph">—</span>';
         var meta = a.r ? ("GitHub · " + a.r + (a.s != null ? " · ★" + a.s : "")) : (a.u || "无链接") + (a.t ? " · " + a.t : "");
+        if (a.p) meta += " · " + a.p;
+        if (a.up) meta += " · 更新 " + a.up;
         return '<div class="row" data-id="' + a.id + '">' + icon +
           '<div class="row-main"><div class="row-title">' + esc(a.n) + ' <small>' + esc(CATS[a.c] || a.c || "") + '</small></div>' +
           '<div class="row-meta">' + esc(meta) + '</div></div>' +
@@ -411,6 +564,18 @@
     }
 
     $("appSearch").addEventListener("input", renderApps);
+    $("appCatFilter").addEventListener("change", renderApps);
+    $("appLinkFilter").addEventListener("change", renderApps);
+    $("refreshAppsBtn").addEventListener("click", loadApps);
+    $("ovNewBtn").addEventListener("click", function () { openAppModal(null); });
+    $("ovRefreshBtn").addEventListener("click", loadOverview);
+    $("reloadFavsBtn").addEventListener("click", loadFavs);
+    $("favList").addEventListener("click", function (e) {
+      var id = e.target.getAttribute("data-edit");
+      if (!id) return;
+      var a = appRows.find(function (x) { return String(x.id) === String(id); });
+      if (a) openAppModal(a);
+    });
 
     $("appList").addEventListener("click", function (e) {
       var editId = e.target.getAttribute("data-edit");
@@ -433,7 +598,7 @@
       editingId = a ? a.id : null;
       $("appModalTitle").textContent = a ? "编辑应用" : "新增应用";
       $("f_n").value = a ? (a.n || "") : "";
-      $("f_c").value = a ? (a.c || "mine") : "mine";
+      $("f_c").value = a ? (a.c || "ios") : "ios";
       $("f_u").value = a ? (a.u || "") : "";
       $("f_t").value = a ? (a.t || "") : "";
       $("f_p").value = a ? (a.p || "") : "";
@@ -506,28 +671,40 @@
     function loadUsers() {
       $("userCount").textContent = "加载中…";
       $("userList").innerHTML = "";
-      api("/rest/v1/rpc/admin_list_users", { method: "POST", body: {} }).then(function (rows) {
-        renderUsers(rows || []);
+      Promise.all([
+        api("/rest/v1/rpc/admin_list_users", { method: "POST", body: {} }),
+        api("/rest/v1/favorites?select=user_id").catch(function () { return []; })
+      ]).then(function (res) {
+        userRows = res[0] || [];
+        favRows = res[1] || [];
+        renderUsers();
       }).catch(function (err) {
         $("userCount").textContent = "";
         $("userList").innerHTML = '<p class="muted">加载用户失败：' + esc(err.message) + '</p>';
       });
     }
 
-    function renderUsers(rows) {
-      $("userCount").textContent = "共 " + rows.length + " 个注册用户";
+    function renderUsers() {
+      var q = $("userSearch").value.trim().toLowerCase();
+      var all = userRows || [];
+      var rows = all.filter(function (u) { return !q || String(u.email || "").toLowerCase().indexOf(q) >= 0; });
+      var bannedCount = all.filter(function (u) { return u.banned_until && new Date(u.banned_until) > new Date(); }).length;
+      $("userCount").textContent = "显示 " + rows.length + " / 共 " + all.length + " 个" + (bannedCount ? " · 已禁用 " + bannedCount : "");
+      var favByUser = {};
+      favRows.forEach(function (f) { if (f.user_id) favByUser[f.user_id] = (favByUser[f.user_id] || 0) + 1; });
       $("userList").innerHTML = rows.map(function (u) {
         var banned = u.banned_until && new Date(u.banned_until) > new Date();
         var self = me && me.id === u.id;
         return '<div class="row"><div class="row-main"><div class="row-title">' + esc(u.email || "（无邮箱）") +
           (self ? ' <small>（我）</small>' : '') + ' <small class="' + (banned ? 'bad' : 'ok') + '">' + (banned ? '已禁用' : '正常') + '</small></div>' +
-          '<div class="row-meta">注册 ' + fmtDate(u.created_at) + ' · 最近登录 ' + fmtDate(u.last_sign_in_at) + '</div></div>' +
+          '<div class="row-meta">注册 ' + fmtDate(u.created_at) + ' · 最近登录 ' + fmtDate(u.last_sign_in_at) + ' · 收藏 ' + (favByUser[u.id] || 0) + ' 个</div></div>' +
           (self ? '' : '<div class="row-actions"><button type="button" data-ban="' + u.id + '" data-b="' + (banned ? '0' : '1') + '">' + (banned ? '解禁' : '禁用') + '</button>' +
           '<button type="button" class="danger" data-deluser="' + u.id + '">删除</button></div>') + '</div>';
-      }).join("") || '<p class="muted">还没有注册用户</p>';
+      }).join("") || '<p class="muted">没有匹配的用户</p>';
     }
 
     $("reloadUsersBtn").addEventListener("click", loadUsers);
+    $("userSearch").addEventListener("input", renderUsers);
     $("userList").addEventListener("click", function (e) {
       var banId = e.target.getAttribute("data-ban");
       var delId = e.target.getAttribute("data-deluser");
@@ -603,6 +780,16 @@
           $("siteMsg").textContent = "保存失败：" + err.message;
         }).then(function () { $("saveSiteBtn").disabled = false; });
     });
+
+    (function () {
+      var sel = $("appCatFilter");
+      Object.keys(CATS).forEach(function (k) {
+        var o = document.createElement("option");
+        o.value = k;
+        o.textContent = CATS[k];
+        sel.appendChild(o);
+      });
+    })();
 
     checkAdmin();
   </script>
