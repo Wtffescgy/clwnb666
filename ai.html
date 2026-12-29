@@ -94,6 +94,30 @@
     .sources { margin-top: 24px; padding: 16px 18px; border-radius: 22px; background: var(--bg-cell); border: 1px solid var(--separator); font-size: .875rem; line-height: 1.8; color: var(--label-2); }
     .sources strong { color: var(--label); }
     .sources a { word-break: break-all; }
+    .section-sub { margin: 0 0 10px; color: var(--label-2); font-size: .875rem; line-height: 1.6; }
+    .company-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .company-card { padding: 14px 16px; border-radius: 18px; background: var(--bg-cell); border: 1px solid var(--separator); }
+    .company-head { display: flex; align-items: flex-start; gap: 10px; }
+    .company-logo {
+      flex: 0 0 42px; width: 42px; height: 42px; padding: 7px; display: grid; place-items: center;
+      border-radius: 12px; background: #fff; border: 1px solid rgba(60,60,67,.18); overflow: hidden;
+    }
+    .company-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .company-heading { min-width: 0; flex: 1; }
+    .company-name { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; font-size: 1.0625rem; font-weight: 700; line-height: 1.3; }
+    .company-name a { color: var(--label); }
+    .company-org { margin-top: 2px; font-size: .78rem; color: var(--label-2); }
+    .company-badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 600; line-height: 1.45; }
+    .company-badge.cn { color: var(--cn); background: var(--cn-bg); }
+    .company-badge.out { color: var(--label-2); background: var(--fill-2); }
+    .company-link { flex: none; font-size: .78rem; font-weight: 600; padding: 4px 8px; border-radius: 999px; background: var(--fill-2); white-space: nowrap; }
+    .company-models { display: flex; flex-direction: column; gap: 2px; margin-top: 9px; font-size: .8rem; color: var(--label-2); line-height: 1.55; }
+    .company-models b { color: var(--label); font-weight: 600; }
+    .company-desc { margin: 8px 0 0; font-size: .875rem; line-height: 1.55; color: var(--label-2); }
+    .company-line { margin: 5px 0 0; font-size: .8rem; line-height: 1.6; color: var(--label-2); }
+    .company-line b { color: var(--label); }
+    .company-line.cheap b { color: var(--low); }
+    .company-line.rich b { color: var(--mid); }
     .error { margin-top: 20px; color: var(--label-2); }
     @media (prefers-color-scheme: light) {
       :root {
@@ -153,6 +177,27 @@
         '</li>';
       });
       html += '</ol>';
+      if (Array.isArray(d.companies) && d.companies.length) {
+        html += '<h2>30 个常用 AI · 官网与选型</h2><p class="section-sub">国内 15 个、海外 15 个；每个都列了官网、主推/最强模型、适合人群和预算建议。</p><div class="company-grid">';
+        d.companies.forEach(function (c) {
+          html += '<article class="company-card">' +
+            '<div class="company-head">' +
+              '<span class="company-logo"><img src="' + esc(c.logo || ("ai-icons/png/" + c.icon + ".png")) + '" alt="" loading="lazy" /></span>' +
+              '<div class="company-heading">' +
+                '<div class="company-name"><a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.name) + '</a><span class="company-badge ' + (c.cn ? 'cn' : 'out') + '">' + (c.cn ? '国产' : '海外') + '</span></div>' +
+                '<div class="company-org">' + esc(c.org) + '</div>' +
+              '</div>' +
+              '<a class="company-link" href="' + esc(c.url) + '" target="_blank" rel="noopener">官网 ↗</a>' +
+            '</div>' +
+            '<div class="company-models"><span><b>主推</b> ' + esc(c.mainModel) + '</span><span><b>最强</b> ' + esc(c.bestModel) + '</span></div>' +
+            '<p class="company-desc">' + esc(c.desc) + '</p>' +
+            '<p class="company-line"><b>适合：</b>' + esc(c.fit) + '</p>' +
+            '<p class="company-line cheap"><b>省钱：</b>' + esc(c.cheap) + '</p>' +
+            '<p class="company-line rich"><b>不差钱：</b>' + esc(c.rich) + '</p>' +
+          '</article>';
+        });
+        html += '</div>';
+      }
       html += '<h2>不同榜单的第一名</h2><div class="cards">';
       d.leaders.forEach(function (l) {
         var c = tierClass(l.priceTier);

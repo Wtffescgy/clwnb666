@@ -1,1 +1,809 @@
-{"updated":"2026-12-28","meta":"整理时间：2026 年 12 月 28 日 · 综合 LMArena、Artificial Analysis、中国信通院「方升」等公开榜单","summaryTitle":"当前综合最强：Claude Opus 5.6 / Claude Fable 5.2（Anthropic）","summary":"Artificial Analysis 12 月 27 日榜单由 <strong>Claude Opus 5.6</strong> 以 65.2 分登顶，<strong>Claude Fable 5.2</strong>（61.9）和 <strong>GPT-6.3 Astra</strong>（61.5）紧跟；LMArena 12 月 27 日榜单由 <strong>GPT-6.3 Astra</strong> 登顶，<strong>Gemini 4 Carbon</strong> 第二；中国信通院 12 月榜单里 <strong>Claude Fable 5.2</strong> 排第一、国产第一 <strong>MiniMax M4</strong>。国产模型里 MiniMax M4 综合最强，Kimi、Qwen、GLM、DeepSeek 也在前列。价格按美元输入价估算（$1≈¥7.2），输出价和缓存价另计，实际以各平台为准。","ranking":[{"rank":1,"name":"Claude Opus 5.6","org":"Anthropic","icon":"claude","cn":false,"priceUSD":4.0,"priceText":"$4","priceTier":"高","perYuan":"3.5 万","desc":"Artificial Analysis Intelligence Index v5.1.1 第 1（65.2），编码和智能体能力强"},{"rank":2,"name":"Claude Fable 5.2","org":"Anthropic","icon":"claude","cn":false,"priceUSD":8.0,"priceText":"$8","priceTier":"高","perYuan":"1.7 万","desc":"LMArena 前二、中国信通院「方升」综合第 1"},{"rank":3,"name":"GPT-6.3 Astra","org":"OpenAI","icon":"openai","cn":false,"priceUSD":8.0,"priceText":"$8","priceTier":"高","perYuan":"1.7 万","desc":"LMArena 12 月 27 日榜第 1（1547.5），Artificial Analysis 61.5 分"},{"rank":4,"name":"Gemini 4 Neon","org":"Google DeepMind","icon":"gemini","cn":false,"priceUSD":3.0,"priceText":"$3","priceTier":"中","perYuan":"4.6 万","desc":"多模态和通用对话强，AA 59.4 分"},{"rank":5,"name":"Claude Sonnet 5.6","org":"Anthropic","icon":"claude","cn":false,"priceUSD":2.0,"priceText":"$2","priceTier":"中","perYuan":"6.9 万","desc":"速度和成本更均衡，AA 59.3 分"},{"rank":6,"name":"Gemini 4 Carbon","org":"Google DeepMind","icon":"gemini","cn":false,"priceUSD":4.0,"priceText":"$4","priceTier":"高","perYuan":"3.5 万","desc":"综合稳定，AA 55.3 分；LMArena 12 月 27 日榜第 2"},{"rank":7,"name":"MiniMax M4","org":"MiniMax","icon":"minimax","cn":true,"priceUSD":0.8,"priceText":"$0.8","priceTier":"低","perYuan":"17.4 万","desc":"信通院「方升」综合第 10、国产第 1（61.5 分）"},{"rank":8,"name":"Kimi K3.1 Pro","org":"月之暗面","icon":"kimi","cn":true,"priceUSD":2.0,"priceText":"$2","priceTier":"中","perYuan":"6.9 万","desc":"信通院国产前列，长文本和推理强"},{"rank":9,"name":"Qwen4-Max","org":"阿里巴巴","icon":"qwen","cn":true,"priceUSD":1.425,"priceText":"$1.425","priceTier":"中","perYuan":"9.7 万","desc":"信通院国产前列，通用能力均衡，AA 39.4 分"},{"rank":10,"name":"GLM-5.4","org":"智谱 AI","icon":"zhipu","cn":true,"priceUSD":1.4,"priceText":"$1.4","priceTier":"中","perYuan":"9.9 万","desc":"信通院国产第一梯队，AA 37.2 分"},{"rank":11,"name":"Gemini Helium","org":"Google DeepMind","icon":"gemini","cn":false,"priceUSD":1.5,"priceText":"$1.5","priceTier":"中","perYuan":"9.3 万","desc":"AA 55.3 分，和 Gemini 4 Carbon 同分但输入价更低"},{"rank":12,"name":"GPT-6.2 Sol","org":"OpenAI","icon":"openai","cn":false,"priceUSD":2.0,"priceText":"$2","priceTier":"中","perYuan":"6.9 万","desc":"AA 53.8 分，速度和成本均衡"},{"rank":13,"name":"Gemini 4 Hydrogen","org":"Google DeepMind","icon":"gemini","cn":false,"priceUSD":1.5,"priceText":"$1.5","priceTier":"中","perYuan":"9.3 万","desc":"AA 50.9 分，多模态和长上下文"},{"rank":14,"name":"GPT-6.1 Terra","org":"OpenAI","icon":"openai","cn":false,"priceUSD":1.0,"priceText":"$1","priceTier":"低","perYuan":"13.9 万","desc":"AA 47.1 分，便宜、适合轻量任务"},{"rank":15,"name":"Kimi K3.2 Flash","org":"月之暗面","icon":"kimi","cn":true,"priceUSD":0.3,"priceText":"$0.3","priceTier":"低","perYuan":"46.3 万","desc":"AA 43.6 分，国产低价 Flash"},{"rank":16,"name":"DeepSeek V4.1 Flash","org":"DeepSeek","icon":"deepseek","cn":true,"priceUSD":0.13,"priceText":"$0.13","priceTier":"低","perYuan":"107 万","desc":"AA 39.6 分，国产极限低价"},{"rank":17,"name":"MiMo-V2.6-Pro","org":"小米","icon":"mimo","cn":true,"priceUSD":0.435,"priceText":"$0.435","priceTier":"低","perYuan":"31.9 万","desc":"LMArena 开源模型第 1（1492.4），AA 27.5 分"},{"rank":18,"name":"Step 5","org":"阶跃星辰","icon":"stepfun","cn":true,"priceUSD":1.0,"priceText":"$1","priceTier":"低","perYuan":"13.9 万","desc":"AA 36.5 分，阶跃星辰新一代模型"},{"rank":19,"name":"Muse Wonder","org":"Meta","icon":"meta","cn":false,"priceUSD":4.0,"priceText":"$4","priceTier":"高","perYuan":"3.5 万","desc":"AA 40.3 分，Meta 新一代模型"},{"rank":20,"name":"Mistral 5 Flash","org":"Mistral AI","icon":"mistral","cn":false,"priceUSD":0.105,"priceText":"$0.105","priceTier":"低","perYuan":"132 万","desc":"AA 36.7 分，欧洲低价 Flash"}],"leaders":[{"name":"GPT-6.3 Astra (Max)","org":"OpenAI","icon":"openai","source":"LMArena · 2026-12-27","text":"Gemini 4 Carbon、Gemini 4 Argon 分列二三位；GPT-6.3 Astra 以 1547.5 分登顶。","priceUSD":8.0,"priceTier":"高","perYuan":"1.7 万"},{"name":"Claude Opus 5.6（65.2）","org":"Anthropic","icon":"claude","source":"Artificial Analysis Intelligence Index v5.1.1 · 2026-12-27","text":"Claude Fable 5.2（61.9）、GPT-6.3 Astra（61.5）分列二三位。","priceUSD":4.0,"priceTier":"高","perYuan":"3.5 万"},{"name":"Claude Fable 5.2","org":"Anthropic","icon":"claude","source":"中国信通院「方升」· 2026-12","text":"GPT-6.2 Astra 第二；国产第一 MiniMax M4。","priceUSD":8.0,"priceTier":"高","perYuan":"1.7 万"}],"picks":[{"title":"写代码 / 做智能体","text":"最强效果选 Claude Opus 5.6；想省预算可以看 Kimi K3.1 Pro。","models":[{"name":"Claude Opus 5.6","icon":"claude","priceTier":"高"},{"name":"GPT-6.3 Astra","icon":"openai","priceTier":"高"},{"name":"Kimi K3.1 Pro","icon":"kimi","priceTier":"中"}]},{"title":"日常问答 / 多模态","text":"Gemini 4 Neon 价格适中、多模态强；要最强综合可以上 GPT-6.3 Astra。","models":[{"name":"Gemini 4 Neon","icon":"gemini","priceTier":"中"},{"name":"GPT-6.3 Astra","icon":"openai","priceTier":"高"},{"name":"Claude Fable 5.2","icon":"claude","priceTier":"高"}]},{"title":"国内直接可用、性价比","text":"这几家都便宜好用：Kimi K3.2 Flash、DeepSeek V4.1 Flash、MiniMax M4、Qwen4-Max。","models":[{"name":"Kimi K3.2 Flash","icon":"kimi","priceTier":"低"},{"name":"DeepSeek V4.1 Flash","icon":"deepseek","priceTier":"低"},{"name":"MiniMax M4","icon":"minimax","priceTier":"低"},{"name":"Qwen4-Max","icon":"qwen","priceTier":"中"}]},{"title":"预算敏感 / 轻量任务","text":"先看低价档：Mistral 5 Flash、DeepSeek V4.1 Flash 都是 1 元能用很多 token 的。","models":[{"name":"Mistral 5 Flash","icon":"mistral","priceTier":"低"},{"name":"DeepSeek V4.1 Flash","icon":"deepseek","priceTier":"低"},{"name":"Step 5","icon":"stepfun","priceTier":"低"},{"name":"Gemini 4 Hydrogen","icon":"gemini","priceTier":"中"}]}],"note":"说明：AI 榜单更新很快，同一模型在不同榜单、不同时间、不同推理档位下排名会变化；这里按“大多数人评价 + 多个主流榜单综合”整理，不是官方结论。价格只按输入价估算，未计输出价、缓存价和不同平台的折扣。","sources":[{"label":"LMArena leaderboard dataset（Hugging Face）","url":"https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"},{"label":"BenchLM：LLM Arena 历史排行（2026-12）","url":"https://benchlm.ai/llm-leaderboard-history"},{"label":"Artificial Analysis：Claude Opus 5.6 登顶 Intelligence Index","url":"https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"},{"label":"BenchGecko：Artificial Analysis Intelligence Index v5.1.1（2026-12-27）","url":"https://benchgecko.ai/benchmark/aa-intelligence-index-v5-1-1"},{"label":"中国信通院 2026 年 12 月「方升」大模型基准测试","url":"https://www.ncsti.gov.cn/kjdt/kjrd/202612/t20261210_268691.html"}]}
+{
+  "updated": "2026-12-29",
+  "meta": "整理时间：2026 年 12 月 29 日 · 综合 LMArena、Artificial Analysis、中国信通院「方升」等公开榜单",
+  "summaryTitle": "当前综合最强：Claude Opus 5.6 / Claude Fable 5.2（Anthropic）",
+  "summary": "Artificial Analysis 12 月 27 日榜单由 <strong>Claude Opus 5.6</strong> 以 65.2 分登顶，<strong>Claude Fable 5.2</strong>（61.9）和 <strong>GPT-6.3 Astra</strong>（61.5）紧跟；LMArena 12 月 27 日榜单由 <strong>GPT-6.3 Astra</strong> 登顶，<strong>Gemini 4 Carbon</strong> 第二；中国信通院 12 月榜单里 <strong>Claude Fable 5.2</strong> 排第一、国产第一 <strong>MiniMax M4</strong>。国产模型里 MiniMax M4 综合最强，Kimi、Qwen、GLM、DeepSeek 也在前列。价格按美元输入价估算（$1≈¥7.2），输出价和缓存价另计，实际以各平台为准。",
+  "ranking": [
+    {
+      "rank": 1,
+      "name": "Claude Opus 5.6",
+      "org": "Anthropic",
+      "icon": "claude",
+      "cn": false,
+      "priceUSD": 4.0,
+      "priceText": "$4",
+      "priceTier": "高",
+      "perYuan": "3.5 万",
+      "desc": "Artificial Analysis Intelligence Index v5.1.1 第 1（65.2），编码和智能体能力强"
+    },
+    {
+      "rank": 2,
+      "name": "Claude Fable 5.2",
+      "org": "Anthropic",
+      "icon": "claude",
+      "cn": false,
+      "priceUSD": 8.0,
+      "priceText": "$8",
+      "priceTier": "高",
+      "perYuan": "1.7 万",
+      "desc": "LMArena 前二、中国信通院「方升」综合第 1"
+    },
+    {
+      "rank": 3,
+      "name": "GPT-6.3 Astra",
+      "org": "OpenAI",
+      "icon": "openai",
+      "cn": false,
+      "priceUSD": 8.0,
+      "priceText": "$8",
+      "priceTier": "高",
+      "perYuan": "1.7 万",
+      "desc": "LMArena 12 月 27 日榜第 1（1547.5），Artificial Analysis 61.5 分"
+    },
+    {
+      "rank": 4,
+      "name": "Gemini 4 Neon",
+      "org": "Google DeepMind",
+      "icon": "gemini",
+      "cn": false,
+      "priceUSD": 3.0,
+      "priceText": "$3",
+      "priceTier": "中",
+      "perYuan": "4.6 万",
+      "desc": "多模态和通用对话强，AA 59.4 分"
+    },
+    {
+      "rank": 5,
+      "name": "Claude Sonnet 5.6",
+      "org": "Anthropic",
+      "icon": "claude",
+      "cn": false,
+      "priceUSD": 2.0,
+      "priceText": "$2",
+      "priceTier": "中",
+      "perYuan": "6.9 万",
+      "desc": "速度和成本更均衡，AA 59.3 分"
+    },
+    {
+      "rank": 6,
+      "name": "Gemini 4 Carbon",
+      "org": "Google DeepMind",
+      "icon": "gemini",
+      "cn": false,
+      "priceUSD": 4.0,
+      "priceText": "$4",
+      "priceTier": "高",
+      "perYuan": "3.5 万",
+      "desc": "综合稳定，AA 55.3 分；LMArena 12 月 27 日榜第 2"
+    },
+    {
+      "rank": 7,
+      "name": "MiniMax M4",
+      "org": "MiniMax",
+      "icon": "minimax",
+      "cn": true,
+      "priceUSD": 0.8,
+      "priceText": "$0.8",
+      "priceTier": "低",
+      "perYuan": "17.4 万",
+      "desc": "信通院「方升」综合第 10、国产第 1（61.5 分）"
+    },
+    {
+      "rank": 8,
+      "name": "Kimi K3.1 Pro",
+      "org": "月之暗面",
+      "icon": "kimi",
+      "cn": true,
+      "priceUSD": 2.0,
+      "priceText": "$2",
+      "priceTier": "中",
+      "perYuan": "6.9 万",
+      "desc": "信通院国产前列，长文本和推理强"
+    },
+    {
+      "rank": 9,
+      "name": "Qwen4-Max",
+      "org": "阿里巴巴",
+      "icon": "qwen",
+      "cn": true,
+      "priceUSD": 1.425,
+      "priceText": "$1.425",
+      "priceTier": "中",
+      "perYuan": "9.7 万",
+      "desc": "信通院国产前列，通用能力均衡，AA 39.4 分"
+    },
+    {
+      "rank": 10,
+      "name": "GLM-5.4",
+      "org": "智谱 AI",
+      "icon": "zhipu",
+      "cn": true,
+      "priceUSD": 1.4,
+      "priceText": "$1.4",
+      "priceTier": "中",
+      "perYuan": "9.9 万",
+      "desc": "信通院国产第一梯队，AA 37.2 分"
+    },
+    {
+      "rank": 11,
+      "name": "Gemini Helium",
+      "org": "Google DeepMind",
+      "icon": "gemini",
+      "cn": false,
+      "priceUSD": 1.5,
+      "priceText": "$1.5",
+      "priceTier": "中",
+      "perYuan": "9.3 万",
+      "desc": "AA 55.3 分，和 Gemini 4 Carbon 同分但输入价更低"
+    },
+    {
+      "rank": 12,
+      "name": "GPT-6.2 Sol",
+      "org": "OpenAI",
+      "icon": "openai",
+      "cn": false,
+      "priceUSD": 2.0,
+      "priceText": "$2",
+      "priceTier": "中",
+      "perYuan": "6.9 万",
+      "desc": "AA 53.8 分，速度和成本均衡"
+    },
+    {
+      "rank": 13,
+      "name": "Gemini 4 Hydrogen",
+      "org": "Google DeepMind",
+      "icon": "gemini",
+      "cn": false,
+      "priceUSD": 1.5,
+      "priceText": "$1.5",
+      "priceTier": "中",
+      "perYuan": "9.3 万",
+      "desc": "AA 50.9 分，多模态和长上下文"
+    },
+    {
+      "rank": 14,
+      "name": "GPT-6.1 Terra",
+      "org": "OpenAI",
+      "icon": "openai",
+      "cn": false,
+      "priceUSD": 1.0,
+      "priceText": "$1",
+      "priceTier": "低",
+      "perYuan": "13.9 万",
+      "desc": "AA 47.1 分，便宜、适合轻量任务"
+    },
+    {
+      "rank": 15,
+      "name": "Kimi K3.2 Flash",
+      "org": "月之暗面",
+      "icon": "kimi",
+      "cn": true,
+      "priceUSD": 0.3,
+      "priceText": "$0.3",
+      "priceTier": "低",
+      "perYuan": "46.3 万",
+      "desc": "AA 43.6 分，国产低价 Flash"
+    },
+    {
+      "rank": 16,
+      "name": "DeepSeek V4.1 Flash",
+      "org": "DeepSeek",
+      "icon": "deepseek",
+      "cn": true,
+      "priceUSD": 0.13,
+      "priceText": "$0.13",
+      "priceTier": "低",
+      "perYuan": "107 万",
+      "desc": "AA 39.6 分，国产极限低价"
+    },
+    {
+      "rank": 17,
+      "name": "MiMo-V2.6-Pro",
+      "org": "小米",
+      "icon": "mimo",
+      "cn": true,
+      "priceUSD": 0.435,
+      "priceText": "$0.435",
+      "priceTier": "低",
+      "perYuan": "31.9 万",
+      "desc": "LMArena 开源模型第 1（1492.4），AA 27.5 分"
+    },
+    {
+      "rank": 18,
+      "name": "Step 5",
+      "org": "阶跃星辰",
+      "icon": "stepfun",
+      "cn": true,
+      "priceUSD": 1.0,
+      "priceText": "$1",
+      "priceTier": "低",
+      "perYuan": "13.9 万",
+      "desc": "AA 36.5 分，阶跃星辰新一代模型"
+    },
+    {
+      "rank": 19,
+      "name": "Muse Wonder",
+      "org": "Meta",
+      "icon": "meta",
+      "cn": false,
+      "priceUSD": 4.0,
+      "priceText": "$4",
+      "priceTier": "高",
+      "perYuan": "3.5 万",
+      "desc": "AA 40.3 分，Meta 新一代模型"
+    },
+    {
+      "rank": 20,
+      "name": "Mistral 5 Flash",
+      "org": "Mistral AI",
+      "icon": "mistral",
+      "cn": false,
+      "priceUSD": 0.105,
+      "priceText": "$0.105",
+      "priceTier": "低",
+      "perYuan": "132 万",
+      "desc": "AA 36.7 分，欧洲低价 Flash"
+    }
+  ],
+  "leaders": [
+    {
+      "name": "GPT-6.3 Astra (Max)",
+      "org": "OpenAI",
+      "icon": "openai",
+      "source": "LMArena · 2026-12-27",
+      "text": "Gemini 4 Carbon、Gemini 4 Argon 分列二三位；GPT-6.3 Astra 以 1547.5 分登顶。",
+      "priceUSD": 8.0,
+      "priceTier": "高",
+      "perYuan": "1.7 万"
+    },
+    {
+      "name": "Claude Opus 5.6（65.2）",
+      "org": "Anthropic",
+      "icon": "claude",
+      "source": "Artificial Analysis Intelligence Index v5.1.1 · 2026-12-27",
+      "text": "Claude Fable 5.2（61.9）、GPT-6.3 Astra（61.5）分列二三位。",
+      "priceUSD": 4.0,
+      "priceTier": "高",
+      "perYuan": "3.5 万"
+    },
+    {
+      "name": "Claude Fable 5.2",
+      "org": "Anthropic",
+      "icon": "claude",
+      "source": "中国信通院「方升」· 2026-12",
+      "text": "GPT-6.2 Astra 第二；国产第一 MiniMax M4。",
+      "priceUSD": 8.0,
+      "priceTier": "高",
+      "perYuan": "1.7 万"
+    }
+  ],
+  "picks": [
+    {
+      "title": "写代码 / 做智能体",
+      "text": "最强效果选 Claude Opus 5.6；想省预算可以看 Kimi K3.1 Pro。",
+      "models": [
+        {
+          "name": "Claude Opus 5.6",
+          "icon": "claude",
+          "priceTier": "高"
+        },
+        {
+          "name": "GPT-6.3 Astra",
+          "icon": "openai",
+          "priceTier": "高"
+        },
+        {
+          "name": "Kimi K3.1 Pro",
+          "icon": "kimi",
+          "priceTier": "中"
+        }
+      ]
+    },
+    {
+      "title": "日常问答 / 多模态",
+      "text": "Gemini 4 Neon 价格适中、多模态强；要最强综合可以上 GPT-6.3 Astra。",
+      "models": [
+        {
+          "name": "Gemini 4 Neon",
+          "icon": "gemini",
+          "priceTier": "中"
+        },
+        {
+          "name": "GPT-6.3 Astra",
+          "icon": "openai",
+          "priceTier": "高"
+        },
+        {
+          "name": "Claude Fable 5.2",
+          "icon": "claude",
+          "priceTier": "高"
+        }
+      ]
+    },
+    {
+      "title": "国内直接可用、性价比",
+      "text": "这几家都便宜好用：Kimi K3.2 Flash、DeepSeek V4.1 Flash、MiniMax M4、Qwen4-Max。",
+      "models": [
+        {
+          "name": "Kimi K3.2 Flash",
+          "icon": "kimi",
+          "priceTier": "低"
+        },
+        {
+          "name": "DeepSeek V4.1 Flash",
+          "icon": "deepseek",
+          "priceTier": "低"
+        },
+        {
+          "name": "MiniMax M4",
+          "icon": "minimax",
+          "priceTier": "低"
+        },
+        {
+          "name": "Qwen4-Max",
+          "icon": "qwen",
+          "priceTier": "中"
+        }
+      ]
+    },
+    {
+      "title": "预算敏感 / 轻量任务",
+      "text": "先看低价档：Mistral 5 Flash、DeepSeek V4.1 Flash 都是 1 元能用很多 token 的。",
+      "models": [
+        {
+          "name": "Mistral 5 Flash",
+          "icon": "mistral",
+          "priceTier": "低"
+        },
+        {
+          "name": "DeepSeek V4.1 Flash",
+          "icon": "deepseek",
+          "priceTier": "低"
+        },
+        {
+          "name": "Step 5",
+          "icon": "stepfun",
+          "priceTier": "低"
+        },
+        {
+          "name": "Gemini 4 Hydrogen",
+          "icon": "gemini",
+          "priceTier": "中"
+        }
+      ]
+    }
+  ],
+  "note": "说明：AI 榜单更新很快，同一模型在不同榜单、不同时间、不同推理档位下排名会变化；这里按“大多数人评价 + 多个主流榜单综合”整理，不是官方结论。价格只按输入价估算，未计输出价、缓存价和不同平台的折扣。",
+  "sources": [
+    {
+      "label": "LMArena leaderboard dataset（Hugging Face）",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    },
+    {
+      "label": "BenchLM：LLM Arena 历史排行（2026-12）",
+      "url": "https://benchlm.ai/llm-leaderboard-history"
+    },
+    {
+      "label": "Artificial Analysis：Claude Opus 5.6 登顶 Intelligence Index",
+      "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"
+    },
+    {
+      "label": "BenchGecko：Artificial Analysis Intelligence Index v5.1.1（2026-12-27）",
+      "url": "https://benchgecko.ai/benchmark/aa-intelligence-index-v5-1-1"
+    },
+    {
+      "label": "中国信通院 2026 年 12 月「方升」大模型基准测试",
+      "url": "https://www.ncsti.gov.cn/kjdt/kjrd/202612/t20261210_268691.html"
+    }
+  ],
+  "companies": [
+    {
+      "name": "DeepSeek",
+      "org": "深度求索",
+      "cn": true,
+      "url": "https://www.deepseek.com/",
+      "icon": "deepseek",
+      "mainModel": "DeepSeek V4.1 Flash",
+      "bestModel": "DeepSeek V4-Pro-0813",
+      "desc": "国产开源大模型代表，中文、代码、推理和 Agent 都很强，API 价格低。",
+      "fit": "预算有限、想要国内直连的开发者，以及日常问答和写代码的人。",
+      "cheap": "网页和 App 免费；API 用 V4.1 Flash，1 元能跑很多 tokens。",
+      "rich": "知识型或长文任务上 V4-Pro，或者企业私有化部署。"
+    },
+    {
+      "name": "通义千问",
+      "org": "阿里巴巴",
+      "cn": true,
+      "url": "https://www.tongyi.com/",
+      "icon": "qwen",
+      "mainModel": "Qwen3.7-Plus",
+      "bestModel": "Qwen4-Max",
+      "desc": "阿里通义系列，中文、多模态和长上下文均衡，国内生态完整。",
+      "fit": "需要中文办公、看图/视频理解和长文档的普通用户、开发者。",
+      "cheap": "通义 App 免费，API 先用 Qwen3.7-Plus。",
+      "rich": "复杂推理、代码和长视频直接上 Qwen4-Max。"
+    },
+    {
+      "name": "豆包",
+      "org": "字节跳动",
+      "cn": true,
+      "url": "https://www.doubao.com/",
+      "icon": "doubao",
+      "mainModel": "豆包 2.0",
+      "bestModel": "豆包 2.0 Pro",
+      "desc": "豆包 2.0，多模态理解、实时视频、语音陪伴强，App 功能全。",
+      "fit": "普通用户、学生、内容创作者，以及需要语音或视频交互的人。",
+      "cheap": "豆包 App 免费，日常用标准版。",
+      "rich": "专家模式或豆包 2.0 Pro，适合复杂任务和长链路执行。",
+      "logo": "https://awkjfkjkdigjqfztvwzk.supabase.co/storage/v1/object/public/site-assets/ai-icons/ai-doubao.png"
+    },
+    {
+      "name": "Kimi",
+      "org": "月之暗面",
+      "cn": true,
+      "url": "https://www.kimi.com/",
+      "icon": "kimi",
+      "mainModel": "Kimi K3.2 Flash",
+      "bestModel": "Kimi K3.1 Pro",
+      "desc": "月之暗面 Kimi，长文本阅读、写作、研究和 Agent 见长。",
+      "fit": "学生、研究人员，以及经常读长文、论文、合同和写长内容的人。",
+      "cheap": "Kimi 网页/App 免费额度，先用 K3.2 Flash。",
+      "rich": "长文和复杂推理选 K3.1 Pro 或会员。"
+    },
+    {
+      "name": "智谱清言",
+      "org": "智谱 AI",
+      "cn": true,
+      "url": "https://chatglm.cn/",
+      "icon": "zhipu",
+      "mainModel": "GLM-5.3 Flash",
+      "bestModel": "GLM-5.4",
+      "desc": "清华系智谱，中文办公、代码和 Agent 均衡，GLM 系列有开源传统。",
+      "fit": "中文办公、代码、文档处理，以及需要本地或私有化部署的团队。",
+      "cheap": "GLM-5.3 Flash 免费或低价路线。",
+      "rich": "GLM-5.4 旗舰或企业 API。"
+    },
+    {
+      "name": "MiniMax 海螺",
+      "org": "MiniMax",
+      "cn": true,
+      "url": "https://hailuoai.com/",
+      "icon": "minimax",
+      "mainModel": "MiniMax M4",
+      "bestModel": "MiniMax M4",
+      "desc": "MiniMax 海螺，对话、语音、视频生成多线发展，M4 性价比高。",
+      "fit": "语音/视频创作者，以及需要多模态和低价 API 的开发者。",
+      "cheap": "海螺 App 免费，API 用 M4 低价档。",
+      "rich": "海螺视频/语音高级套餐，批量生成。"
+    },
+    {
+      "name": "文心一言",
+      "org": "百度",
+      "cn": true,
+      "url": "https://yiyan.baidu.com/",
+      "icon": "ernie",
+      "mainModel": "ERNIE 5.0",
+      "bestModel": "ERNIE 5.0",
+      "desc": "百度文心，中文搜索、知识和办公场景深，ERNIE 5.0 原生多模态。",
+      "fit": "百度生态用户，中文搜索、办公和教育场景。",
+      "cheap": "文心一言 App 免费，先用 ERNIE 5.0。",
+      "rich": "百度智能云 API 或企业方案。",
+      "logo": "https://awkjfkjkdigjqfztvwzk.supabase.co/storage/v1/object/public/site-assets/ai-icons/ai-ernie.png"
+    },
+    {
+      "name": "腾讯元宝",
+      "org": "腾讯",
+      "cn": true,
+      "url": "https://yuanbao.tencent.com/",
+      "icon": "yuanbao",
+      "mainModel": "混元 Hy3 preview",
+      "bestModel": "混元 Hy3 preview",
+      "desc": "腾讯元宝，接入混元 Hy3 preview，擅长中文办公、公众号内容和微信生态。",
+      "fit": "微信/腾讯生态用户，中文写作、资料整理和办公。",
+      "cheap": "元宝免费，日常问答和写作够用。",
+      "rich": "腾讯云混元 API 或企业版，长 Agent 工作流。",
+      "logo": "https://awkjfkjkdigjqfztvwzk.supabase.co/storage/v1/object/public/site-assets/ai-icons/ai-yuanbao.png"
+    },
+    {
+      "name": "讯飞星火",
+      "org": "科大讯飞",
+      "cn": true,
+      "url": "https://xinghuo.xfyun.cn/",
+      "icon": "spark",
+      "mainModel": "Spark X2.6",
+      "bestModel": "Spark X2.6",
+      "desc": "科大讯飞星火，语音、教育、办公和国产算力特色，Spark X2.6 支持 1M 上下文。",
+      "fit": "教育、语音转写、办公，以及有国产化需求的团队。",
+      "cheap": "讯飞星火 App 免费或低价 API。",
+      "rich": "星火企业方案、私有化和行业模型。",
+      "logo": "https://awkjfkjkdigjqfztvwzk.supabase.co/storage/v1/object/public/site-assets/ai-icons/ai-spark.png"
+    },
+    {
+      "name": "阶跃星辰",
+      "org": "阶跃星辰",
+      "cn": true,
+      "url": "https://www.stepfun.com/",
+      "icon": "stepfun",
+      "mainModel": "Step 5",
+      "bestModel": "Step 5",
+      "desc": "StepFun 阶跃星辰，多模态和智能体方向，Step 5 是当前旗舰。",
+      "fit": "开发者、多模态应用和企业 Agent 场景。",
+      "cheap": "开放平台免费试用或低价档。",
+      "rich": "Step 5 企业 API 和多模态组合。"
+    },
+    {
+      "name": "小米 MiMo",
+      "org": "小米",
+      "cn": true,
+      "url": "https://mimo.xiaomi.com/",
+      "icon": "mimo",
+      "mainModel": "MiMo-V2.6-Flash",
+      "bestModel": "MiMo-V2.6-Pro",
+      "desc": "小米 MiMo 全模态推理模型，V2.6-Pro 是万亿参数旗舰，也有便宜的 Flash。",
+      "fit": "开发者、端侧或科研项目，以及想低成本调用的团队。",
+      "cheap": "MiMo-V2.6-Flash 低价 API。",
+      "rich": "复杂项目、长程任务用 Pro 或 UltraSpeed。"
+    },
+    {
+      "name": "零一万物",
+      "org": "零一万物",
+      "cn": true,
+      "url": "https://www.lingyiwanwu.com/",
+      "icon": "yi",
+      "mainModel": "Yi-Lightning",
+      "bestModel": "Yi-Lightning",
+      "desc": "零一万物 Yi-Lightning，轻量 MoE 模型，主打低成本商用。",
+      "fit": "预算有限的企业、开发者，以及批量文本处理任务。",
+      "cheap": "API 低价档或开源权重。",
+      "rich": "企业私有化或定制方案。",
+      "logo": "https://awkjfkjkdigjqfztvwzk.supabase.co/storage/v1/object/public/site-assets/ai-icons/ai-yi.png"
+    },
+    {
+      "name": "天工 AI",
+      "org": "昆仑万维",
+      "cn": true,
+      "url": "https://www.tiangong.cn/",
+      "icon": "tiangong",
+      "mainModel": "SkyClaw-v1.0",
+      "bestModel": "SkyClaw-v1.0",
+      "desc": "昆仑万维天工，SkyClaw Agent 模型加视频、游戏、音乐创意全家桶。",
+      "fit": "Agent 工作流，以及视频、音乐、游戏内容创作。",
+      "cheap": "天工 Skywork 免费试用或 SkyClaw-lite。",
+      "rich": "SkyClaw 企业版加 SkyReels、Mureka 创意工具。",
+      "logo": "https://awkjfkjkdigjqfztvwzk.supabase.co/storage/v1/object/public/site-assets/ai-icons/ai-tiangong.png"
+    },
+    {
+      "name": "可灵 AI",
+      "org": "快手",
+      "cn": true,
+      "url": "https://klingai.com/",
+      "icon": "kling",
+      "mainModel": "可灵 3.0 Turbo",
+      "bestModel": "可灵 3.0 Omni",
+      "desc": "快手可灵，视频生成与编辑，3.0 系列支持 4K、Omni 视频编辑。",
+      "fit": "短视频、广告、影视分镜和 AI 视频创作者。",
+      "cheap": "免费额度或标准会员，先试用。",
+      "rich": "3.0 Omni、4K 直出和高级会员或团队。",
+      "logo": "https://awkjfkjkdigjqfztvwzk.supabase.co/storage/v1/object/public/site-assets/ai-icons/ai-kling.png"
+    },
+    {
+      "name": "即梦 AI",
+      "org": "字节跳动",
+      "cn": true,
+      "url": "https://jimeng.jianying.com/",
+      "icon": "jimeng",
+      "mainModel": "Seedream 5.5 / Seedance 2.6",
+      "bestModel": "Seedance 2.6",
+      "desc": "字节即梦，图片、视频和数字人生成，Seedream 5.5 与 Seedance 2.6。",
+      "fit": "短视频、电商图、海报和 AI 美术创作者。",
+      "cheap": "每日免费额度，先做小图和短视频。",
+      "rich": "高分辨率、长视频和批量额度。",
+      "logo": "https://awkjfkjkdigjqfztvwzk.supabase.co/storage/v1/object/public/site-assets/ai-icons/ai-jimeng.png"
+    },
+    {
+      "name": "ChatGPT",
+      "org": "OpenAI",
+      "cn": false,
+      "url": "https://chatgpt.com/",
+      "icon": "openai",
+      "mainModel": "GPT-6.2 Sol",
+      "bestModel": "GPT-6.3 Astra",
+      "desc": "OpenAI ChatGPT，通用对话、写作、代码、研究和多模态，生态最全。",
+      "fit": "几乎任何想先用一个 AI 解决大部分问题的人。",
+      "cheap": "免费版或低价套餐，日常用 Sol。",
+      "rich": "Plus/Pro 用 Astra，适合深度研究和高级模型。"
+    },
+    {
+      "name": "Claude",
+      "org": "Anthropic",
+      "cn": false,
+      "url": "https://claude.ai/",
+      "icon": "claude",
+      "mainModel": "Claude Sonnet 5.6",
+      "bestModel": "Claude Opus 5.6",
+      "desc": "Anthropic Claude，长文、代码、写作和 Agent 稳健，行文自然。",
+      "fit": "开发者、写作者，以及需要长文件和代码库分析的人。",
+      "cheap": "免费版加 Sonnet，轻量任务够用。",
+      "rich": "Pro/Max 用 Opus 5.6，适合高强度代码和长文。"
+    },
+    {
+      "name": "Gemini",
+      "org": "Google DeepMind",
+      "cn": false,
+      "url": "https://gemini.google.com/",
+      "icon": "gemini",
+      "mainModel": "Gemini 4 Carbon",
+      "bestModel": "Gemini 4 Neon",
+      "desc": "Google Gemini，多模态、长上下文和 Google 生态整合强。",
+      "fit": "Google 生态用户，以及看视频、读文档和安卓用户。",
+      "cheap": "免费版或低价订阅，Carbon 日常够用。",
+      "rich": "Google AI Pro/Ultra，用 Neon 高级模型。"
+    },
+    {
+      "name": "Grok",
+      "org": "xAI",
+      "cn": false,
+      "url": "https://grok.com/",
+      "icon": "grok",
+      "mainModel": "Grok 4.7",
+      "bestModel": "Grok 4.8（测试）",
+      "desc": "xAI Grok，X 实时信息、推理和个性风格，4.7 已上线，4.8 测试中。",
+      "fit": "常看 X 和实时新闻、喜欢直接风格和推理的用户。",
+      "cheap": "免费版或 SuperGrok 入门。",
+      "rich": "Heavy 或高级订阅，等 4.8 正式版。",
+      "logo": "https://awkjfkjkdigjqfztvwzk.supabase.co/storage/v1/object/public/site-assets/ai-icons/ai-grok.png"
+    },
+    {
+      "name": "Meta AI",
+      "org": "Meta",
+      "cn": false,
+      "url": "https://www.meta.ai/",
+      "icon": "meta",
+      "mainModel": "Muse Wonder",
+      "bestModel": "Muse Wonder Full",
+      "desc": "Meta 的 Muse Wonder 系列，面向社交和日常对话，多模态。",
+      "fit": "Meta、WhatsApp、Instagram 用户，日常问答和轻创作。",
+      "cheap": "App 内免费使用。",
+      "rich": "企业 API 或云平台，Muse Wonder Full。"
+    },
+    {
+      "name": "Microsoft Copilot",
+      "org": "Microsoft",
+      "cn": false,
+      "url": "https://copilot.microsoft.com/",
+      "icon": "copilot",
+      "mainModel": "GPT-6.2 Sol",
+      "bestModel": "GPT-6.3 Astra",
+      "desc": "微软 Copilot，Windows 和 Office 办公集成，底层调用 OpenAI 模型。",
+      "fit": "Windows 和 Office 重度办公用户，写 Word、PPT、Excel 的人。",
+      "cheap": "网页或 Windows 免费版。",
+      "rich": "Microsoft 365 Copilot 订阅，在 Office 内用高级模型。",
+      "logo": "https://awkjfkjkdigjqfztvwzk.supabase.co/storage/v1/object/public/site-assets/ai-icons/ai-copilot.png"
+    },
+    {
+      "name": "Perplexity",
+      "org": "Perplexity AI",
+      "cn": false,
+      "url": "https://www.perplexity.ai/",
+      "icon": "perplexity",
+      "mainModel": "Sonar",
+      "bestModel": "Sonar Reasoning Pro",
+      "desc": "Perplexity，带引用和来源的 AI 搜索，适合查资料和研究。",
+      "fit": "学生、研究人员，以及需要快速查资料并核对来源的人。",
+      "cheap": "免费版，普通搜索够用。",
+      "rich": "Pro/Max，用 Sonar Reasoning Pro 和更多深度检索。",
+      "logo": "https://awkjfkjkdigjqfztvwzk.supabase.co/storage/v1/object/public/site-assets/ai-icons/ai-perplexity.png"
+    },
+    {
+      "name": "Mistral Le Chat",
+      "org": "Mistral AI",
+      "cn": false,
+      "url": "https://chat.mistral.ai/",
+      "icon": "mistral",
+      "mainModel": "Mistral 5 Flash",
+      "bestModel": "Mistral 5 Flash",
+      "desc": "法国 Mistral，开放权重和轻量高效，Mistral 5 Flash 价格低。",
+      "fit": "偏好欧洲服务或开源方案、预算敏感的企业和开发者。",
+      "cheap": "Le Chat 免费，API 用 Flash。",
+      "rich": "企业 API 或私有化部署，Mistral 5 系列。"
+    },
+    {
+      "name": "Cursor",
+      "org": "Anysphere",
+      "cn": false,
+      "url": "https://cursor.com/",
+      "icon": "cursor",
+      "mainModel": "Composer 2.5",
+      "bestModel": "Claude Opus 5.6 / GPT-6.3 Astra",
+      "desc": "Cursor，AI 代码编辑器，Composer 2.5 擅长长任务和多文件修改。",
+      "fit": "程序员、独立开发者，以及需要 AI 修改代码库的人。",
+      "cheap": "免费或 Hobby，先用 Composer。",
+      "rich": "Pro/Ultra，Opus 或 GPT-6.3 高强度写代码。",
+      "logo": "https://awkjfkjkdigjqfztvwzk.supabase.co/storage/v1/object/public/site-assets/ai-icons/ai-cursor.png"
+    },
+    {
+      "name": "GitHub Copilot",
+      "org": "GitHub",
+      "cn": false,
+      "url": "https://github.com/features/copilot",
+      "icon": "githubcopilot",
+      "mainModel": "GPT-6.2 Sol",
+      "bestModel": "Claude Opus 5.6",
+      "desc": "GitHub Copilot，IDE 补全、Chat、PR 代码审查，和 GitHub 工作流结合。",
+      "fit": "GitHub 用户、团队开发、需要代码审查和补全的人。",
+      "cheap": "免费版或 Pro，基础补全够用。",
+      "rich": "Business/Enterprise，Opus 加团队管理。",
+      "logo": "https://awkjfkjkdigjqfztvwzk.supabase.co/storage/v1/object/public/site-assets/ai-icons/ai-githubcopilot.png"
+    },
+    {
+      "name": "Midjourney",
+      "org": "Midjourney",
+      "cn": false,
+      "url": "https://www.midjourney.com/",
+      "icon": "midjourney",
+      "mainModel": "V8.2",
+      "bestModel": "V8.2",
+      "desc": "Midjourney，高质量艺术图像生成，V8.2 的风格和构图强。",
+      "fit": "设计师、插画师、概念美术和需要艺术图的人。",
+      "cheap": "Basic 月付，先试。",
+      "rich": "Pro/Mega，放松/快速模式和高并发。",
+      "logo": "https://awkjfkjkdigjqfztvwzk.supabase.co/storage/v1/object/public/site-assets/ai-icons/ai-midjourney.png"
+    },
+    {
+      "name": "Suno",
+      "org": "Suno",
+      "cn": false,
+      "url": "https://suno.com/",
+      "icon": "suno",
+      "mainModel": "v6",
+      "bestModel": "v6",
+      "desc": "Suno 用文字生成歌曲，v6 提供更高质量和更好控制。",
+      "fit": "音乐爱好者、短视频配乐和创意音乐人。",
+      "cheap": "免费版或 Pro，先做几首。",
+      "rich": "Premier，更多生成额度和商用。",
+      "logo": "https://awkjfkjkdigjqfztvwzk.supabase.co/storage/v1/object/public/site-assets/ai-icons/ai-suno.png"
+    },
+    {
+      "name": "ElevenLabs",
+      "org": "ElevenLabs",
+      "cn": false,
+      "url": "https://elevenlabs.io/",
+      "icon": "elevenlabs",
+      "mainModel": "Eleven v3",
+      "bestModel": "Eleven v4",
+      "desc": "ElevenLabs 语音合成、配音和克隆，Eleven v4 表现力最强。",
+      "fit": "视频配音、播客、有声书和多语言内容创作者。",
+      "cheap": "免费或 Starter，先试用。",
+      "rich": "Creator/Scale，v4 加上商用授权。",
+      "logo": "https://awkjfkjkdigjqfztvwzk.supabase.co/storage/v1/object/public/site-assets/ai-icons/ai-elevenlabs.png"
+    },
+    {
+      "name": "Runway",
+      "org": "Runway",
+      "cn": false,
+      "url": "https://runwayml.com/",
+      "icon": "runway",
+      "mainModel": "Gen-4.5",
+      "bestModel": "Gen-4.5",
+      "desc": "Runway AI 视频生成和编辑，Gen-4.5 的动作和一致性突出。",
+      "fit": "短视频、广告、MV 和影视前期创作者。",
+      "cheap": "免费或 Standard，先试用。",
+      "rich": "Unlimited/团队，商用和更多额度。",
+      "logo": "https://awkjfkjkdigjqfztvwzk.supabase.co/storage/v1/object/public/site-assets/ai-icons/ai-runway.png"
+    },
+    {
+      "name": "Apple Intelligence",
+      "org": "Apple",
+      "cn": false,
+      "url": "https://www.apple.com/apple-intelligence/",
+      "icon": "apple",
+      "mainModel": "Siri AI（Apple Intelligence）",
+      "bestModel": "Apple Foundation Models",
+      "desc": "苹果系统级 AI，端侧加私密云计算，Siri AI 整合写作、通知和屏幕感知。",
+      "fit": "iPhone、Mac 用户，重视隐私和系统级体验的人。",
+      "cheap": "支持机型自带，无需额外订阅。",
+      "rich": "换新款 iPhone/Mac 或 iCloud+ 空间，体验最新系统功能。",
+      "logo": "https://awkjfkjkdigjqfztvwzk.supabase.co/storage/v1/object/public/site-assets/ai-icons/ai-apple.png"
+    }
+  ]
+}
