@@ -1277,7 +1277,7 @@
     }
 
     function refreshRepoData() {
-      var KEY = "clw_stars_v2", week = 7 * 24 * 3600 * 1000;
+      var KEY = "clw_stars_v3", week = 7 * 24 * 3600 * 1000;
       var cache = null;
       try { cache = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
       if (cache && cache.d) applyRepoData(cache.d);
