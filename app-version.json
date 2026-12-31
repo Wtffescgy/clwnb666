@@ -1,13 +1,14 @@
 {
-  "version": "v1.0.23",
-  "appVersion": "1.6 (9)",
-  "file": "downloads/ClwnbApp-unsigned.ipa",
-  "size": "0.9 MB",
-  "updated": "2026-12-29",
+  "version": "v1.0.25",
+  "appVersion": "1.7 (10)",
+  "file": "https://github.com/Wtffescgy/clwnb666-app/releases/download/v1.0.25/ClwnbApp-unsigned.ipa",
+  "size": "0.92 MB",
+  "updated": "2026-12-31",
   "notes": [
-    "AI 榜新增「30 个常用 AI · 官网与选型」原生板块",
-    "每个平台列出官网、主推/最强模型、适合人群、省钱和不差钱建议",
-    "原有前 20 名综合能力榜单保留",
-    "访问官网链接可直接在 App 内跳转"
+    "图标加入内存缓存，列表滚动不再反复加载、不闪占位",
+    "首页搜索加入防抖和预计算索引，输入更顺手",
+    "应用列表在后台解析排序，启动和下拉刷新更流畅",
+    "首页个人卡片、无结果提示和详情页排版细节优化",
+    "AI 榜图标缓存与解析优化，减少切页卡顿"
   ]
 }
