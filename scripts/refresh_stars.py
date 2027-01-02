@@ -5,6 +5,7 @@ import datetime
 import json
 import os
 import pathlib
+import subprocess
 import sys
 import urllib.error
 import urllib.request
@@ -52,6 +53,36 @@ def repo_info(repo):
     return repo, info
 
 
+def sync_ipa():
+    """Pull the latest App IPA from site storage into downloads/ and commit it."""
+    url = SB_URL + "/storage/v1/object/public/site-assets/downloads/ClwnbApp-unsigned.ipa"
+    dst = ROOT / "downloads" / "ClwnbApp-unsigned.ipa"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "clwnb666-stars-bot"})
+        with urllib.request.urlopen(req, timeout=90) as resp:
+            data = resp.read()
+    except Exception as exc:
+        print("IPA download failed:", exc, file=sys.stderr)
+        return
+    if not data.startswith(b"PK") or len(data) < 100000:
+        print("IPA download invalid, skip")
+        return
+    if dst.exists() and dst.is_dir():
+        print("IPA path is a directory, skip")
+        return
+    if dst.exists() and dst.read_bytes() == data:
+        print("IPA unchanged", len(data))
+        return
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_bytes(data)
+    subprocess.run(["git", "add", str(dst)], cwd=ROOT)
+    r = subprocess.run(["git", "commit", "-m", "Sync latest App IPA"], cwd=ROOT, capture_output=True, text=True)
+    print((r.stdout or r.stderr or "").strip()[:200])
+    if r.returncode == 0:
+        p = subprocess.run(["git", "push"], cwd=ROOT, capture_output=True, text=True)
+        print("push rc", p.returncode, (p.stdout or p.stderr or "").strip()[:200])
+
+
 def main():
     try:
         repos = app_repos()
@@ -83,6 +114,7 @@ def main():
         encoding="utf-8",
     )
     print(f"Repos: {len(repos)}, refreshed: {updated}, total saved: {len(merged)}")
+    sync_ipa()
     return 0
 
 
