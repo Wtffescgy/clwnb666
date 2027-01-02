@@ -76,7 +76,21 @@ def sync_ipa():
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_bytes(data)
     subprocess.run(["git", "add", str(dst)], cwd=ROOT)
-    r = subprocess.run(["git", "commit", "-m", "Sync latest App IPA"], cwd=ROOT, capture_output=True, text=True)
+    r = subprocess.run(
+        [
+            "git",
+            "-c",
+            "user.name=github-actions[bot]",
+            "-c",
+            "user.email=41898282+github-actions[bot]@users.noreply.github.com",
+            "commit",
+            "-m",
+            "Sync latest App IPA",
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
     print((r.stdout or r.stderr or "").strip()[:200])
     if r.returncode == 0:
         p = subprocess.run(["git", "push"], cwd=ROOT, capture_output=True, text=True)
