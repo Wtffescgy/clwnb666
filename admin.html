@@ -2,6 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>管理员后台 · 陈LW 的小站</title>
   <style>
@@ -121,7 +123,7 @@
     <form class="card" id="loginForm">
       <h1>管理员后台</h1>
       <p>请用管理员邮箱和密码登录</p>
-      <label class="field"><span>管理员邮箱</span><input id="loginEmail" type="email" autocomplete="email" placeholder="admin@clwnb666.dpdns.org" required /></label>
+      <label class="field"><span>管理员邮箱</span><input id="loginEmail" type="email" autocomplete="email" placeholder="输入管理员邮箱" required /></label>
       <label class="field"><span>密码</span><input id="loginPassword" type="password" autocomplete="current-password" placeholder="管理员密码" required /></label>
       <p class="msg" id="loginMsg"></p>
       <button class="btn full" id="loginBtn" type="submit">登录后台</button>
@@ -261,7 +263,7 @@
   <script>
     var SB_URL = "https://awkjfkjkdigjqfztvwzk.supabase.co";
     var SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF3a2pma2prZGlnanFmenR2d3prIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NzI3MzksImV4cCI6MjExMzM0ODczOX0.qD19ujrZ2GM-YlUq7JXZTkzYZNSvQhmFUxjzN-GOevE";
-    var AUTH_KEY = "clw_auth_v1";
+    var AUTH_KEY = "clw_admin_session_v1";
     var CATS = { ios: "iOS 折腾", jailbreak: "越狱 · 注入", sign: "签名 · 侧载", game: "游戏 · 模拟器", media: "影视 · 音乐", read: "阅读 · 漫画", ai: "AI 工具", net: "网络 · 代理", dev: "开发 · 终端", social: "社交 · 社区", tool: "工具 · 效率", selfhost: "自托管", watch: "手表应用", web: "网页收藏" };
 
     var session = null;
@@ -290,6 +292,27 @@
       try { localStorage.setItem(AUTH_KEY, JSON.stringify(s)); } catch (e) {}
       return s;
     }
+
+    // —— 安全加固：登录失败限速、闲置自动退出、防嵌入 ——
+    var FAIL_KEY = "clw_admin_fail_v1";
+    function getGateLock() {
+      try { return JSON.parse(localStorage.getItem(FAIL_KEY) || "null") || { n: 0, until: 0 }; } catch (e) { return { n: 0, until: 0 }; }
+    }
+    function setGateLock(o) { try { localStorage.setItem(FAIL_KEY, JSON.stringify(o)); } catch (e) {} }
+    function gateLockedMs() { var g = getGateLock(); return Math.max(0, (g.until || 0) - Date.now()); }
+    var IDLE_MS = 15 * 60 * 1000;
+    var idleTimer = 0;
+    function resetIdle() {
+      if (idleTimer) clearTimeout(idleTimer);
+      if (!session || !$("adminView") || $("adminView").hidden) return;
+      idleTimer = setTimeout(function () {
+        try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
+        session = null;
+        showLogin("太久没操作，已自动退出，请重新登录。");
+      }, IDLE_MS);
+    }
+    ["mousemove", "keydown", "click", "touchstart"].forEach(function (ev) { document.addEventListener(ev, resetIdle, { passive: true }); });
+    try { if (window.top !== window.self) window.top.location = window.self.location; } catch (e) {}
 
     function api(path, opt) {
       opt = opt || {};
@@ -338,7 +361,9 @@
       me = u;
       $("loginView").hidden = true;
       $("adminView").hidden = false;
-      $("adminWho").textContent = "当前登录：" + (u.email || "管理员") + "（管理员）";
+      $("adminWho").textContent = "当前登录：管理员";
+      try { setGateLock({ n: 0, until: 0 }); } catch (e) {}
+      resetIdle();
       loadOverview();
       loadSiteSettings();
     }
@@ -381,6 +406,8 @@
       var email = $("loginEmail").value.trim().toLowerCase();
       var pw = $("loginPassword").value;
       $("loginMsg").textContent = "";
+      var waitMs = gateLockedMs();
+      if (waitMs > 0) { $("loginMsg").textContent = "密码错误次数太多，请 " + Math.ceil(waitMs / 60000) + " 分钟后再试。"; return; }
       if (!email || !pw) { $("loginMsg").textContent = "请输入邮箱和密码"; return; }
       $("loginBtn").disabled = true; $("loginBtn").textContent = "登录中…";
       fetch(SB_URL + "/auth/v1/token?grant_type=password", {
@@ -401,7 +428,15 @@
           return fetch(SB_URL + "/auth/v1/user", { headers: { "apikey": SB_ANON, "Authorization": "Bearer " + session.access_token } })
             .then(function (r) { return r.json(); }).then(function (u) { showAdmin(u); });
         }).catch(function (err) {
-          $("loginMsg").textContent = err.message || "登录失败";
+          var msg = err.message || "登录失败";
+          if (msg.indexOf("不是管理员") < 0) {
+            var g = getGateLock();
+            g.n = (g.n || 0) + 1;
+            if (g.n >= 5) { g.until = Date.now() + Math.min(15 * 60 * 1000, 60 * 1000 * Math.pow(2, g.n - 5)); }
+            setGateLock(g);
+            if (g.n >= 5) msg = "密码错误次数太多，请 " + Math.ceil((g.until - Date.now()) / 60000) + " 分钟后再试。";
+          }
+          $("loginMsg").textContent = msg;
         }).then(function () {
           $("loginBtn").disabled = false; $("loginBtn").textContent = "登录后台";
         });
