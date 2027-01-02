@@ -149,6 +149,80 @@ def apply_site_category_patch():
     else:
         print("Category patch already applied")
 
+ADMIN_SECURITY_JS = """
+    // —— 安全加固：登录失败限速、闲置自动退出、防嵌入 ——
+    var FAIL_KEY = "clw_admin_fail_v1";
+    function getGateLock() {
+      try { return JSON.parse(localStorage.getItem(FAIL_KEY) || "null") || { n: 0, until: 0 }; } catch (e) { return { n: 0, until: 0 }; }
+    }
+    function setGateLock(o) { try { localStorage.setItem(FAIL_KEY, JSON.stringify(o)); } catch (e) {} }
+    function gateLockedMs() { var g = getGateLock(); return Math.max(0, (g.until || 0) - Date.now()); }
+    var IDLE_MS = 15 * 60 * 1000;
+    var idleTimer = 0;
+    function resetIdle() {
+      if (idleTimer) clearTimeout(idleTimer);
+      if (!session || !$("adminView") || $("adminView").hidden) return;
+      idleTimer = setTimeout(function () {
+        try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
+        session = null;
+        showLogin("太久没操作，已自动退出，请重新登录。");
+      }, IDLE_MS);
+    }
+    ["mousemove", "keydown", "click", "touchstart"].forEach(function (ev) { document.addEventListener(ev, resetIdle, { passive: true }); });
+    try { if (window.top !== window.self) window.top.location = window.self.location; } catch (e) {}
+"""
+
+
+def apply_admin_security_patch():
+    p = ROOT / "admin.html"
+    if not p.exists():
+        return
+    s = p.read_text(encoding="utf-8")
+    orig = s
+    if 'name="robots"' not in s:
+        s = s.replace(
+            '<meta charset="utf-8" />',
+            '<meta charset="utf-8" />\n  <meta name="robots" content="noindex,nofollow,noarchive" />\n  <meta name="referrer" content="no-referrer" />',
+            1,
+        )
+    s = s.replace('placeholder="admin@clwnb666.dpdns.org"', 'placeholder="输入管理员邮箱"', 1)
+    s = s.replace('var AUTH_KEY = "clw_auth_v1";', 'var AUTH_KEY = "clw_admin_session_v1";', 1)
+    s = s.replace(
+        '$("adminWho").textContent = "当前登录：" + (u.email || "管理员") + "（管理员）";',
+        '$("adminWho").textContent = "当前登录：管理员";\n      try { setGateLock({ n: 0, until: 0 }); } catch (e) {}\n      resetIdle();',
+        1,
+    )
+    if "clw_admin_fail_v1" not in s:
+        s = s.replace("    function api(path, opt) {", ADMIN_SECURITY_JS.strip("\n") + "\n\n    function api(path, opt) {", 1)
+    s = s.replace(
+        '      if (!email || !pw) { $("loginMsg").textContent = "请输入邮箱和密码"; return; }',
+        '      var waitMs = gateLockedMs();\n      if (waitMs > 0) { $("loginMsg").textContent = "密码错误次数太多，请 " + Math.ceil(waitMs / 60000) + " 分钟后再试。"; return; }\n      if (!email || !pw) { $("loginMsg").textContent = "请输入邮箱和密码"; return; }',
+        1,
+    )
+    s = s.replace(
+        '''        }).catch(function (err) {
+          $("loginMsg").textContent = err.message || "登录失败";
+        }).then(function () {''',
+        '''        }).catch(function (err) {
+          var msg = err.message || "登录失败";
+          if (msg.indexOf("不是管理员") < 0) {
+            var g = getGateLock();
+            g.n = (g.n || 0) + 1;
+            if (g.n >= 5) { g.until = Date.now() + Math.min(15 * 60 * 1000, 60 * 1000 * Math.pow(2, g.n - 5)); }
+            setGateLock(g);
+            if (g.n >= 5) msg = "密码错误次数太多，请 " + Math.ceil((g.until - Date.now()) / 60000) + " 分钟后再试。";
+          }
+          $("loginMsg").textContent = msg;
+        }).then(function () {''',
+        1,
+    )
+    if s != orig:
+        p.write_text(s, encoding="utf-8")
+        print("Admin security patch applied")
+        commit_files([str(p.relative_to(ROOT))], "Harden admin page")
+    else:
+        print("Admin security patch already applied")
+
 def main():
     try:
         repos = app_repos()
@@ -181,6 +255,7 @@ def main():
     )
     print(f"Repos: {len(repos)}, refreshed: {updated}, total saved: {len(merged)}")
     apply_site_category_patch()
+    apply_admin_security_patch()
     sync_ipa()
     return 0
 
